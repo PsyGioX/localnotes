@@ -16,12 +16,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Local Notes — Secure notes. No server. No tracking.</title>
-  <meta name="description" content="Local Notes is a free PWA for creating and organizing notes directly in your browser. AES-256 encryption, 12 languages, offline support, rich text editor, tags, calendar, and export. No registration required." />
+  <meta name="description" content="Local Notes is a free PWA for private notes in your browser: AES-256 encryption, quantum-safe sharing, Task Board, offline mode, 12 languages. No account." />
   <meta name="keywords" content="local notes, encrypted notes, private notes, PWA notes app, offline notes, AES-256, secure notes, browser notes" />
   <link rel="canonical" href="https://localnotes-three.vercel.app/landing/" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://localnotes-three.vercel.app/landing/" />
   <meta property="og:title" content="Local Notes — Secure notes. No server. No tracking." />
   <meta property="og:description" content="A modern PWA for creating, storing, and organizing notes directly in the browser. AES-256 encryption. Free, no registration." />
@@ -56,7 +57,7 @@
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="css/landing.css" />
-  <link rel="stylesheet" href="css/landing-v2.css?v=2" />
+  <link rel="stylesheet" href="css/landing-v2.css?v=1.18.0" />
   <meta name="theme-color" content="#0a0a0a" />
 
   <!-- JSON-LD -->
@@ -70,7 +71,7 @@
     "applicationCategory": "ProductivityApplication",
     "operatingSystem": "Any",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "featureList": ["AES-256 encryption", "Offline support", "12 languages", "Rich text editor", "Tags and colors", "Calendar view", "Export to HTML/Markdown"]
+    "featureList": ["AES-256 encryption", "Offline support", "12 languages", "Rich text editor", "Tags and colors", "Calendar view", "Export to HTML/Markdown", "Post-quantum sharing (ML-KEM-1024, ML-DSA-87)", "Kanban task board"]
   }
   </script>
 </head>
@@ -119,7 +120,7 @@
     <div class="hero-inner">
       <div class="hero-content">
         <div class="hero-eyebrow animate-in">Free PWA · No registration</div>
-        <a href="#office" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>New: Word .docx/.doc and Office-style tabs</span><i class="bi bi-arrow-right"></i></a>
+        <a href="#pq" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>New: quantum-safe sharing and Task Board 2.0</span><i class="bi bi-arrow-right"></i></a>
         <h1 class="hero-title animate-in delay-1">
           Your notes.<br>
           <span class="accent blur-reveal" title="Hover to reveal"><span class="blur-text">Private. Encrypted.</span><span class="blur-hint">hover</span></span><br>
@@ -560,6 +561,65 @@
   </div>
 </section>
 
+<section class="features whats-new" id="pq">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label animate-in">New in 1.18</div>
+      <h2 class="section-title animate-in delay-1">Quantum-safe sharing</h2>
+      <p class="section-subtitle animate-in delay-2">Send a note to someone so that even a future quantum computer cannot read it. Keys are created and kept in your browser.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass animate-in">
+        <div class="feature-icon"><i class="bi bi-shield-lock"></i></div>
+        <div class="feature-title">Hybrid key exchange</div>
+        <div class="feature-desc">X25519 + ML-KEM-1024 (NIST FIPS 203) combined with HKDF-SHA-512. The message stays secret if either algorithm holds.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-vector-pen"></i></div>
+        <div class="feature-title">Post-quantum signatures</div>
+        <div class="feature-desc">Optional ML-DSA-87 (FIPS 204) signature proves who wrote the note. Compare the key fingerprint over another channel.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-info-circle"></i></div>
+        <div class="feature-title">Honest about what changed</div>
+        <div class="feature-desc">AES-256 and SHA-512 were already quantum-resistant, so notes at rest stay as they are. Post-quantum crypto is added where public keys are needed: sharing and signatures.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features whats-new" id="taskboard">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label animate-in">Task Board 2.0</div>
+      <h2 class="section-title animate-in delay-1">Plan work right inside your notes</h2>
+      <p class="section-subtitle animate-in delay-2">Turn any note into a task. Switch between Board and List, with no extra app and no account.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass animate-in">
+        <div class="feature-icon"><i class="bi bi-columns-gap"></i></div>
+        <div class="feature-title">Your own columns</div>
+        <div class="feature-desc">Rename, colour, collapse and reorder columns. Set WIP limits and mark which column means “done”.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-lightning-charge"></i></div>
+        <div class="feature-title">Smart quick-add</div>
+        <div class="feature-desc">Type “Pay rent !high #home @tomorrow” and priority, tag and due date are filled in for you.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-hand-index-thumb"></i></div>
+        <div class="feature-title">Drag, touch, keyboard</div>
+        <div class="feature-desc">Drag with a mouse, long-press on a phone, or move cards with Alt+arrows. Every move can be undone.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-3">
+        <div class="feature-icon"><i class="bi bi-funnel"></i></div>
+        <div class="feature-title">Filters and swimlanes</div>
+        <div class="feature-desc">Overdue, today, this week, search, sorting, swimlanes by priority and a live progress ring.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ── Languages ────────────────────────────────────────────── -->
 <section class="languages" id="languages">
   <div class="container">
@@ -973,7 +1033,7 @@
   if (localStorage.getItem('ln_cookie_consent') === 'accepted') loadGA();
 </script>
 
-<script src="/js/lang-core.js?v=2024.2"></script>
+<script src="/js/lang-core.js?v=1.18.0"></script>
 <script src="js/landing.js"></script>
 
 <!-- ── Cookie Banner ────────────────────────────────────────── -->

@@ -4166,7 +4166,7 @@ async function exportToHTML(noteContent) {
     try {
         const pc = await processMediaContent(noteContent);
         const ts = new Date().toISOString().replace(/[:.]/g,'-');
-        const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Note</title><style>body{font-family:sans-serif;max-width:800px;margin:0 auto;padding:20px;line-height:1.6}img{max-width:100%}</style></head><body>${pc}</body></html>`;
+        const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob: https:; style-src 'unsafe-inline'"><title>Note</title><style>body{font-family:sans-serif;max-width:800px;margin:0 auto;padding:20px;line-height:1.6}img{max-width:100%}</style></head><body>${DOMPurify.sanitize(pc)}</body></html>`;
         const blob = new Blob([html], { type: 'text/html' });
         downloadFile(blob, `note_${ts}.html`, 'text/html');
         showCustomAlert(typeof t === 'function' ? t('success') : 'Success', typeof t === 'function' ? t('noteExported') : 'Exported!', 'success');
@@ -4175,7 +4175,10 @@ async function exportToHTML(noteContent) {
 
 function exportToPDF(noteContent) {
     const win = window.open('', '_blank');
-    win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><style>@media print{@page{margin:1in;size:A4}}body{font-family:sans-serif;line-height:1.6;max-width:800px;margin:0 auto;padding:20px}img{max-width:100%}</style></head><body>${noteContent}</body></html>`);
+    if (!win) { showCustomAlert(typeof t === 'function' ? t('error') : 'Error', 'Popup blocked', 'error'); return; }
+    // The new window is same-origin: never write unsanitized note HTML into it.
+    const safe = DOMPurify.sanitize(noteContent || '');
+    win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><style>@media print{@page{margin:1in;size:A4}}body{font-family:sans-serif;line-height:1.6;max-width:800px;margin:0 auto;padding:20px}img{max-width:100%}</style></head><body>${safe}</body></html>`);
     win.document.close(); win.focus(); setTimeout(() => { win.print(); win.close(); }, 500);
 }
 

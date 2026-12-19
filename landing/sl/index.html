@@ -20,6 +20,7 @@
   <meta name="keywords" content="lokalne beležke, šifrirane beležke, zasebne beležke, PWA beležke, beležke brez povezave, AES-256, varne beležke" />
   <link rel="canonical" href="https://localnotes-three.vercel.app/landing/sl/" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="sl_SI" />
   <meta property="og:url" content="https://localnotes-three.vercel.app/landing/sl/" />
   <meta property="og:title" content="Local Notes — Varne beležke. Brez strežnika. Brez sledenja." />
   <meta property="og:description" content="Sodobna PWA za ustvarjanje in shranjevanje beležk neposredno v brskalniku. AES-256 šifriranje. Brezplačno, brez registracije." />
@@ -44,7 +45,7 @@
   <link rel="icon" href="../favicon.png" />
   <link rel="stylesheet" href="/localnoteseditor/bootstrap-icons/font/bootstrap-icons.min.css" />
   <link rel="stylesheet" href="../css/landing.css" />
-  <link rel="stylesheet" href="../css/landing-v2.css?v=2" />
+  <link rel="stylesheet" href="../css/landing-v2.css?v=1.18.0" />
   <meta name="theme-color" content="#0a0a0a" />
 </head>
 <body>
@@ -87,7 +88,7 @@
     <div class="hero-inner">
       <div class="hero-content">
         <div class="hero-eyebrow animate-in">Brezplačno · Brez registracije</div>
-        <a href="#office" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>Novo: Word .docx/.doc in zavihki kot v Officu</span><i class="bi bi-arrow-right"></i></a>
+        <a href="#pq" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>Novo: kvantno varno deljenje in Tabla opravil 2.0</span><i class="bi bi-arrow-right"></i></a>
         <h1 class="hero-title animate-in delay-1">
           Vaše beležke.<br>
           <span class="accent blur-reveal"><span class="blur-text">Zasebno. Šifrirano.</span><span class="blur-hint">dotaknite</span></span><br>
@@ -479,6 +480,65 @@
   </div>
 </section>
 
+<section class="features whats-new" id="pq">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label animate-in">Novo v 1.18</div>
+      <h2 class="section-title animate-in delay-1">Kvantno varno deljenje</h2>
+      <p class="section-subtitle animate-in delay-2">Pošljite zapisek tako, da ga ne more prebrati niti prihodnji kvantni računalnik. Ključi nastanejo in ostanejo v vašem brskalniku.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass animate-in">
+        <div class="feature-icon"><i class="bi bi-shield-lock"></i></div>
+        <div class="feature-title">Hibridna izmenjava ključev</div>
+        <div class="feature-desc">X25519 + ML-KEM-1024 (NIST FIPS 203), združena prek HKDF-SHA-512. Sporočilo ostane skrivno, dokler vzdrži vsaj en algoritem.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-vector-pen"></i></div>
+        <div class="feature-title">Postkvantni podpisi</div>
+        <div class="feature-desc">Neobvezen podpis ML-DSA-87 (FIPS 204) potrdi avtorja. Prstni odtis ključa primerjajte po drugem kanalu.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-info-circle"></i></div>
+        <div class="feature-title">Iskreno o spremembah</div>
+        <div class="feature-desc">AES-256 in SHA-512 sta bila že kvantno odporna, zato se shranjevanje zapiskov ni spremenilo. Postkvantna kriptografija je dodana tam, kjer so potrebni javni ključi: deljenje in podpisi.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features whats-new" id="taskboard">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label animate-in">Tabla opravil 2.0</div>
+      <h2 class="section-title animate-in delay-1">Načrtujte delo kar v zapiskih</h2>
+      <p class="section-subtitle animate-in delay-2">Vsak zapisek spremenite v opravilo. Preklapljajte med tablo in seznamom — brez dodatne aplikacije in računa.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass animate-in">
+        <div class="feature-icon"><i class="bi bi-columns-gap"></i></div>
+        <div class="feature-title">Lastni stolpci</div>
+        <div class="feature-desc">Preimenujte, obarvajte, strnite in prerazporedite stolpce. Nastavite omejitve WIP in označite stolpec „Opravljeno“.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-lightning-charge"></i></div>
+        <div class="feature-title">Pametno hitro dodajanje</div>
+        <div class="feature-desc">Vpišite „Plačati najemnino !high #dom @jutri“ in prednost, oznaka ter rok se izpolnijo sami.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-hand-index-thumb"></i></div>
+        <div class="feature-title">Miška, dotik, tipkovnica</div>
+        <div class="feature-desc">Vlecite z miško, na telefonu zadržite prst ali premikajte kartice z Alt+puščicami. Vsak premik lahko razveljavite.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-3">
+        <div class="feature-icon"><i class="bi bi-funnel"></i></div>
+        <div class="feature-title">Filtri in proge</div>
+        <div class="feature-desc">Zamujeno, danes, ta teden, iskanje, razvrščanje, proge po prednosti in živ obroč napredka.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="languages" id="languages">
   <div class="container">
     <div class="languages-header">
@@ -610,7 +670,7 @@
 <script>
 (function(){var c=localStorage.getItem('ln_cookie_consent');if(c==='accepted'||c==='declined'){var b=document.getElementById('cookieBanner');if(b)b.style.display='none';}})();
 </script></div>
-<script src="/js/lang-core.js?v=2024.2"></script>
+<script src="/js/lang-core.js?v=1.18.0"></script>
 <script src="../js/landing.js"></script>
 </body>
 </html>

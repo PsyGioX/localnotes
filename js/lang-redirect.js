@@ -41,30 +41,8 @@ function getUserLanguage() {
 })();
 
 function showMainPage() {
-    console.clear();
-
-    var originalLog = console.log;
-    var originalWarn = console.warn;
-    var originalError = console.error;
-
-    var filterPatterns = [
-        /ISOLATED@/, /got message/, /Worlds\.js/, /mbEGGjir\.js/,
-        /Service Worker/, /violates the following Content Security Policy/,
-        /preload/, /crossorigin attribute/, /deprecated features/, /TinyMCE/,
-        /Google Analytics/, /searchAnalyzer/, /Search engine null/, /\[GET_CSS\]/,
-        /content-scripts\.js/, /Loading the (font|script)/, /Live reload/,
-        /Google Analytics script failed/, /Initializing language/,
-        /The resource.*was preloaded/
-    ];
-
-    var shouldFilter = function(args) {
-        var message = args.join(' ');
-        return filterPatterns.some(function(p) { return p.test(message); });
-    };
-
-    console.log = function() { if (!shouldFilter([].slice.call(arguments))) originalLog.apply(console, arguments); };
-    console.warn = function() { if (!shouldFilter([].slice.call(arguments))) originalWarn.apply(console, arguments); };
-    console.error = function() { if (!shouldFilter([].slice.call(arguments))) originalError.apply(console, arguments); };
+    // Console is left untouched: errors and CSP violations must stay visible.
+    var originalLog = console.log.bind(console);
 
     originalLog('%c' +
         '╔═══════════════════════════════════════════════════════════╗\n' +

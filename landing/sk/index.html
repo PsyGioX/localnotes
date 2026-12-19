@@ -20,6 +20,7 @@
   <meta name="keywords" content="lokálne poznámky, šifrované poznámky, súkromné poznámky, PWA poznámky, offline poznámky, AES-256, bezpečné poznámky" />
   <link rel="canonical" href="https://localnotes-three.vercel.app/landing/sk/" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="sk_SK" />
   <meta property="og:url" content="https://localnotes-three.vercel.app/landing/sk/" />
   <meta property="og:title" content="Local Notes — Bezpečné poznámky. Bez servera. Bez sledovania." />
   <meta property="og:description" content="Moderná PWA na vytváranie a ukladanie poznámok priamo v prehliadači. Šifrovanie AES-256. Zadarmo, bez registrácie." />
@@ -44,7 +45,7 @@
   <link rel="icon" href="../favicon.png" />
   <link rel="stylesheet" href="/localnoteseditor/bootstrap-icons/font/bootstrap-icons.min.css" />
   <link rel="stylesheet" href="../css/landing.css" />
-  <link rel="stylesheet" href="../css/landing-v2.css?v=2" />
+  <link rel="stylesheet" href="../css/landing-v2.css?v=1.18.0" />
   <meta name="theme-color" content="#0a0a0a" />
 </head>
 <body>
@@ -87,7 +88,7 @@
     <div class="hero-inner">
       <div class="hero-content">
         <div class="hero-eyebrow animate-in">Zadarmo · Bez registrácie</div>
-        <a href="#office" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>Novo: Word .docx/.doc a karty ako v Office</span><i class="bi bi-arrow-right"></i></a>
+        <a href="#pq" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>Novinka: kvantovo bezpečné zdieľanie a Úlohová tabuľa 2.0</span><i class="bi bi-arrow-right"></i></a>
         <h1 class="hero-title animate-in delay-1">
           Vaše poznámky.<br>
           <span class="accent blur-reveal"><span class="blur-text">Súkromne. Šifrovane.</span><span class="blur-hint">kliknite</span></span><br>
@@ -481,6 +482,65 @@
   </div>
 </section>
 
+<section class="features whats-new" id="pq">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label animate-in">Novinka v 1.18</div>
+      <h2 class="section-title animate-in delay-1">Kvantovo bezpečné zdieľanie</h2>
+      <p class="section-subtitle animate-in delay-2">Pošlite poznámku tak, aby ju neprečítal ani budúci kvantový počítač. Kľúče vznikajú a zostávajú vo vašom prehliadači.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass animate-in">
+        <div class="feature-icon"><i class="bi bi-shield-lock"></i></div>
+        <div class="feature-title">Hybridná výmena kľúčov</div>
+        <div class="feature-desc">X25519 + ML-KEM-1024 (NIST FIPS 203) spojené cez HKDF-SHA-512. Správa zostane tajná, kým odoláva aspoň jeden algoritmus.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-vector-pen"></i></div>
+        <div class="feature-title">Postkvantové podpisy</div>
+        <div class="feature-desc">Voliteľný podpis ML-DSA-87 (FIPS 204) potvrdí autora. Odtlačok kľúča porovnajte iným kanálom.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-info-circle"></i></div>
+        <div class="feature-title">Úprimne o zmenách</div>
+        <div class="feature-desc">AES-256 a SHA-512 už boli kvantovo odolné, takže ukladanie poznámok sa nezmenilo. Postkvantová kryptografia pribudla tam, kde treba verejné kľúče: zdieľanie a podpisy.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features whats-new" id="taskboard">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label animate-in">Úlohová tabuľa 2.0</div>
+      <h2 class="section-title animate-in delay-1">Plánujte prácu priamo v poznámkach</h2>
+      <p class="section-subtitle animate-in delay-2">Zmeňte ľubovoľnú poznámku na úlohu. Prepínajte medzi tabuľou a zoznamom — bez ďalšej aplikácie a účtu.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass animate-in">
+        <div class="feature-icon"><i class="bi bi-columns-gap"></i></div>
+        <div class="feature-title">Vlastné stĺpce</div>
+        <div class="feature-desc">Premenujte, zafarbite, zbaľte a usporiadajte stĺpce. Nastavte limity WIP a označte stĺpec „Hotovo“.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-lightning-charge"></i></div>
+        <div class="feature-title">Šikovné rýchle pridanie</div>
+        <div class="feature-desc">Napíšte „Zaplatiť nájom !high #domov @zajtra“ a priorita, štítok aj termín sa doplnia sami.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-hand-index-thumb"></i></div>
+        <div class="feature-title">Myš, dotyk, klávesnica</div>
+        <div class="feature-desc">Presúvajte myšou, na telefóne podržte prst alebo posúvajte karty Alt+šípkami. Každý krok sa dá vrátiť.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-3">
+        <div class="feature-icon"><i class="bi bi-funnel"></i></div>
+        <div class="feature-title">Filtre a dráhy</div>
+        <div class="feature-desc">Po termíne, dnes, tento týždeň, hľadanie, triedenie, dráhy podľa priority a živý kruh postupu.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="languages" id="languages">
   <div class="container">
     <div class="languages-header">
@@ -612,7 +672,7 @@
 <script>
 (function(){var c=localStorage.getItem('ln_cookie_consent');if(c==='accepted'||c==='declined'){var b=document.getElementById('cookieBanner');if(b)b.style.display='none';}})();
 </script></div>
-<script src="/js/lang-core.js?v=2024.2"></script>
+<script src="/js/lang-core.js?v=1.18.0"></script>
 <script src="../js/landing.js"></script>
 </body>
 </html>

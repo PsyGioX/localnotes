@@ -20,6 +20,7 @@
   <meta name="keywords" content="локални белешки, шифрирани белешки, приватни белешки, PWA белешки, офлајн белешки, AES-256, безбедни белешки" />
   <link rel="canonical" href="https://localnotes-three.vercel.app/landing/mk/" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="mk_MK" />
   <meta property="og:url" content="https://localnotes-three.vercel.app/landing/mk/" />
   <meta property="og:title" content="Local Notes — Безбедни белешки. Без сервер. Без следење." />
   <meta property="og:description" content="Модерна PWA за создавање и чување белешки директно во прелистувачот. AES-256 шифрирање. Бесплатно, без регистрација." />
@@ -44,7 +45,7 @@
   <link rel="icon" href="../favicon.png" />
   <link rel="stylesheet" href="/localnoteseditor/bootstrap-icons/font/bootstrap-icons.min.css" />
   <link rel="stylesheet" href="../css/landing.css" />
-  <link rel="stylesheet" href="../css/landing-v2.css?v=2" />
+  <link rel="stylesheet" href="../css/landing-v2.css?v=1.18.0" />
   <meta name="theme-color" content="#0a0a0a" />
 </head>
 <body>
@@ -87,7 +88,7 @@
     <div class="hero-inner">
       <div class="hero-content">
         <div class="hero-eyebrow animate-in">Бесплатно · Без регистрација</div>
-        <a href="#office" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>Ново: Word .docx/.doc и картички како во Office</span><i class="bi bi-arrow-right"></i></a>
+        <a href="#pq" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>Ново: квантно безбедно споделување и Табла со задачи 2.0</span><i class="bi bi-arrow-right"></i></a>
         <h1 class="hero-title animate-in delay-1">
           Вашите белешки.<br>
           <span class="accent blur-reveal"><span class="blur-text">Приватно. Шифрирано.</span><span class="blur-hint">допрете</span></span><br>
@@ -516,6 +517,65 @@
   </div>
 </section>
 
+<section class="features whats-new" id="pq">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label animate-in">Ново во 1.18</div>
+      <h2 class="section-title animate-in delay-1">Квантно безбедно споделување</h2>
+      <p class="section-subtitle animate-in delay-2">Испратете белешка така што нема да ја прочита ниту идниот квантен компјутер. Клучевите се создаваат и остануваат во вашиот прелистувач.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass animate-in">
+        <div class="feature-icon"><i class="bi bi-shield-lock"></i></div>
+        <div class="feature-title">Хибридна размена на клучеви</div>
+        <div class="feature-desc">X25519 + ML-KEM-1024 (NIST FIPS 203) споени преку HKDF-SHA-512. Пораката останува тајна додека одолева барем еден алгоритам.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-vector-pen"></i></div>
+        <div class="feature-title">Постквантни потписи</div>
+        <div class="feature-desc">Незадолжителен потпис ML-DSA-87 (FIPS 204) го потврдува авторот. Отпечатокот на клучот споредете го по друг канал.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-info-circle"></i></div>
+        <div class="feature-title">Искрено за промените</div>
+        <div class="feature-desc">AES-256 и SHA-512 веќе беа квантно отпорни, па чувањето на белешките не се менуваше. Постквантната криптографија е додадена каде што требаат јавни клучеви: споделување и потписи.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features whats-new" id="taskboard">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label animate-in">Табла со задачи 2.0</div>
+      <h2 class="section-title animate-in delay-1">Планирајте работа директно во белешките</h2>
+      <p class="section-subtitle animate-in delay-2">Претворете ја секоја белешка во задача. Префрлајте се меѓу табла и листа — без дополнителна апликација и сметка.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass animate-in">
+        <div class="feature-icon"><i class="bi bi-columns-gap"></i></div>
+        <div class="feature-title">Сопствени колони</div>
+        <div class="feature-desc">Преименувајте, обојте, собирајте и преуредувајте колони. Поставете WIP ограничувања и означете колона „Готово“.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-lightning-charge"></i></div>
+        <div class="feature-title">Паметно брзо додавање</div>
+        <div class="feature-desc">Впишете „Плати кирија !high #дом @утре“ и приоритетот, ознаката и рокот се пополнуваат сами.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-hand-index-thumb"></i></div>
+        <div class="feature-title">Глушец, допир, тастатура</div>
+        <div class="feature-desc">Влечете со глушец, на телефон задржете прст или поместувајте картички со Alt+стрелки. Секој потег може да се поништи.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-3">
+        <div class="feature-icon"><i class="bi bi-funnel"></i></div>
+        <div class="feature-title">Филтри и ленти</div>
+        <div class="feature-desc">Задоцнето, денес, оваа недела, пребарување, подредување, ленти по приоритет и жив прстен на напредок.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="languages" id="languages">
   <div class="container">
     <div class="languages-header">
@@ -647,7 +707,7 @@
 <script>
 (function(){var c=localStorage.getItem('ln_cookie_consent');if(c==='accepted'||c==='declined'){var b=document.getElementById('cookieBanner');if(b)b.style.display='none';}})();
 </script></div>
-<script src="/js/lang-core.js?v=2024.2"></script>
+<script src="/js/lang-core.js?v=1.18.0"></script>
 <script src="../js/landing.js"></script>
 </body>
 </html>

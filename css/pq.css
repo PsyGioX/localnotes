@@ -60,3 +60,6 @@
 #pqShareBtn i { color: var(--primary-color, #1da84b); }
 @media (max-width: 520px) { .pq-overlay { padding: 0; align-items: end; } .pq-dialog { max-height: 94vh; border-radius: 18px 18px 0 0; } .pq-tabs button { padding: 10px 10px; font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .pq-overlay, .pq-dialog, .pq-toast { animation: none; transition: none; } }
+
+/* The app's own confirm/alert dialogs must appear above the quantum-safe dialog (e.g. "Replace your key?"). */
+body #confirmModal, body #error { z-index: 100010 !important; }

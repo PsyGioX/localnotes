@@ -620,6 +620,14 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.18.0
+- **🔐 Post-quantum:** `.note` format NV6 (header authenticated, key commitment, KDF-iteration clamp); hybrid X25519 + ML-KEM-1024 sharing with optional ML-DSA-87 signatures. Older formats still open. Crypto lives in one shared module (`js/note-crypto-core.js`); ~220 lines of duplicated legacy code removed from `index.js`.
+- **✅ Task Board 2.0:** custom columns, WIP limits, smart quick-add, touch/keyboard drag, filters, swimlanes, undo.
+- **🎨 UI:** redesigned note cards and action bar (`css/ui-refresh.css`); landing page updated in all 12 languages.
+- **🛡️ Hardening:** HTML/PDF export now sanitised with DOMPurify; HSTS, nosniff, COOP/CORP and Permissions-Policy headers; console filtering removed so CSP errors stay visible.
+- **🔎 SEO:** fixed `beta.html` hreflang/og:url (wrong domain, `ua` → `uk`), `robots.txt` no longer blocks `/landing/`, refreshed sitemaps, `og:locale` on landing pages, manifest icons split into `any` and `maskable`.
+- **🧹 Cleanup:** one asset version (`?v=1.18.0`) everywhere, deprecated `X-XSS-Protection` meta removed, 89 new strings × 12 languages.
+
 ### v1.12.0 (current)
 - **🔓 Optional lock** — the first-run screen now has **Start without a password**: notes stay encrypted at rest and open automatically (vault *device mode*). A PIN / access file can be added later from the lock settings, and removed again (confirmed with the current PIN, file or recovery phrase). The toolbar button reads **Protect** while no password is set.
 - **⏱️ Configurable auto-lock** — choose 1 / 5 / 10 / 30 / 60 minutes or *never* (default stays 10 minutes).

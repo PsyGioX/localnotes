@@ -20,6 +20,7 @@
   <meta name="keywords" content="локальні нотатки, зашифровані нотатки, приватні нотатки, PWA нотатки, офлайн нотатки, AES-256, безпечні нотатки" />
   <link rel="canonical" href="https://localnotes-three.vercel.app/landing/ua/" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="uk_UA" />
   <meta property="og:url" content="https://localnotes-three.vercel.app/landing/ua/" />
   <meta property="og:title" content="Local Notes — Безпечні нотатки. Без сервера. Без стеження." />
   <meta property="og:description" content="Сучасний PWA для створення та зберігання нотаток прямо у браузері. Шифрування AES-256. Безкоштовно, без реєстрації." />
@@ -44,7 +45,7 @@
   <link rel="icon" href="../favicon.png" />
   <link rel="stylesheet" href="/localnoteseditor/bootstrap-icons/font/bootstrap-icons.min.css" />
   <link rel="stylesheet" href="../css/landing.css" />
-  <link rel="stylesheet" href="../css/landing-v2.css?v=2" />
+  <link rel="stylesheet" href="../css/landing-v2.css?v=1.18.0" />
   <meta name="theme-color" content="#0a0a0a" />
 </head>
 <body>
@@ -87,7 +88,7 @@
     <div class="hero-inner">
       <div class="hero-content">
         <div class="hero-eyebrow animate-in">Безкоштовно · Без реєстрації</div>
-        <a href="#office" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>Нове: Word .docx/.doc і вкладки як в Office</span><i class="bi bi-arrow-right"></i></a>
+        <a href="#pq" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>Нове: квантово-безпечний обмін і Дошка завдань 2.0</span><i class="bi bi-arrow-right"></i></a>
         <h1 class="hero-title animate-in delay-1">
           Ваші нотатки.<br>
           <span class="accent blur-reveal"><span class="blur-text">Приватно. Зашифровано.</span><span class="blur-hint">натисніть</span></span><br>
@@ -532,6 +533,65 @@
   </div>
 </section>
 
+<section class="features whats-new" id="pq">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label animate-in">Нове в 1.18</div>
+      <h2 class="section-title animate-in delay-1">Квантово-безпечний обмін</h2>
+      <p class="section-subtitle animate-in delay-2">Надішліть нотатку так, щоб її не прочитав навіть майбутній квантовий комп’ютер. Ключі створюються й зберігаються у вашому браузері.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass animate-in">
+        <div class="feature-icon"><i class="bi bi-shield-lock"></i></div>
+        <div class="feature-title">Гібридний обмін ключами</div>
+        <div class="feature-desc">X25519 + ML-KEM-1024 (NIST FIPS 203) через HKDF-SHA-512. Повідомлення лишається таємним, доки стійкий хоча б один з алгоритмів.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-vector-pen"></i></div>
+        <div class="feature-title">Постквантові підписи</div>
+        <div class="feature-desc">Необов’язковий підпис ML-DSA-87 (FIPS 204) підтверджує автора. Звірте відбиток ключа іншим каналом.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-info-circle"></i></div>
+        <div class="feature-title">Чесно про те, що змінилося</div>
+        <div class="feature-desc">AES-256 і SHA-512 і так квантово-стійкі, тож зберігання нотаток не змінювалося. Постквантову криптографію додано там, де потрібні відкриті ключі: обмін і підписи.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features whats-new" id="taskboard">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label animate-in">Дошка завдань 2.0</div>
+      <h2 class="section-title animate-in delay-1">Плануйте справи просто в нотатках</h2>
+      <p class="section-subtitle animate-in delay-2">Перетворіть будь-яку нотатку на завдання. Перемикайтеся між дошкою і списком — без окремого застосунку й акаунта.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass animate-in">
+        <div class="feature-icon"><i class="bi bi-columns-gap"></i></div>
+        <div class="feature-title">Власні колонки</div>
+        <div class="feature-desc">Перейменовуйте, фарбуйте, згортайте й переставляйте колонки. Задавайте WIP-ліміти та позначайте колонку «Готово».</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-lightning-charge"></i></div>
+        <div class="feature-title">Розумне швидке додавання</div>
+        <div class="feature-desc">Напишіть «Сплатити оренду !high #дім @завтра» — пріоритет, тег і термін заповняться самі.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-hand-index-thumb"></i></div>
+        <div class="feature-title">Миша, дотик, клавіатура</div>
+        <div class="feature-desc">Перетягуйте мишею, утримуйте палець на телефоні або рухайте картки Alt+стрілками. Будь-яку дію можна скасувати.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-3">
+        <div class="feature-icon"><i class="bi bi-funnel"></i></div>
+        <div class="feature-title">Фільтри та доріжки</div>
+        <div class="feature-desc">Прострочене, сьогодні, тиждень, пошук, сортування, доріжки за пріоритетом і живе кільце прогресу.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="languages" id="languages">
   <div class="container">
     <div class="languages-header">
@@ -693,7 +753,7 @@
 <script>
 (function(){var c=localStorage.getItem('ln_cookie_consent');if(c==='accepted'||c==='declined'){var b=document.getElementById('cookieBanner');if(b)b.style.display='none';}})();
 </script></div>
-<script src="/js/lang-core.js?v=2024.2"></script>
+<script src="/js/lang-core.js?v=1.18.0"></script>
 <script src="../js/landing.js"></script>
 </body>
 </html>

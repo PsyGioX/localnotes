@@ -20,6 +20,7 @@
   <meta name="keywords" content="lokalne bilješke, šifrirane bilješke, privatne bilješke, PWA bilješke, offline bilješke, AES-256, sigurne bilješke" />
   <link rel="canonical" href="https://localnotes-three.vercel.app/landing/bs/" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="bs_BA" />
   <meta property="og:url" content="https://localnotes-three.vercel.app/landing/bs/" />
   <meta property="og:title" content="Local Notes — Sigurne bilješke. Bez servera. Bez praćenja." />
   <meta property="og:description" content="Moderna PWA za kreiranje i čuvanje bilješki direktno u pregledaču. AES-256 enkripcija. Besplatno, bez registracije." />
@@ -44,7 +45,7 @@
   <link rel="icon" href="../favicon.png" />
   <link rel="stylesheet" href="/localnoteseditor/bootstrap-icons/font/bootstrap-icons.min.css" />
   <link rel="stylesheet" href="../css/landing.css" />
-  <link rel="stylesheet" href="../css/landing-v2.css?v=2" />
+  <link rel="stylesheet" href="../css/landing-v2.css?v=1.18.0" />
   <meta name="theme-color" content="#0a0a0a" />
 </head>
 <body>
@@ -87,7 +88,7 @@
     <div class="hero-inner">
       <div class="hero-content">
         <div class="hero-eyebrow animate-in">Besplatno · Bez registracije</div>
-        <a href="#office" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>Novo: Word .docx/.doc i kartice kao u Officeu</span><i class="bi bi-arrow-right"></i></a>
+        <a href="#pq" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>Novo: kvantno sigurno dijeljenje i Ploča zadataka 2.0</span><i class="bi bi-arrow-right"></i></a>
         <h1 class="hero-title animate-in delay-1">
           Vaše bilješke.<br>
           <span class="accent blur-reveal"><span class="blur-text">Privatno. Šifrirano.</span><span class="blur-hint">dodirnite</span></span><br>
@@ -479,6 +480,65 @@
   </div>
 </section>
 
+<section class="features whats-new" id="pq">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label animate-in">Novo u 1.18</div>
+      <h2 class="section-title animate-in delay-1">Kvantno sigurno dijeljenje</h2>
+      <p class="section-subtitle animate-in delay-2">Pošaljite bilješku tako da je ne može pročitati ni budući kvantni računar. Ključevi se prave i ostaju u vašem pregledniku.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass animate-in">
+        <div class="feature-icon"><i class="bi bi-shield-lock"></i></div>
+        <div class="feature-title">Hibridna razmjena ključeva</div>
+        <div class="feature-desc">X25519 + ML-KEM-1024 (NIST FIPS 203) spojeni preko HKDF-SHA-512. Poruka ostaje tajna dok odolijeva barem jedan algoritam.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-vector-pen"></i></div>
+        <div class="feature-title">Postkvantni potpisi</div>
+        <div class="feature-desc">Neobavezni potpis ML-DSA-87 (FIPS 204) potvrđuje autora. Otisak ključa uporedite drugim kanalom.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-info-circle"></i></div>
+        <div class="feature-title">Iskreno o promjenama</div>
+        <div class="feature-desc">AES-256 i SHA-512 već su bili kvantno otporni pa se pohrana bilješki nije mijenjala. Postkvantna kriptografija dodana je gdje trebaju javni ključevi: dijeljenje i potpisi.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features whats-new" id="taskboard">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label animate-in">Ploča zadataka 2.0</div>
+      <h2 class="section-title animate-in delay-1">Planirajte posao direktno u bilješkama</h2>
+      <p class="section-subtitle animate-in delay-2">Pretvorite bilo koju bilješku u zadatak. Prebacujte se između ploče i liste — bez dodatne aplikacije i računa.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass animate-in">
+        <div class="feature-icon"><i class="bi bi-columns-gap"></i></div>
+        <div class="feature-title">Vlastite kolone</div>
+        <div class="feature-desc">Preimenujte, obojite, sažmite i preuredite kolone. Postavite WIP ograničenja i označite kolonu „Gotovo“.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-lightning-charge"></i></div>
+        <div class="feature-title">Pametno brzo dodavanje</div>
+        <div class="feature-desc">Upišite „Platiti najam !high #dom @sutra“ i prioritet, oznaka i rok popune se sami.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-hand-index-thumb"></i></div>
+        <div class="feature-title">Miš, dodir, tastatura</div>
+        <div class="feature-desc">Povlačite mišem, na telefonu zadržite prst ili pomjerajte kartice Alt+strelicama. Svaki potez možete poništiti.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-3">
+        <div class="feature-icon"><i class="bi bi-funnel"></i></div>
+        <div class="feature-title">Filteri i trake</div>
+        <div class="feature-desc">Zakašnjelo, danas, ove sedmice, pretraga, sortiranje, trake po prioritetu i živi prsten napretka.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="languages" id="languages">
   <div class="container">
     <div class="languages-header">
@@ -610,7 +670,7 @@
 <script>
 (function(){var c=localStorage.getItem('ln_cookie_consent');if(c==='accepted'||c==='declined'){var b=document.getElementById('cookieBanner');if(b)b.style.display='none';}})();
 </script></div>
-<script src="/js/lang-core.js?v=2024.2"></script>
+<script src="/js/lang-core.js?v=1.18.0"></script>
 <script src="../js/landing.js"></script>
 </body>
 </html>

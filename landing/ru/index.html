@@ -20,6 +20,7 @@
   <meta name="keywords" content="локальные заметки, зашифрованные заметки, приватные заметки, PWA заметки, офлайн заметки, AES-256, безопасные заметки" />
   <link rel="canonical" href="https://localnotes-three.vercel.app/landing/ru/" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
   <meta property="og:url" content="https://localnotes-three.vercel.app/landing/ru/" />
   <meta property="og:title" content="Local Notes — Безопасные заметки. Без сервера. Без слежки." />
   <meta property="og:description" content="Современное PWA для создания и хранения заметок прямо в браузере. Шифрование AES-256. Бесплатно, без регистрации." />
@@ -44,7 +45,7 @@
   <link rel="icon" href="../favicon.png" />
   <link rel="stylesheet" href="/localnoteseditor/bootstrap-icons/font/bootstrap-icons.min.css" />
   <link rel="stylesheet" href="../css/landing.css" />
-  <link rel="stylesheet" href="../css/landing-v2.css?v=2" />
+  <link rel="stylesheet" href="../css/landing-v2.css?v=1.18.0" />
   <meta name="theme-color" content="#0a0a0a" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","name":"Local Notes","url":"https://localnotes-three.vercel.app/ru/","description":"Современное PWA для создания и хранения заметок прямо в браузере. Шифрование AES-256. Бесплатно, без регистрации.","applicationCategory":"ProductivityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
@@ -95,7 +96,7 @@
     <div class="hero-inner">
       <div class="hero-content">
         <div class="hero-eyebrow animate-in">Бесплатно · Без регистрации</div>
-        <a href="#office" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>Новое: Word .docx/.doc и вкладки как в Office</span><i class="bi bi-arrow-right"></i></a>
+        <a href="#pq" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>Новое: квантово-безопасный обмен и Доска задач 2.0</span><i class="bi bi-arrow-right"></i></a>
         <h1 class="hero-title animate-in delay-1">
           Ваши заметки.<br>
           <span class="accent blur-reveal"><span class="blur-text">Приватно. Зашифровано.</span><span class="blur-hint">нажмите</span></span><br>
@@ -617,6 +618,65 @@
   </div>
 </section>
 
+<section class="features whats-new" id="pq">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label animate-in">Новое в 1.18</div>
+      <h2 class="section-title animate-in delay-1">Квантово-безопасный обмен</h2>
+      <p class="section-subtitle animate-in delay-2">Отправьте заметку так, чтобы её не прочитал даже будущий квантовый компьютер. Ключи создаются и хранятся в вашем браузере.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass animate-in">
+        <div class="feature-icon"><i class="bi bi-shield-lock"></i></div>
+        <div class="feature-title">Гибридный обмен ключами</div>
+        <div class="feature-desc">X25519 + ML-KEM-1024 (NIST FIPS 203) через HKDF-SHA-512. Сообщение останется секретным, пока стоек хотя бы один из алгоритмов.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-vector-pen"></i></div>
+        <div class="feature-title">Постквантовые подписи</div>
+        <div class="feature-desc">Необязательная подпись ML-DSA-87 (FIPS 204) подтверждает автора. Сверьте отпечаток ключа по другому каналу.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-info-circle"></i></div>
+        <div class="feature-title">Честно о том, что изменилось</div>
+        <div class="feature-desc">AES-256 и SHA-512 и так квантово-стойкие, поэтому хранение заметок не менялось. Постквантовая криптография добавлена там, где нужны открытые ключи: обмен и подписи.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features whats-new" id="taskboard">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label animate-in">Доска задач 2.0</div>
+      <h2 class="section-title animate-in delay-1">Планируйте дела прямо в заметках</h2>
+      <p class="section-subtitle animate-in delay-2">Превратите любую заметку в задачу. Переключайтесь между доской и списком — без отдельного приложения и аккаунта.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass animate-in">
+        <div class="feature-icon"><i class="bi bi-columns-gap"></i></div>
+        <div class="feature-title">Свои колонки</div>
+        <div class="feature-desc">Переименовывайте, красьте, сворачивайте и переставляйте колонки. Задавайте WIP-лимиты и отмечайте колонку «Готово».</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-lightning-charge"></i></div>
+        <div class="feature-title">Умное быстрое добавление</div>
+        <div class="feature-desc">Напишите «Оплатить аренду !high #дом @завтра» — приоритет, тег и срок заполнятся сами.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-hand-index-thumb"></i></div>
+        <div class="feature-title">Мышь, касание, клавиатура</div>
+        <div class="feature-desc">Перетаскивайте мышью, удерживайте палец на телефоне или двигайте карточки Alt+стрелками. Любое действие можно отменить.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-3">
+        <div class="feature-icon"><i class="bi bi-funnel"></i></div>
+        <div class="feature-title">Фильтры и дорожки</div>
+        <div class="feature-desc">Просрочено, сегодня, неделя, поиск, сортировка, дорожки по приоритету и живое кольцо прогресса.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="languages" id="languages">
   <div class="container">
     <div class="languages-header">
@@ -780,7 +840,7 @@
 <script>
 (function(){var c=localStorage.getItem('ln_cookie_consent');if(c==='accepted'||c==='declined'){var b=document.getElementById('cookieBanner');if(b)b.style.display='none';}})();
 </script></div>
-<script src="/js/lang-core.js?v=2024.2"></script>
+<script src="/js/lang-core.js?v=1.18.0"></script>
 <script src="../js/landing.js"></script>
 </body>
 </html>
