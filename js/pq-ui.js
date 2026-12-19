@@ -215,8 +215,11 @@
                     : r.verified ? `<div class="pq-badge pq-badge-ok"><i class="bi bi-patch-check-fill"></i> ${esc(T('pqVerified', 'Signature valid'))} · <code>${esc(r.senderFingerprint)}</code></div>`
                         : `<div class="pq-badge pq-badge-bad"><i class="bi bi-exclamation-triangle-fill"></i> ${esc(T('pqBadSig', 'Signature is NOT valid — do not trust the sender'))}</div>`;
                 const safe = window.DOMPurify ? DOMPurify.sanitize(note.content || '') : esc(note.content || '');
-                out.innerHTML = `${badge}<div class="pq-preview"><h4>${esc(note.title || '')}</h4><div class="pq-preview-body">${safe}</div></div>
-                  <button class="pq-btn pq-primary" id="pqSave"><i class="bi bi-plus-lg"></i> ${esc(T('pqSaveNote', 'Save as a new note'))}</button>`;
+                out.innerHTML = `${badge}<section class="pq-preview" aria-label="${esc(T('pqPreviewLabel', 'Preview'))}">
+                    <div class="pq-preview-head"><i class="bi bi-journal-text"></i><span>${esc(T('pqPreviewLabel', 'Preview'))}</span></div>
+                    ${dupTitle(note.title, safe) ? '' : `<h4 class="pq-preview-title">${esc(note.title || '')}</h4>`}
+                    <div class="pq-preview-body">${safe}</div></section>
+                  <button class="pq-btn pq-primary pq-block" id="pqSave"><i class="bi bi-plus-lg"></i> ${esc(T('pqSaveNote', 'Save as a new note'))}</button>`;
                 out.querySelector('#pqSave').onclick = async ev => {
                     ev.currentTarget.disabled = true;
                     const ts = Date.now();
@@ -224,14 +227,63 @@
                         id: typeof secureNoteId === 'function' ? secureNoteId() : 'note_' + ts, content: safe, title: note.title || T('pqReceivedNote', 'Received note'),
                         creationTime: ts, lastModified: ts, tags: [], dueDate: null, color: '', pinned: false, taskStatus: 'todo', taskPriority: ''
                     };
+                    if (r.signed) n.pqSig = { state: r.verified ? 'ok' : 'bad', fp: r.verified ? r.senderFingerprint : '', at: ts };
                     if (window.workspacesManager && window.workspacesManager.currentWorkspace) n.workspaceId = window.workspacesManager.currentWorkspace.id;
-                    await window.notesDB.saveNote(n);
-                    if (typeof loadNotes === 'function') loadNotes();
-                    toast(T('pqSaved', 'Note saved'));
+                    try {
+                        await window.notesDB.saveNote(n);
+                        if (n.pqSig) sigIndex(n.id, true);
+                        close();
+                        if (typeof loadNotes === 'function') await loadNotes();
+                        toast(T('pqSaved', 'Note saved'));
+                    } catch (e2) { ev.currentTarget.disabled = false; toast(e2.message, 'warn'); }
                 };
             } catch (err) { out.innerHTML = `<div class="pq-badge pq-badge-bad"><i class="bi bi-x-octagon-fill"></i> ${esc(err.message)}</div>`; }
             btn.disabled = false;
         };
+    }
+
+    // Notes already start with their own heading — don't print the title twice in the preview.
+    function dupTitle(title, html) {
+        const d = document.createElement('div'); d.innerHTML = html;
+        const f = d.firstElementChild; if (!f || !/^H[1-3]$/.test(f.tagName)) return false;
+        const n = x => String(x || '').replace(/\s+/g, ' ').trim().toLowerCase();
+        return n(f.textContent) === n(title);
+    }
+
+    // ── signature banner on saved notes ──────────────────────────────────────
+    // The verdict is stored on the note (note.pqSig) and shown as a dismissible strip on its card.
+    // Only the ids live in localStorage, so we never decrypt every note just to look for banners.
+    const SIG_KEY = 'pqSigIds';
+    function sigIds() { try { return JSON.parse(localStorage.getItem(SIG_KEY) || '[]'); } catch { return []; } }
+    function sigIndex(id, add) {
+        try { const set = new Set(sigIds()); add ? set.add(id) : set.delete(id); localStorage.setItem(SIG_KEY, JSON.stringify([...set])); } catch { /* storage unavailable */ }
+    }
+    async function decorateCard(card) {
+        if (card.querySelector(':scope > .pq-sig') || card.dataset.pqSigChecked === card.dataset.noteId) return;
+        card.dataset.pqSigChecked = card.dataset.noteId;
+        let note; try { note = await window.notesDB.getNote(card.dataset.noteId); } catch { return; }
+        const sig = note && note.pqSig; if (!sig) return;
+        const ok = sig.state === 'ok';
+        const el = document.createElement('div');
+        el.className = 'pq-sig ' + (ok ? 'pq-sig-ok' : 'pq-sig-bad'); el.setAttribute('role', 'status');
+        el.innerHTML = `<i class="bi ${ok ? 'bi-patch-check-fill' : 'bi-exclamation-triangle-fill'}"></i>
+          <span class="pq-sig-text">${esc(ok ? T('pqVerified', 'Signature valid') : T('pqBadSig', 'Signature is NOT valid — do not trust the sender'))}${ok && sig.fp ? ` · <code>${esc(sig.fp)}</code>` : ''}</span>
+          <button type="button" class="pq-sig-x" title="${esc(T('pqDismiss', 'Hide'))}" aria-label="${esc(T('pqDismiss', 'Hide'))}"><i class="bi bi-x-lg"></i></button>`;
+        el.querySelector('.pq-sig-x').onclick = async e => {
+            e.stopPropagation(); el.remove();
+            try { await window.notesDB.saveNotePatch({ id: note.id, pqSig: null }); } catch { /* keep UI state */ }
+            sigIndex(note.id, false);
+        };
+        card.insertBefore(el, card.firstChild);
+    }
+    function decorateAll() {
+        const ids = new Set(sigIds()); if (!ids.size) return;
+        document.querySelectorAll('#notesContainer .note[data-note-id]').forEach(c => { if (ids.has(c.dataset.noteId)) decorateCard(c); });
+    }
+    function watchNotes() {
+        const host = document.getElementById('notesContainer'); if (!host) return false;
+        let tm = 0; new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(decorateAll, 60); }).observe(host, { childList: true });
+        decorateAll(); return true;
     }
 
     // ── shell ────────────────────────────────────────────────────────────────
@@ -289,4 +341,7 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectButton); else injectButton();
     // Панель кнопок может перерисовываться — подстрахуемся.
     setTimeout(injectButton, 1500); setTimeout(injectButton, 4000);
+    let watched = false; const tryWatch = () => { if (!watched) watched = watchNotes(); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tryWatch); else tryWatch();
+    setTimeout(tryWatch, 800); setTimeout(tryWatch, 2500);
 })();

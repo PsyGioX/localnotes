@@ -2788,7 +2788,8 @@ function buildNoteCardElement(note, allTags) {
             // Footer content: date text
             const dateSpan = document.createElement('span');
             dateSpan.className = 'note-footer-date';
-            dateSpan.textContent = `${createdText}: ${creationTime} | ${modifiedText}: ${lastModified}`;
+            dateSpan.textContent = `${modifiedText}: ${lastModified}`;
+            dateSpan.title = `${createdText}: ${creationTime} | ${modifiedText}: ${lastModified}`;
             footer.appendChild(dateSpan);
 
             // Pin indicator inline in footer
@@ -3995,7 +3996,9 @@ async function saveQuickEdit(noteEl, content, noteId, noteCreationTime, options 
             const opts = { year:'numeric', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' };
             const modifiedText = window.langData?.[actLng]?.modified || (typeof t === 'function' ? t('modified') : 'Modified');
             const createdText = window.langData?.[actLng]?.created || (typeof t === 'function' ? t('created') : 'Created');
-            footer.textContent = `${createdText}: ${new Date(noteCreationTime).toLocaleString(locale, opts)} | ${modifiedText}: ${new Date(timestamp).toLocaleString(locale, opts)}`;
+            const ds = footer.querySelector('.note-footer-date') || footer; // keep pin / due badge intact
+            ds.textContent = `${modifiedText}: ${new Date(timestamp).toLocaleString(locale, opts)}`;
+            ds.title = `${createdText}: ${new Date(noteCreationTime).toLocaleString(locale, opts)} | ${modifiedText}: ${new Date(timestamp).toLocaleString(locale, opts)}`;
         }
         // Cancel re-saves the pre-edit content to undo an earlier blur-autosave,
         // then shows its own "Changes cancelled" toast — showing "Note saved!"

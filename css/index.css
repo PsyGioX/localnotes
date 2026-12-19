@@ -1795,30 +1795,10 @@ footer a:hover { color: var(--primary-color); }
         overflow-y: auto !important;
         padding: 10px 12px !important;
         font-size: 13.5px !important;
-        margin-top: 38px !important;
     }
     #notesContainer.full-width-view .noteContent {
         padding: 10px 12px !important;
         font-size: 13.5px !important;
-        margin-top: 38px !important;
-    }
-    .note-footer {
-        padding: 5px 10px !important;
-        font-size: 0.65rem !important;
-        line-height: 1.3 !important;
-    }
-    #notesContainer .note-buttons {
-        padding: 5px 10px !important;
-        gap: 5px !important;
-    }
-    #notesContainer .editBtn,
-    #notesContainer .deleteBtn,
-    #notesContainer .exportBtn {
-        height: 28px !important;
-        font-size: 10px !important;
-        border-radius: 6px !important;
-        padding: 0 8px !important;
-        white-space: nowrap !important;
     }
     .btn_view_div {
         padding: 8px 12px 12px !important;
