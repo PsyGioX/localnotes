@@ -43,7 +43,6 @@ document.addEventListener('DOMContentLoaded', function() {
         '/css/apple.css?v=2024.2',
         '/css/tags-calendar.css?v=2024.2',
         '/css/workspaces.css?v=2024.2',
-        '/css/task-board.css?v=2024.2',
         '/css/action-bar.css?v=2024.2',
         '/css/onboarding-tour.css?v=2024.2',
         '/css/sidebar.css?v=2024.2',

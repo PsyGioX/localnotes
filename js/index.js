@@ -1187,122 +1187,6 @@ class AdvancedEncryption {
         return this._worker;
     }
 
-    async _kdfCacheKey(password, salt) {
-        const saltHex = Array.from(salt.slice(0, 8)).map(b => b.toString(16).padStart(2,'0')).join('');
-        const pwBytes = new TextEncoder().encode(password + '::' + saltHex);
-        const hashBuf = await crypto.subtle.digest('SHA-256', pwBytes);
-        return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2,'0')).join('');
-    }
-
-    async _deriveRawBits(password, salt, originInfo) {
-        const cacheKey = await this._kdfCacheKey(password, salt);
-        const cached = this._kdfCache?.get(cacheKey);
-        if (cached && Date.now() - cached.ts < 5 * 60 * 1000) return cached.bits;
-
-        const worker = this._getWorker();
-        let bits;
-
-        if (worker) {
-            bits = await new Promise((resolve, reject) => {
-                const idArr = new Uint8Array(9); crypto.getRandomValues(idArr);
-                const id = Array.from(idArr).map(b => b.toString(36)).join('');
-                const handler = ({ data }) => {
-                    if (data.id !== id) return;
-                    worker.removeEventListener('message', handler);
-                    if (data.error) reject(new Error(data.error));
-                    else resolve(data);
-                };
-                worker.addEventListener('message', handler);
-                worker.postMessage({ id, password, salt: Array.from(salt), originInfo: Array.from(originInfo) });
-            });
-        } else {
-            // Fallback: main thread
-            const pwBytes = new TextEncoder().encode(password);
-            const baseKey = await crypto.subtle.importKey('raw', pwBytes, 'PBKDF2', false, ['deriveBits']);
-            const baseBits = await crypto.subtle.deriveBits(
-                { name: 'PBKDF2', salt, iterations: 600000, hash: 'SHA-512' }, baseKey, 512
-            );
-            const hkdfKey = await crypto.subtle.importKey('raw', baseBits, 'HKDF', false, ['deriveBits']);
-            const derive = (label, b = 256) => crypto.subtle.deriveBits(
-                { name: 'HKDF', hash: 'SHA-512', salt: new TextEncoder().encode(label), info: originInfo },
-                hkdfKey, b
-            );
-            const [encBits, macBits, shufBits, xorBits, ccBits] = await Promise.all([
-                derive('k-aes-gcm'), derive('k-hmac-512', 512),
-                derive('k-block-shuf'), derive('k-xor-stream'), derive('k-cc20-poly'),
-            ]);
-            zeroize(baseBits);
-            bits = { encBits, macBits, shufBits, xorBits, ccBits };
-        }
-
-        if (!this._kdfCache) this._kdfCache = new Map();
-        this._kdfCache.set(cacheKey, { bits, ts: Date.now() });
-        if (this._kdfCache.size > 3) {
-            const oldest = [...this._kdfCache.entries()].sort((a,b) => a[1].ts - b[1].ts)[0][0];
-            this._kdfCache.delete(oldest);
-        }
-        return bits;
-    }
-
-    // ── KDF PIPELINE: PBKDF2-SHA-512 → HKDF-SHA-512 → 5 независимых ключей ──
-    // info = origin-binding — ключи криптографически привязаны к домену
-    async deriveKeys(password, salt) {
-        const originInfo = this._getOriginBinding();
-        const { encBits, macBits, shufBits, xorBits, ccBits } =
-            await this._deriveRawBits(password, salt, originInfo);
-
-        const encKey = await crypto.subtle.importKey(
-            'raw', new Uint8Array(encBits), 'AES-GCM', false, ['encrypt', 'decrypt']
-        );
-        return {
-            encKey,
-            macKey:  new Uint8Array(macBits),
-            shufKey: new Uint8Array(shufBits),
-            xorKey:  new Uint8Array(xorBits),
-            ccKey:   new Uint8Array(ccBits),
-        };
-    }
-
-    // Обратная совместимость v3
-    async _deriveKeysV3(password, salt) {
-        const baseKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
-        const baseBits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' }, baseKey, 512);
-        const hkdfKey = await crypto.subtle.importKey('raw', baseBits, 'HKDF', false, ['deriveBits']);
-        const [encBits, macBits] = await Promise.all([
-            crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: new TextEncoder().encode('enc-key-v3'), info: new Uint8Array(0) }, hkdfKey, 256),
-            crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: new TextEncoder().encode('mac-key-v3'), info: new Uint8Array(0) }, hkdfKey, 256),
-        ]);
-        const encKey = await crypto.subtle.importKey('raw', encBits, 'AES-GCM', false, ['encrypt', 'decrypt']);
-        return { encKey, macKey: new Uint8Array(macBits) };
-    }
-
-    // Обратная совместимость v2 (legacy)
-    async _legacyDeriveKey(password, salt) {
-        const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
-        const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' }, km, 256);
-        return crypto.subtle.importKey('raw', bits, 'AES-GCM', false, ['encrypt', 'decrypt']);
-    }
-
-    // KDF напрямую в main thread — для fallback без Worker
-    async _deriveKeysDirect(password, salt, originInfo) {
-        const pwBytes = new TextEncoder().encode(password);
-        const baseKey = await crypto.subtle.importKey('raw', pwBytes, 'PBKDF2', false, ['deriveBits']);
-        const baseBits = await crypto.subtle.deriveBits(
-            { name: 'PBKDF2', salt, iterations: 600000, hash: 'SHA-512' }, baseKey, 512
-        );
-        const hkdfKey = await crypto.subtle.importKey('raw', baseBits, 'HKDF', false, ['deriveBits']);
-        const derive = (label, bits = 256) => crypto.subtle.deriveBits(
-            { name: 'HKDF', hash: 'SHA-512', salt: new TextEncoder().encode(label), info: originInfo },
-            hkdfKey, bits
-        );
-        const [encBits, macBits] = await Promise.all([
-            derive('k-aes-gcm'), derive('k-hmac-512', 512),
-        ]);
-        const encKey = await crypto.subtle.importKey('raw', encBits, 'AES-GCM', false, ['encrypt', 'decrypt']);
-        zeroize(baseBits);
-        return { encKey, macKey: new Uint8Array(macBits) };
-    }
-
     // ── Вызов Worker с таймаутом ─────────────────────────────────────────────
     _callWorker(msg, transferable = []) {
         return new Promise((resolve, reject) => {
@@ -1326,7 +1210,7 @@ class AdvancedEncryption {
         });
     }
 
-    // ── ENCRYPT v5 — Worker ──────────────────────────────────────────────────
+    // ── ENCRYPT v6 — Worker ──────────────────────────────────────────────────
     async encrypt(text, password) {
         const originInfo = this._getOriginBinding();
         try {
@@ -1360,105 +1244,13 @@ class AdvancedEncryption {
         }
     }
 
-    // ── Fallback: main thread encrypt (v5) ───────────────────────────────────
-    async _encryptMainThread(text, password, originInfo) {
-        const salt = this.generateRandomBytes(32);
-        const iv   = this.generateRandomBytes(12);
-        const keys = await this._deriveKeysDirect(password, salt, originInfo);
-        const plain = new TextEncoder().encode(text);
-        const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, keys.encKey, plain);
-        const cipher = new Uint8Array(cipherBuf);
-        const header = new Uint8Array(49);
-        header.set(this.MAGIC, 0); header[4] = this.FORMAT_VERSION;
-        header.set(salt, 5); header.set(iv, 37);
-        const macInput = new Uint8Array(49 + cipher.length);
-        macInput.set(header, 0); macInput.set(cipher, 49);
-        const macKey = await crypto.subtle.importKey('raw', keys.macKey, { name: 'HMAC', hash: 'SHA-512' }, false, ['sign']);
-        const hmacTag = new Uint8Array(await crypto.subtle.sign('HMAC', macKey, macInput));
-        const out = new Uint8Array(49 + 64 + cipher.length);
-        out.set(header, 0); out.set(hmacTag, 49); out.set(cipher, 113);
-        zeroize(cipher, keys.macKey);
-        return this.arrayBufferToBase64(out.buffer);
+    // ── Fallback (воркер недоступен): то же общее ядро, но в главном потоке ──
+    _core() {
+        if (!window.LNCore) throw new Error('Crypto core is not loaded');
+        return window.LNCore;
     }
-
-    // ── Fallback: main thread decrypt ────────────────────────────────────────
-    async _decryptMainThread(encData, password, originInfo) {
-        const combined = new Uint8Array(this.base64ToArrayBuffer(encData));
-
-        // v5
-        const isV5 = combined.length > 4 &&
-            combined[0] === this.MAGIC[0] && combined[1] === this.MAGIC[1] &&
-            combined[2] === this.MAGIC[2] && combined[3] === this.MAGIC[3] &&
-            combined[4] === this.FORMAT_VERSION;
-        if (isV5) {
-            const salt = combined.slice(5, 37), iv = combined.slice(37, 49);
-            const hmacTag = combined.slice(49, 113), cipher = combined.slice(113);
-            const keys = await this._deriveKeysDirect(password, salt, originInfo);
-            const macKey = await crypto.subtle.importKey('raw', keys.macKey, { name: 'HMAC', hash: 'SHA-512' }, false, ['verify']);
-            const macInput = new Uint8Array(49 + cipher.length);
-            macInput.set(combined.slice(0, 49), 0); macInput.set(cipher, 49);
-            const valid = await crypto.subtle.verify('HMAC', macKey, hmacTag, macInput);
-            if (!valid) throw new Error('Integrity check failed — wrong password or tampered data');
-            const dec = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, keys.encKey, cipher);
-            zeroize(keys.macKey);
-            return new TextDecoder().decode(dec);
-        }
-
-        // v4 legacy (broken xorStream — decrypt AES only, strip padding if valid)
-        const isV4 = combined.length > 4 &&
-            combined[0] === this.MAGIC_V4[0] && combined[1] === this.MAGIC_V4[1] &&
-            combined[2] === this.MAGIC_V4[2] && combined[3] === this.MAGIC_V4[3] &&
-            combined[4] === 4;
-        if (isV4) {
-            const salt = combined.slice(5, 37), iv = combined.slice(37, 49);
-            const hmacTag = combined.slice(51, 115);
-            const withCanary = combined.slice(115);
-            const cipher = withCanary.length >= 8 ? withCanary.slice(0, withCanary.length - 8) : withCanary;
-            const keys = await this._deriveKeysDirect(password, salt, originInfo);
-            const macKey = await crypto.subtle.importKey('raw', keys.macKey, { name: 'HMAC', hash: 'SHA-512' }, false, ['verify']);
-            const macInput = new Uint8Array(51 + cipher.length);
-            macInput.set(combined.slice(0, 51), 0); macInput.set(cipher, 51);
-            const valid = await crypto.subtle.verify('HMAC', macKey, hmacTag, macInput);
-            if (!valid) throw new Error('Integrity check failed — wrong password or tampered data');
-            const decBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, keys.encKey, cipher);
-            const decBytes = new Uint8Array(decBuf);
-            zeroize(keys.macKey);
-            if (decBytes.length >= 2) {
-                const padLen = (decBytes[decBytes.length - 2] << 8) | decBytes[decBytes.length - 1];
-                if (padLen >= 1 && padLen <= 64 && decBytes.length >= padLen + 2)
-                    return new TextDecoder().decode(decBytes.slice(0, decBytes.length - padLen - 2));
-            }
-            return new TextDecoder().decode(decBytes);
-        }
-
-        // v3
-        if (combined[0] === 3) {
-            const salt = combined.slice(1,17), iv = combined.slice(17,29), pepper = combined.slice(29,33);
-            const hmacTag = combined.slice(33,65), cipher = combined.slice(65);
-            const { encKey, macKey: macRaw } = await this._deriveKeysV3(password, salt);
-            const macKey256 = await crypto.subtle.importKey('raw', macRaw, { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
-            const aad = new Uint8Array(33 + cipher.length);
-            aad.set(combined.slice(0,33), 0); aad.set(cipher, 33);
-            const valid = await crypto.subtle.verify('HMAC', macKey256, hmacTag, aad);
-            if (!valid) throw new Error('Integrity check failed');
-            const decBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, encKey, cipher);
-            const decBytes = new Uint8Array(decBuf);
-            const pepperSeed = (pepper[0]<<24|pepper[1]<<16|pepper[2]<<8|pepper[3])>>>0;
-            const out = new Uint8Array(decBytes.length);
-            let s = pepperSeed;
-            for (let i = 0; i < decBytes.length; i++) {
-                s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
-                out[i] = decBytes[i] ^ (s & 0xff);
-            }
-            return new TextDecoder().decode(out);
-        }
-
-        // v2 legacy
-        const legacyKey = await this._legacyDeriveKey(password, combined.slice(0,16));
-        return new TextDecoder().decode(
-            await crypto.subtle.decrypt({ name:'AES-GCM', iv: combined.slice(16,28) }, legacyKey, combined.slice(28))
-        );
-    }
+    async _encryptMainThread(text, password, originInfo) { return this._core().encrypt(text, password, originInfo); }
+    async _decryptMainThread(encData, password, originInfo) { return this._core().decrypt(encData, password, originInfo); }
 
     isLocked(id) {
         const li = this.failedAttempts[id]; if (!li) return false;

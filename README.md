@@ -47,7 +47,7 @@ Give everyone a **private, fast, multilingual notebook** that works like a nativ
 | Goal | What it means in practice |
 |------|---------------------------|
 | **Privacy by default** | Notes live in IndexedDB on your device, encrypted at rest (optionally locked behind a password you choose). No backend, no analytics until consent, no cloud sync unless you export files yourself. |
-| **Security you can verify** | Open-source client-side encryption (AES-256-GCM, `.note` format v5), DOMPurify sanitization, strict CSP, domain-bound `.note` files. |
+| **Security you can verify** | Open-source client-side encryption (AES-256-GCM, `.note` format v6, hybrid post-quantum sharing), DOMPurify sanitization, strict CSP, domain-bound `.note` files. |
 | **Works everywhere** | PWA install, offline Service Worker cache, 12 UI languages, mobile keyboard handling, iOS safe-area support. |
 | **Lightweight & fast** | A custom, dependency-free editor (one script, no build step, cached by the Service Worker) instead of a heavy WYSIWYG bundle; crypto runs in a Web Worker so the UI stays responsive. |
 | **Organize your way** | Tags, colors, due dates, calendar, pinned notes, workspaces (tabs), grid/list views, instant search with transliteration. |
@@ -160,7 +160,7 @@ const encrypted = await encryption.encrypt(plainText, password);
 const decrypted = await encryption.decrypt(encrypted, password);
 ```
 
-- **Formats:** v5 (current, written by `encrypt`); v4, v3 and v2 are still readable (legacy)
+- **Formats:** v6 (current, written by `encrypt`); v5, v4, v3 and v2 are still readable (legacy)
 - **Domain binding:** `.note` files only decrypt on `localnotes-three.vercel.app` (HKDF `info` includes the origin); `localhost` / `127.0.0.1` are accepted for local development
 - **Worker:** heavy KDF/AES runs in `js/crypto-worker.js`; main thread fallback if the worker fails
 
@@ -360,35 +360,31 @@ window._noteMeta;  // { tags, dueDate, color, pinned } while Note Settings modal
 
 ---
 
-## 🔐 Encryption (v5)
+## 🔐 Encryption (v6, post-quantum ready)
 
-Two layers use the same primitives: the **vault** (notes at rest, see App Lock) and exported **`.note` files**.
+**What is and isn't quantum-vulnerable.** Symmetric primitives (AES-256, SHA-512, HMAC-SHA-512) are already considered quantum-resistant: Grover's algorithm only halves the effective key strength (256 → ~128 bits). The part that Shor's algorithm breaks is *asymmetric* crypto (RSA, ECDH, ECDSA), which is exposed to "harvest now, decrypt later". So notes at rest and `.note` files were already safe; post-quantum algorithms were added where public-key crypto is actually needed — **sharing and signatures**.
+
+### Vault and `.note` files — format NV6
 
 ```
-PASSWORD
-  │
-  ▼
-PBKDF2-SHA-512 (600 000 iterations, 32-byte random salt) → 512 bits
-  │
-  ▼
-HKDF-SHA-512 (info = origin binding) → 2 independent keys:
-  K_aes  — AES-256-GCM  (encryption)
-  K_mac  — HMAC-SHA-512 (integrity)
-  │
-  ▼
-ENCRYPT:
-  1. AES-256-GCM with a fresh 12-byte IV (K_aes)
-  2. HMAC-SHA-512 over header + ciphertext (K_mac) — Encrypt-then-MAC
-  3. Zeroize intermediate key material
+PASSWORD → PBKDF2-SHA-512 (600 000 it., 32-byte salt) → 512 bits
+        → HKDF-SHA-512 (info = origin binding ‖ header) → K_aes, K_mac
+ENCRYPT: AES-256-GCM (AAD = header) + HMAC-SHA-512 key commitment over header ‖ ciphertext
 ```
 
-**Format v5:** `magic "NV5\0"(4) | version(1) | salt(32) | iv(12) | hmac(64) | ciphertext`, base64-encoded. The HMAC covers the 49-byte header plus the ciphertext and is verified before anything is decrypted.
+`NV6\0 | ver | alg | iterations(4) | salt(32) | iv(12) | hmac(64) | ciphertext`, base64. The header (incl. iteration count) is authenticated; on decrypt the iteration count is clamped to 100 000–5 000 000. v5, v4, v3 and v2 files remain readable. Code: `js/note-crypto-core.js` (shared by the Web Worker and the main-thread fallback). The vault key wrapping in App Lock is unchanged on purpose — it was already AES-256 based and re-wrapping live user data was judged riskier than the benefit.
 
-**Domain binding:** keys are cryptographically tied to `localnotes-three.vercel.app` via the HKDF `info` parameter, so `.note` files cannot be decrypted on another domain. `localhost` / `127.0.0.1` are treated as part of the same trust boundary so local development works.
+### Quantum-safe sharing — `js/pq-crypto.js`, `js/pq-ui.js`
 
-**KDF cache key:** SHA-256(password + salt) — the password is never kept as a Map key.
+Open **Quantum-safe** in the action bar (or the command palette): create a key pair, share the public key (`LNPK1.…` + a 10-group fingerprint to compare out of band), then **Send** (encrypt to someone's public key, optionally signed) or **Receive** (decrypt, verify the signature, save as a note).
 
-**Legacy:** v4 (extra XOR-stream and block-shuffle layers, padding, canary bytes), v3 and v2 files are still readable. The v4 extra layers were dropped in v5 in favour of plain AES-256-GCM + HMAC-SHA-512.
+| Purpose | Algorithm |
+|---|---|
+| Key exchange | **Hybrid** X25519 + **ML-KEM-1024** (FIPS 203), secrets combined with HKDF-SHA-512 — secure if *either* holds |
+| Signature | **ML-DSA-87** (FIPS 204), inside the encrypted payload |
+| Payload | AES-256-GCM, header as AAD |
+
+Format `LNS1`: suite | X25519 ephemeral pk | ML-KEM ciphertext | iv | AES-GCM(flags, [sender pk, signature], text). The identity is stored encrypted in the vault. The primitives are `@noble/post-quantum` and `@noble/curves` (MIT, audited), bundled in `js/vendor/pqc-prims.js`. This is a new, independently-unreviewed composition — treat it accordingly. Tests: `node tests/crypto.test.js`.
 
 ---
 
@@ -438,6 +434,10 @@ ENCRYPT:
 - Markdown mode, Markdown/HTML import and export
 - Quick Edit mode directly in the notes list
 - **Custom templates** — save any note as a reusable template with icon/category, `{{date}}`/`{{time}}`/`{{weekday}}` variables, JSON export/import
+
+### ✅ Task Board 2.0
+
+Board and List layouts; custom columns (rename, colour, WIP limit, "done" flag, collapse, reorder); touch- and mouse drag & drop; smart quick-add (`Title !high #tag @tomorrow`); priorities, due dates, tags, pinning; filters, search, sorting, swimlanes by priority; progress ring; undo for every move/delete; full keyboard control (`N`, `/`, Space, Del, `P`, Alt+arrows).
 
 ### ⌨️ Command Palette
 - `Ctrl+K` / `⌘K` — new note, calendar, task board, view toggle, theme, lock now, graph view, publish as static site
@@ -530,7 +530,7 @@ localnotes/
 │                                   # task-board, workspaces, onboarding-tour, screenshot, scroll-top, img
 │
 ├── js/
-│   ├── index.js                    # App logic, NotesDatabase (IndexedDB + vault), encryption v5, import/export
+│   ├── index.js                    # App logic, NotesDatabase (IndexedDB + vault), encryption v6 (core in note-crypto-core.js), import/export
 │   ├── app-lock.js                 # Encryption vault unlock UI, recovery phrase, idle lock
 │   ├── crypto-worker.js            # PBKDF2 / AES work off the main thread
 │   ├── security.js                 # SecurityManager (clickjacking) + SecureStorage
@@ -589,7 +589,7 @@ localnotes/
 1. **Init** → language detection → theme → editor init
 2. **Create note** → LocalNotesEditor → IndexedDB
 3. **Render note** → `DOMPurify.sanitize(content)` → `innerHTML`
-4. **Export** → PBKDF2 → HKDF → AES-256-GCM + HMAC-SHA-512 (v5) → `.note` file download
+4. **Export** → PBKDF2 → HKDF → AES-256-GCM + HMAC-SHA-512 (v6) → `.note` file download
 5. **Import** → `DOMPurify.sanitize()` → Decrypt modal → validation → IndexedDB
 6. **Language switch** → `updateButtonTexts()` → all UI elements updated
 

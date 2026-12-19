@@ -127,6 +127,12 @@
                 run: function () { window.taskBoard.toggle(); }
             });
         }
+        if (window.pqUI && typeof window.pqUI.open === 'function') {
+            cmds.push({
+                type: 'cmd', icon: 'bi-shield-lock-fill', label: t('pqTitle', 'Quantum-safe sharing'),
+                run: function () { window.pqUI.open('key'); }
+            });
+        }
         var viewBtn = document.getElementById('toggleViewButton');
         if (viewBtn) {
             cmds.push({

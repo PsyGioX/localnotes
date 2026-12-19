@@ -11,7 +11,7 @@
  * Исходники: https://github.com/PsyGioX/localnotes — Сайт: https://localnotes-three.vercel.app
  */
 // Service Worker для Local Notes
-const CACHE_VERSION = 'v1.17.3-busy-toplayer';
+const CACHE_VERSION = 'v1.18.0-post-quantum';
 const STATIC_CACHE  = `static-${CACHE_VERSION}`;
 const DYNAMIC_CACHE = `dynamic-${CACHE_VERSION}`;
 const CACHE_LIMIT   = 60;
@@ -37,6 +37,8 @@ const STATIC_FILES = [
     '/css/app-lock.css',
     '/css/workspaces.css',
     '/css/task-board.css',
+    '/css/ui-refresh.css',
+    '/css/pq.css',
     '/css/screenshot.css',
     '/css/action-bar.css',
     '/css/onboarding-tour.css',
@@ -77,6 +79,10 @@ const STATIC_FILES = [
     '/js/performance.js',
     '/js/security.js',
     '/js/crypto-worker.js',
+    '/js/note-crypto-core.js',
+    '/js/pq-crypto.js',
+    '/js/pq-ui.js',
+    '/js/vendor/pqc-prims.js',
     '/js/preloader.js',
     '/js/app-lock.js',
     '/js/workspaces.js',
