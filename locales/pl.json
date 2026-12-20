@@ -754,6 +754,7 @@
   "pqRecipient": "Klucz publiczny odbiorcy",
   "pqRegen": "Zastąp klucz",
   "pqRegenConfirm": "Zastąpić klucz? Wiadomości zaszyfrowane starym kluczem nie będzie można już odczytać, a znajomi będą potrzebować Twojego nowego klucza publicznego.",
+  "pqRetry": "Spróbuj ponownie",
   "pqSaveNote": "Zapisz jako nową notatkę",
   "pqSaved": "Notatka zapisana",
   "pqSelfTest": "Uruchom autotest",

@@ -752,6 +752,7 @@
   "pqRecipient": "Javni ključ primaoca",
   "pqRegen": "Zamijeni ključ",
   "pqRegenConfirm": "Zamijeniti ključ? Poruke šifrovane za stari ključ više neće biti čitljive, a prijatelji će trebati vaš novi javni ključ.",
+  "pqRetry": "Pokušaj ponovo",
   "pqSaveNote": "Sačuvaj kao novu bilješku",
   "pqSaved": "Bilješka sačuvana",
   "pqSelfTest": "Pokreni samoprovjeru",

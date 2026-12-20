@@ -754,6 +754,7 @@
   "pqRecipient": "Veřejný klíč příjemce",
   "pqRegen": "Nahradit klíč",
   "pqRegenConfirm": "Nahradit klíč? Zprávy zašifrované pro starý klíč už nepůjde přečíst a přátelé budou potřebovat váš nový veřejný klíč.",
+  "pqRetry": "Zkusit znovu",
   "pqSaveNote": "Uložit jako novou poznámku",
   "pqSaved": "Poznámka uložena",
   "pqSelfTest": "Spustit autotest",

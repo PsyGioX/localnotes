@@ -1,7 +1,7 @@
 /* Local Notes — Quantum-safe sharing dialog (theme-aware via the app's CSS variables) */
-.pq-overlay { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; padding: 16px;
+.pq-overlay { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; padding: 16px; overscroll-behavior: contain; touch-action: manipulation;
   background: rgba(10, 14, 12, .55); backdrop-filter: blur(6px); animation: pq-fade .18s ease; }
-.pq-dialog { width: min(640px, 100%); max-height: min(86vh, 760px); display: flex; flex-direction: column; overflow: hidden;
+.pq-dialog { width: min(640px, 100%); max-height: min(86vh, 760px); max-height: min(86dvh, 760px); display: flex; flex-direction: column; overflow: hidden;
   background: var(--modal-bg, #292929); color: var(--text-color, #fff); border: 1px solid var(--modal-border, #404040);
   border-radius: 18px; box-shadow: 0 24px 70px rgba(0, 0, 0, .4); animation: pq-pop .22s cubic-bezier(.2, .9, .3, 1.2); }
 @keyframes pq-fade { from { opacity: 0 } }
@@ -83,3 +83,8 @@
 /* The app's own confirm/alert dialogs must appear above the quantum-safe dialog (e.g. "Replace your key?"). */
 body #confirmModal, body #error { z-index: 100010 !important; }
 .pq-badge code { background: none !important; padding: 0; border: 0; color: inherit; }
+.pq-loading, .pq-err { display: grid; place-items: center; gap: 10px; padding: 28px 0; text-align: center; opacity: .85; }
+.pq-loading i { font-size: 28px; color: var(--primary-color, #1da84b); animation: pq-spin 1.2s ease-in-out infinite; }
+.pq-err i { font-size: 28px; color: #e5484d; } .pq-err p { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+@keyframes pq-spin { 50% { transform: rotate(180deg) } to { transform: rotate(360deg) } }
+@media (max-width: 520px) { .pq-overlay { padding: 8px; align-items: end; } .pq-dialog { border-radius: 18px 18px 14px 14px; } .pq-body { padding: 14px 14px calc(18px + env(safe-area-inset-bottom)); } .pq-tabs { overflow-x: auto; scrollbar-width: none; } .pq-tabs button { padding: 10px 12px; white-space: nowrap; } }

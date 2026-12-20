@@ -754,6 +754,7 @@
   "pqRecipient": "Javni ključ prejemnika",
   "pqRegen": "Zamenjaj ključ",
   "pqRegenConfirm": "Zamenjam ključ? Sporočil, šifriranih za stari ključ, ne bo več mogoče prebrati, prijatelji pa bodo potrebovali vaš novi javni ključ.",
+  "pqRetry": "Poskusi znova",
   "pqSaveNote": "Shrani kot novo opombo",
   "pqSaved": "Opomba shranjena",
   "pqSelfTest": "Zaženi samopreverjanje",

@@ -24,7 +24,10 @@
     }
     function loadScript(src) {
         return new Promise((res, rej) => {
-            const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Failed to load ' + src));
+            const s = document.createElement('script'); s.src = src; s.async = true;
+            const t = setTimeout(() => { s.remove(); rej(new Error('Timed out loading ' + src.split('?')[0])); }, 20000);
+            s.onload = () => { clearTimeout(t); res(); };
+            s.onerror = () => { clearTimeout(t); s.remove(); rej(new Error('Failed to load ' + src.split('?')[0])); };
             document.head.appendChild(s);
         });
     }
@@ -295,10 +298,13 @@
     function close() { if (root) { root.remove(); root = null; document.removeEventListener('keydown', onKey); } }
     function onKey(e) { if (e.key === 'Escape') close(); }
 
+    let openSeq = 0;
     async function open(tab) {
+        const seq = ++openSeq;
         loadCss();
-        try { await ensureLib(); } catch (e) { toast(e.message, 'warn'); return; }
         close();
+        // The dialog is built synchronously, BEFORE the (lazy) crypto libraries load: the tap gets instant feedback,
+        // and a failure is shown inside the dialog instead of a toast that the bottom bar may cover.
         root = document.createElement('div');
         root.className = 'pq-overlay';
         root.innerHTML = `
@@ -306,15 +312,27 @@
             <header class="pq-head">
               <div class="pq-title"><i class="bi bi-shield-lock-fill"></i><div><h2 id="pqTitle">${esc(T('pqTitle', 'Quantum-safe sharing'))}</h2>
                 <p>${esc(T('pqSubtitle', 'ML-KEM-1024 + X25519 · ML-DSA-87 · AES-256'))}</p></div></div>
-              <button class="pq-x" aria-label="${esc(T('close', 'Close'))}"><i class="bi bi-x-lg"></i></button>
+              <button type="button" class="pq-x" aria-label="${esc(T('close', 'Close'))}"><i class="bi bi-x-lg"></i></button>
             </header>
-            <nav class="pq-tabs" role="tablist">${TABS.map(([id, ic, k, fb]) => `<button role="tab" data-tab="${id}"><i class="bi ${ic}"></i> ${esc(T(k, fb))}</button>`).join('')}</nav>
-            <div class="pq-body" id="pqBody"></div>
+            <nav class="pq-tabs" role="tablist">${TABS.map(([id, ic, k, fb]) => `<button type="button" role="tab" data-tab="${id}"><i class="bi ${ic}"></i> ${esc(T(k, fb))}</button>`).join('')}</nav>
+            <div class="pq-body" id="pqBody"><div class="pq-loading"><i class="bi bi-hourglass-split"></i></div></div>
           </div>`;
         document.body.appendChild(root);
-        root.addEventListener('mousedown', e => { if (e.target === root) close(); });
-        root.querySelector('.pq-x').onclick = close;
+        const me = root, openedAt = performance.now();
+        // Backdrop closes only on a deliberate press-and-release on it. Mobile browsers may fire the tap's compatibility
+        // mouse events right after the click that opened us — those must never close the dialog.
+        let downOnBackdrop = false;
+        me.addEventListener('pointerdown', e => { downOnBackdrop = e.target === me; });
+        me.addEventListener('click', e => { if (e.target === me && downOnBackdrop && performance.now() - openedAt > 500) close(); downOnBackdrop = false; });
+        me.querySelector('.pq-x').onclick = close;
         document.addEventListener('keydown', onKey);
+        try { await ensureLib(); } catch (e) {
+            if (seq !== openSeq || root !== me) return;
+            me.querySelector('#pqBody').innerHTML = `<div class="pq-err"><i class="bi bi-wifi-off"></i><p>${esc(e.message)}</p><button type="button" class="pq-btn pq-primary" id="pqRetry">${esc(T('pqRetry', 'Try again'))}</button></div>`;
+            me.querySelector('#pqRetry').onclick = () => open(tab);
+            return;
+        }
+        if (seq !== openSeq || root !== me) return;
         const body = root.querySelector('#pqBody');
         const show = async id => {
             root.querySelectorAll('.pq-tabs button').forEach(b => { const on = b.dataset.tab === id; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });

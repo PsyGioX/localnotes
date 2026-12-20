@@ -750,6 +750,7 @@
   "pqRecipient": "Recipient public key",
   "pqRegen": "Replace key",
   "pqRegenConfirm": "Replace your key? Messages encrypted for the old key will no longer be readable, and friends will need your new public key.",
+  "pqRetry": "Try again",
   "pqSaveNote": "Save as a new note",
   "pqSaved": "Note saved",
   "pqSelfTest": "Run self-check",
