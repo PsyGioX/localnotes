@@ -11,17 +11,25 @@
     "start_url": "/?source=pwa",
     "lang": "en",
     "dir": "ltr",
-    "categories": ["productivity", "utilities", "business", "education", "lifestyle", "security", "privacy"],
+    "categories": [
+        "productivity",
+        "utilities",
+        "business",
+        "education",
+        "lifestyle",
+        "security",
+        "privacy"
+    ],
     "iarc_rating_id": "e84b072d-71b3-4d3e-86ae-31a8ce4e53b7",
-        "screenshots": [
-            {
-                "src": "/resources/obl_web.jpg",
-                "sizes": "1200x630",
-                "type": "image/jpeg",
-                "form_factor": "wide",
-                "label": "Local Notes - Secure note-taking with AES-256 encryption"
-            }
-        ],
+    "screenshots": [
+        {
+            "src": "/resources/obl_web.jpg",
+            "sizes": "1200x630",
+            "type": "image/jpeg",
+            "form_factor": "wide",
+            "label": "Local Notes - Secure note-taking with AES-256 encryption"
+        }
+    ],
     "icons": [
         {
             "src": "/favicon/favicon-16x16.png",
@@ -113,14 +121,21 @@
         "preferred_width": 400
     },
     "launch_handler": {
-        "client_mode": "navigate-existing"
+        "client_mode": "auto"
     },
     "file_handlers": [
         {
             "action": "/",
             "accept": {
-                "text/plain": [".note", ".txt", ".md"],
-                "text/html": [".html", ".htm"]
+                "text/plain": [
+                    ".note",
+                    ".txt",
+                    ".md"
+                ],
+                "text/html": [
+                    ".html",
+                    ".htm"
+                ]
             }
         }
     ],
@@ -139,6 +154,9 @@
             "url": "url"
         }
     },
-    "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
-    "handle_links": "preferred"
+    "display_override": [
+        "window-controls-overlay",
+        "standalone",
+        "minimal-ui"
+    ]
 }

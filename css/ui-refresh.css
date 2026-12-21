@@ -133,3 +133,142 @@ html[data-theme] body .noteContent { background: transparent !important; }
     html[data-theme] body .app-notes-center { padding-left: 10px !important; padding-right: 10px !important; }
     html[data-theme] body #notesContainer.default-view { padding-left: 2px !important; padding-right: 2px !important; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   1.19 skin — "index cards in a sealed drawer"
+   One idea carries the design: every note is an index card with a coloured spine
+   (its own colour, red when overdue, amber notch when pinned). Everything else stays quiet.
+   Tokens first; components below only read tokens.
+   ═══════════════════════════════════════════════════════════════════════════ */
+html[data-theme="light"] {
+    --sk-drawer: #edf1ee; --sk-card: #ffffff; --sk-raise: #f6f8f7; --sk-ink: #14201a; --sk-mute: #566860; --sk-line: #d8e0db;
+    --sk-accent: #0f9347; --sk-accent-soft: rgba(15, 147, 71, .11); --sk-accent-ink: #ffffff;
+    --sk-warn: #9a5a00; --sk-warn-soft: rgba(217, 138, 6, .15); --sk-bad: #b42318; --sk-bad-soft: rgba(214, 69, 61, .12); --sk-info: #1d4ed8; --sk-info-soft: rgba(59, 130, 246, .12);
+    --sk-shadow: 0 1px 2px rgba(20, 40, 30, .06), 0 10px 28px -18px rgba(20, 50, 35, .45); --sk-shadow-up: 0 2px 4px rgba(20, 40, 30, .07), 0 18px 36px -18px rgba(20, 50, 35, .55);
+}
+html[data-theme="dark"] {
+    --sk-drawer: #0b110d; --sk-card: #121a15; --sk-raise: #19231d; --sk-ink: #e9f1ec; --sk-mute: #93a69b; --sk-line: #25322a;
+    --sk-accent: #28c466; --sk-accent-soft: rgba(40, 196, 102, .14); --sk-accent-ink: #06210f;
+    --sk-warn: #f2b24a; --sk-warn-soft: rgba(242, 178, 74, .14); --sk-bad: #ff8b84; --sk-bad-soft: rgba(255, 107, 99, .14); --sk-info: #8fb4ff; --sk-info-soft: rgba(96, 150, 255, .16);
+    --sk-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 12px 30px -18px rgba(0, 0, 0, .8); --sk-shadow-up: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 20px 40px -18px rgba(0, 0, 0, .9);
+}
+html[data-theme] { --sk-r-lg: 20px; --sk-r-md: 14px; --sk-r-sm: 10px; --sk-ease: cubic-bezier(.2, .8, .2, 1); }
+
+/* Page surfaces */
+html[data-theme] body, html[data-theme] body main, html[data-theme] body .app-notes-center, html[data-theme] body .center_nav { background: var(--sk-drawer) !important; color: var(--sk-ink); }
+html[data-theme] body footer { background: transparent !important; border-top: 1px solid var(--sk-line); color: var(--sk-mute); }
+
+/* Header: quiet, deep brand green */
+html[data-theme] body .info-app { background: linear-gradient(105deg, #073a20, #0c5a31 70%) !important; min-height: 48px; padding-inline: clamp(12px, 3vw, 28px); box-shadow: 0 1px 0 rgba(255, 255, 255, .08) inset; }
+html[data-theme="dark"] body .info-app { background: linear-gradient(105deg, #06150d, #0a2a19 70%) !important; border-bottom: 1px solid var(--sk-line); }
+html[data-theme] body .name-app { letter-spacing: .01em; font-weight: 650; }
+html[data-theme] body .beta-badge { border-radius: 999px; padding: 2px 9px; background: rgba(255, 255, 255, .16); }
+
+/* Workspace tabs → pills */
+html[data-theme] body .workspace-tabs-container, html[data-theme] body .workspace-tabs-wrapper { background: transparent !important; border: 0 !important; }
+html[data-theme] body .workspace-tab { border: 1px solid transparent !important; border-radius: 999px !important; min-height: 40px; padding: 0 14px !important; margin: 8px 4px; background: transparent !important; color: var(--sk-mute); transition: background .18s var(--sk-ease), color .18s; box-shadow: none !important; }
+html[data-theme] body .workspace-tab:hover { background: var(--sk-accent-soft) !important; color: var(--sk-ink); }
+html[data-theme] body .workspace-tab.active { background: var(--sk-card) !important; color: var(--sk-ink); border-color: var(--sk-line) !important; box-shadow: var(--sk-shadow) !important; }
+html[data-theme] body .workspace-tab.active::before, html[data-theme] body .workspace-tab.active::after { display: none !important; }
+html[data-theme] body .workspace-tab-add { border-radius: 999px !important; border: 1px dashed var(--sk-line) !important; background: transparent !important; color: var(--sk-mute); min-height: 40px; min-width: 40px; margin: 8px 4px; }
+
+/* Command row: add + search */
+html[data-theme] body #addNoteButton { background: var(--sk-accent) !important; color: var(--sk-accent-ink) !important; border: 0 !important; border-radius: var(--sk-r-md) !important; min-height: 44px; padding: 0 20px !important; font-weight: 650; letter-spacing: .01em; box-shadow: 0 10px 20px -12px var(--sk-accent); transition: transform .18s var(--sk-ease), box-shadow .18s; }
+html[data-theme] body #addNoteButton:hover { transform: translateY(-1px); box-shadow: 0 14px 24px -12px var(--sk-accent); }
+html[data-theme] body #addNoteButton:active { transform: translateY(0) scale(.98); }
+html[data-theme] body #moreActionsToggle { border-radius: var(--sk-r-md) !important; color: var(--sk-mute); }
+html[data-theme] body #searchInput { min-height: 44px; border-radius: var(--sk-r-md) !important; background: var(--sk-card) !important; color: var(--sk-ink) !important; border: 1px solid var(--sk-line) !important; padding-inline: 16px !important; box-shadow: none !important; transition: border-color .15s, box-shadow .15s; }
+html[data-theme] body #searchInput:focus { border-color: var(--sk-accent) !important; box-shadow: 0 0 0 4px var(--sk-accent-soft) !important; outline: none; }
+html[data-theme] body #searchShortcutHint { background: var(--sk-raise); color: var(--sk-mute); border: 1px solid var(--sk-line); border-radius: 7px; }
+html[data-theme] body .more-actions-menu { background: var(--sk-card) !important; border: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-md) !important; box-shadow: var(--sk-shadow-up) !important; padding: 6px !important; }
+html[data-theme] body .more-actions-menu button { border-radius: 10px !important; }
+
+/* Action dock: one floating pill row */
+html[data-theme] body .btn_view_div { background: var(--sk-card) !important; border: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-lg) !important; box-shadow: var(--sk-shadow) !important; padding: 6px !important; gap: 4px !important; }
+html[data-theme] body .btn_view_div > button, html[data-theme] body .btn_view_div .ln-lock-btn-group button { border: 0 !important; border-radius: var(--sk-r-md) !important; background: transparent !important; color: var(--sk-mute) !important; box-shadow: none !important; min-height: 42px; font-weight: 550; transition: background .15s, color .15s; }
+html[data-theme] body .btn_view_div > button:hover, html[data-theme] body .btn_view_div .ln-lock-btn-group button:hover { background: var(--sk-accent-soft) !important; color: var(--sk-ink) !important; }
+html[data-theme] body .btn_view_div > button.active, html[data-theme] body .btn_view_div > button[aria-pressed="true"] { background: var(--sk-accent-soft) !important; color: var(--sk-accent) !important; }
+html[data-theme] body .btn_view_div > * + * { border-left: 0 !important; }
+
+/* Grid: cards breathe, collapse to one column on phones */
+html[data-theme] body #notesContainer.default-view { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: clamp(12px, 1.8vw, 22px); align-items: stretch; }
+html[data-theme] body .app-notes-center { padding-inline: clamp(12px, 3vw, 40px); }
+
+/* ── The card ── */
+html[data-theme] body .note { background: var(--sk-card) !important; border: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-lg) !important; box-shadow: var(--sk-shadow) !important; color: var(--sk-ink); position: relative; isolation: isolate;
+    transition: transform .22s var(--sk-ease), box-shadow .22s var(--sk-ease), border-color .2s; }
+html[data-theme] body .note::before { display: none !important; }
+html[data-theme] body .note:hover { transform: translateY(-3px); box-shadow: var(--sk-shadow-up) !important; border-color: color-mix(in srgb, var(--note-accent, var(--sk-accent)) 45%, var(--sk-line)) !important; }
+/* spine */
+html[data-theme] body .note::after { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 5px; border-radius: 0 6px 6px 0; background: var(--note-accent, color-mix(in srgb, var(--sk-accent) 38%, var(--sk-line))); pointer-events: none; z-index: 1; transition: top .25s var(--sk-ease), bottom .25s var(--sk-ease); }
+html[data-theme] body .note:hover::after { top: 10px; bottom: 10px; }
+html[data-theme] body .note.note-overdue::after { background: var(--sk-bad); }
+html[data-theme] body .note[data-color] { border-left: 1px solid var(--sk-line) !important; }
+/* pinned: amber notch on the top edge */
+html[data-theme] body .note.pinned { background-image: linear-gradient(225deg, var(--sk-warn-soft) 0, var(--sk-warn-soft) 34px, transparent 35px); }
+/* ruled lines appear under the text on hover — index-card detail */
+html[data-theme] body .noteContent { background-image: repeating-linear-gradient(transparent 0 26px, color-mix(in srgb, var(--sk-line) 55%, transparent) 26px 27px); background-size: 100% 27px; background-position: 0 var(--note-gap); background-repeat: repeat-y; background-origin: content-box; opacity: 1; }
+html[data-theme] body .note:not(:hover) .noteContent { background-image: none; }
+html[data-theme] body .noteContent { color: var(--sk-ink); line-height: 1.65; font-size: 15px; }
+html[data-theme] body .noteContent > h1:first-child, html[data-theme] body .noteContent > h2:first-child, html[data-theme] body .noteContent > h3:first-child { font-size: clamp(18px, 1.5vw + 12px, 22px); line-height: 1.25; letter-spacing: -.01em; font-weight: 700; color: var(--sk-ink); }
+html[data-theme] body .noteContent a { color: var(--sk-accent); text-underline-offset: 3px; }
+html[data-theme] body .noteContent blockquote { border-left: 3px solid var(--sk-accent); background: var(--sk-accent-soft); border-radius: 0 10px 10px 0; margin: .8em 0; padding: 6px 12px; }
+html[data-theme] body .noteContent code { background: var(--sk-raise); border: 1px solid var(--sk-line); border-radius: 6px; padding: 1px 6px; font-size: .88em; }
+html[data-theme] body .noteContent img { border-radius: 12px; }
+
+/* meta row + badges */
+html[data-theme] body .note-footer { color: var(--sk-mute) !important; font-size: 12px !important; padding-left: calc(var(--note-pad) + 4px) !important; }
+html[data-theme] body .note .note-due-badge { border: 0 !important; border-radius: 999px !important; padding: 3px 10px !important; font-weight: 650; background: var(--sk-raise) !important; color: var(--sk-mute) !important; box-shadow: none !important; }
+html[data-theme] body .note .note-due-badge.due-soon { background: var(--sk-warn-soft) !important; color: var(--sk-warn) !important; }
+html[data-theme] body .note .note-due-badge.due-overdue { background: var(--sk-bad-soft) !important; color: var(--sk-bad) !important; }
+
+/* card buttons: text never touches the edge */
+html[data-theme] body .note-buttons { padding-left: calc(var(--note-pad) + 4px) !important; border-top: 1px dashed var(--sk-line) !important; }
+html[data-theme] body .note-buttons button { border: 1px solid var(--sk-line) !important; background: transparent !important; color: var(--sk-mute) !important; border-radius: var(--sk-r-sm) !important; min-height: 38px; padding: 0 14px !important; font-weight: 600; font-size: 13px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: none !important; transition: background .15s, color .15s, border-color .15s; }
+html[data-theme] body .note-buttons button:hover { background: var(--sk-raise) !important; color: var(--sk-ink) !important; }
+html[data-theme] body .note-buttons .editBtn { color: var(--sk-accent) !important; border-color: color-mix(in srgb, var(--sk-accent) 35%, var(--sk-line)) !important; }
+html[data-theme] body .note-buttons .editBtn:hover { background: var(--sk-accent) !important; color: var(--sk-accent-ink) !important; border-color: var(--sk-accent) !important; }
+html[data-theme] body .note-buttons .deleteBtn:hover { background: var(--sk-bad-soft) !important; color: var(--sk-bad) !important; border-color: color-mix(in srgb, var(--sk-bad) 40%, var(--sk-line)) !important; }
+
+/* ── Note settings dialog: status + priority segmented controls (these had lost their styles) ── */
+.nsm-task-status-row, .nsm-priority-row { display: grid; gap: 6px; padding: 4px; border-radius: 14px; background: var(--sk-raise, rgba(127, 127, 127, .1)); border: 1px solid var(--sk-line, rgba(127, 127, 127, .25)); }
+.nsm-task-status-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nsm-priority-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.nsm-status-btn, .nsm-pri-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 0 !important; min-height: 40px !important; padding: 0 8px !important; border: 1px solid transparent !important; border-radius: 10px !important; background: transparent !important; color: var(--sk-mute, var(--text-secondary, #888)) !important; font: 600 13px/1.1 inherit; font-family: inherit; cursor: pointer; text-align: center; overflow-wrap: anywhere; box-shadow: none !important; transition: background .15s, color .15s, box-shadow .15s; }
+.nsm-status-btn:hover, .nsm-pri-btn:hover { background: var(--sk-accent-soft, rgba(15, 147, 71, .11)) !important; color: var(--sk-ink, inherit) !important; }
+.nsm-status-btn.active, .nsm-pri-btn.active { background: var(--sk-card, #fff) !important; color: var(--sk-accent, #0f9347) !important; border-color: var(--sk-line, rgba(127, 127, 127, .3)) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, .18) !important; }
+.nsm-status-btn[data-status="in_progress"].active { color: var(--sk-info, #1d4ed8) !important; }
+.nsm-status-btn[data-status="done"].active { color: var(--sk-accent, #0f9347) !important; }
+.nsm-pri-btn[data-pri="low"].active { color: var(--sk-info, #1d4ed8) !important; }
+.nsm-pri-btn[data-pri="medium"].active { color: var(--sk-warn, #9a5a00) !important; }
+.nsm-pri-btn[data-pri="high"].active { color: var(--sk-bad, #b42318) !important; }
+@media (max-width: 420px) { .nsm-status-btn { flex-direction: column; gap: 4px; min-height: 54px !important; padding: 6px 4px !important; font-size: 12px !important; } .nsm-pri-btn { font-size: 12.5px !important; padding: 0 4px !important; } }
+html[data-theme] body .nsm-panel { background: var(--sk-card) !important; border: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-lg) !important; box-shadow: var(--sk-shadow-up); color: var(--sk-ink); }
+html[data-theme] body .nsm-section { border-bottom: 1px solid var(--sk-line) !important; padding: 14px 18px !important; }
+html[data-theme] body .nsm-section-title { color: var(--sk-mute) !important; text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 650; }
+html[data-theme] body .nsm-footer { background: var(--sk-card) !important; border-top: 1px solid var(--sk-line) !important; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+html[data-theme] body .nsm-btn { border-radius: var(--sk-r-md) !important; min-height: 44px; font-weight: 650; }
+html[data-theme] body .nsm-btn-pri { background: var(--sk-accent) !important; color: var(--sk-accent-ink) !important; border: 0 !important; }
+html[data-theme] body .nsm-input { border-radius: var(--sk-r-sm) !important; background: var(--sk-raise) !important; color: var(--sk-ink) !important; border-color: var(--sk-line) !important; min-height: 42px; }
+
+/* Focus + motion */
+html[data-theme] body :where(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 3px solid color-mix(in srgb, var(--sk-accent) 55%, transparent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html[data-theme] body .note, html[data-theme] body .note::after, html[data-theme] body #addNoteButton { transition: none !important; } html[data-theme] body .note:hover { transform: none; } }
+
+/* Phones: edge-to-edge cards, dock scrolls, comfortable thumb targets */
+@media (max-width: 760px) {
+    html[data-theme] body #notesContainer.default-view { grid-template-columns: 1fr !important; gap: 12px !important; padding: 0 !important; }
+    html[data-theme] body .app-notes-center { padding-inline: 10px !important; }
+    html[data-theme] body .note:hover { transform: none; }
+    html[data-theme] body .btn_view_div { border-radius: var(--sk-r-md) !important; }
+}
+
+/* Legacy per-ID chrome from action-bar.css (gradients, hard dividers, square corners) → dock look. */
+html[data-theme] body .btn_view_div :is(#toggleViewButton, #toggleTaskBoardButton, #viewCalendarBtn, #graphViewBtn, #siteExportBtn, #pqShareBtn, #appLockBtn, .ln-actionbar-collapse) {
+    background: transparent !important; border: 0 !important; border-radius: var(--sk-r-md) !important; box-shadow: none !important;
+    color: var(--sk-mute) !important; font-weight: 550 !important; }
+html[data-theme] body .btn_view_div :is(#toggleViewButton, #toggleTaskBoardButton, #viewCalendarBtn, #graphViewBtn, #siteExportBtn, #pqShareBtn, #appLockBtn):hover { background: var(--sk-accent-soft) !important; color: var(--sk-ink) !important; }
+html[data-theme] body .btn_view_div :is(#toggleViewButton, #toggleTaskBoardButton).active, html[data-theme] body .btn_view_div :is(#toggleViewButton, #toggleTaskBoardButton)[aria-pressed="true"] { background: var(--sk-accent-soft) !important; color: var(--sk-accent) !important; font-weight: 650 !important; }
+html[data-theme] body .btn_view_div > *:last-child { border-radius: var(--sk-r-md) !important; }
+@media (max-width: 1000px) { html[data-theme] body .btn_view_div > * { flex-shrink: 0 !important; } html[data-theme] body .btn_view_div { overflow-x: auto; scrollbar-width: none; } }
+@media (max-width: 1100px) { html[data-theme] body .btn_view_div #pqShareBtn { flex: 0 0 auto !important; min-width: max-content !important; padding: 0 14px !important; } }

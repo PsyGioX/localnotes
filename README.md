@@ -620,6 +620,12 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.19.0
+- **🎨 New skin — "index cards in a sealed drawer":** notes are index cards with a coloured spine (own colour, red when overdue, amber corner when pinned), ruled lines on hover, one shared token set for light/dark, floating action dock, pill workspace tabs, calmer header, AA contrast, visible focus, reduced-motion support.
+- **🧩 Fixed:** Task status / Priority blocks in Note settings lost their styles when the board CSS was replaced — rebuilt as segmented controls.
+- **🔗 PWA:** pages now link the full `manifest.json` (they used a minimal `site.webmanifest`); installed app no longer captures every link (`handle_links`), so policy pages open normally.
+- **📱 Layout:** note buttons keep text clear of the edges; legacy mobile rules removed; dock never squeezes its buttons.
+
 ### v1.18.0
 - **🔐 Post-quantum:** `.note` format NV6 (header authenticated, key commitment, KDF-iteration clamp); hybrid X25519 + ML-KEM-1024 sharing with optional ML-DSA-87 signatures. Older formats still open. Crypto lives in one shared module (`js/note-crypto-core.js`); ~220 lines of duplicated legacy code removed from `index.js`.
 - **✅ Task Board 2.0:** custom columns, WIP limits, smart quick-add, touch/keyboard drag, filters, swimlanes, undo.

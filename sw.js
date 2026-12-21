@@ -11,7 +11,7 @@
  * Исходники: https://github.com/PsyGioX/localnotes — Сайт: https://localnotes-three.vercel.app
  */
 // Service Worker для Local Notes
-const CACHE_VERSION = 'v1.18.5-pq-mobile-open';
+const CACHE_VERSION = 'v1.19.0-skin';
 const STATIC_CACHE  = `static-${CACHE_VERSION}`;
 const DYNAMIC_CACHE = `dynamic-${CACHE_VERSION}`;
 const CACHE_LIMIT   = 60;
@@ -144,7 +144,6 @@ const STATIC_FILES = [
     '/favicon/apple-touch-icon.png',
     '/favicon/favicon.ico',
     '/favicon/browserconfig.xml',
-    '/favicon/site.webmanifest',
 
     // Cookies banner
     '/cookies_banner_universal/cookies-banner.js'
