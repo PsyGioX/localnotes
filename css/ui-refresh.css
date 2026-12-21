@@ -416,7 +416,7 @@ html[data-theme] body .btn_view_div > * { margin-inline: 0; }
 @media (min-width: 681px) and (max-width: 760px) { html[data-theme] body .btn_view_div { gap: 6px !important; } html[data-theme] body .btn_view_div #pqShareBtn, html[data-theme] body .btn_view_div #appLockBtnGroup { flex: 0 0 auto; margin-inline: 2px; } }
 @media (min-width: 681px) and (max-width: 760px) { html[data-theme] body .btn_view_div { flex-wrap: nowrap !important; overflow-x: auto; } }
 
-/* ===== 1.20.2 defect sweep ===== */
+/* ===== 1.20.4 defect sweep ===== */
 /* Confirm/error dialogs: inline emphasis, clean action row, real danger button */
 html[data-theme] body .modal-content-error p strong, html[data-theme] body .modal-content-warning p strong { display: inline !important; background: none !important; padding: 0 !important; border-radius: 0; font-family: inherit !important; font-size: inherit !important; font-weight: 700; color: var(--sk-accent) !important; overflow-wrap: break-word; word-break: normal; }
 html[data-theme] body .modal-content-error .modal-content-inner, html[data-theme] body .modal-content-warning .modal-content-inner { padding: 26px 26px 18px !important; }
@@ -449,3 +449,111 @@ html[data-theme] body .welcome-message .welcome-quick { justify-content: center;
 html[data-theme] body .ln-lock-ack { margin-bottom: 14px !important; }
 html[data-theme] body .ln-lock-pin-input::placeholder { letter-spacing: 0; font-size: .82em; }
 html[data-theme] body .ln-lock-pin-input { text-overflow: ellipsis; }
+
+/* note footer: date centred between the card edge and the buttons, equal breathing room */
+html[data-theme] body .note-footer { padding: 12px var(--note-pad) 14px !important; justify-content: flex-start; align-items: center; min-height: 40px; }
+html[data-theme] body .note-footer-date { padding: 0; line-height: 1.3; }
+
+/* ===== 1.20.4 — remaining surfaces moved to the skin ===== */
+html[data-theme] body :is(#languageSelect, #themeSelect) { background: var(--sk-card) !important; color: var(--sk-ink) !important; border: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-sm) !important; min-height: 36px; }
+html[data-theme] body #moreActionsToggle { background: var(--sk-card) !important; border: 1px solid var(--sk-line) !important; color: var(--sk-ink) !important; }
+html[data-theme] body #moreActionsToggle:hover { background: var(--sk-accent-soft) !important; }
+html[data-theme] body a.beta-badge { background: var(--sk-accent-soft) !important; color: var(--sk-accent) !important; border: 1px solid color-mix(in srgb, var(--sk-accent) 35%, transparent) !important; }
+html[data-theme="dark"] body a.beta-badge { color: #9be8b8 !important; }
+html[data-theme] body #lnNetSegmented { background: var(--sk-raise) !important; border: 1px solid var(--sk-line); border-radius: 999px; }
+
+/* sidebar */
+html[data-theme] body aside.ln-sidebar { background: var(--sk-card) !important; border-color: var(--sk-line) !important; color: var(--sk-ink); box-shadow: var(--sk-shadow-up); }
+html[data-theme] body .ln-sidebar-header, html[data-theme] body .ln-sidebar-selection-bar { background: transparent !important; border-color: var(--sk-line) !important; }
+html[data-theme] body .ln-sidebar-search { background: var(--sk-raise) !important; color: var(--sk-ink) !important; border: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-md) !important; }
+html[data-theme] body .ln-sidebar-search:focus { border-color: var(--sk-accent) !important; box-shadow: 0 0 0 4px var(--sk-accent-soft) !important; outline: none; }
+html[data-theme] body .ln-sidebar-search-icon { background: transparent !important; color: var(--sk-mute); }
+html[data-theme] body .ln-sidebar-item { border-radius: var(--sk-r-md) !important; color: var(--sk-ink); background: transparent; }
+html[data-theme] body .ln-sidebar-item:hover { background: var(--sk-accent-soft) !important; }
+html[data-theme] body .ln-sidebar-item-active { background: var(--sk-accent-soft) !important; box-shadow: inset 3px 0 0 var(--sk-accent); }
+html[data-theme] body .ln-sidebar-item-snippet, html[data-theme] body .ln-sidebar-empty-text { color: var(--sk-mute) !important; }
+html[data-theme] body #sidebarToggleTab { background: var(--sk-card) !important; color: var(--sk-mute) !important; border: 1px solid var(--sk-line) !important; box-shadow: var(--sk-shadow); }
+html[data-theme] body .ln-sidebar-backdrop { background: var(--sk-scrim) !important; }
+
+/* calendar */
+html[data-theme] body .cal-header, html[data-theme] body .cal-body { background: transparent !important; border-color: var(--sk-line) !important; }
+html[data-theme] body .cal-month { background: var(--sk-raise) !important; color: var(--sk-ink) !important; border: 1px solid var(--sk-line); border-radius: var(--sk-r-sm); }
+html[data-theme] body :is(.cal-nav-btn, .cal-today-btn, .cal-close-btn, .cal-view-btn) { background: var(--sk-raise) !important; color: var(--sk-ink) !important; border: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-sm) !important; }
+html[data-theme] body :is(.cal-nav-btn, .cal-today-btn, .cal-close-btn, .cal-view-btn):hover { background: var(--sk-accent-soft) !important; }
+html[data-theme] body .cal-view-btn.active { background: var(--sk-accent) !important; color: var(--sk-accent-ink) !important; border-color: transparent !important; }
+html[data-theme] body .cal-dow { background: transparent !important; color: var(--sk-mute) !important; }
+html[data-theme] body .cal-day { background: var(--sk-card) !important; border: 1px solid var(--sk-line) !important; color: var(--sk-ink); border-radius: var(--sk-r-sm); }
+html[data-theme] body .cal-day.cal-day-empty { background: transparent !important; border-color: transparent !important; }
+html[data-theme] body .cal-day.cal-today { background: var(--sk-accent-soft) !important; border-color: var(--sk-accent) !important; }
+html[data-theme] body .cal-day-num { background: transparent !important; color: var(--sk-ink) !important; }
+html[data-theme] body .cal-day.cal-today .cal-day-num { background: var(--sk-accent) !important; color: var(--sk-accent-ink) !important; }
+html[data-theme] body .cal-note-chip { background: var(--sk-accent-soft) !important; color: var(--sk-ink) !important; border-radius: 8px; }
+html[data-theme] body .cal-note-chip.cal-overdue { background: var(--sk-bad-soft) !important; }
+html[data-theme] body .cal-agenda-item { background: var(--sk-card); border: 1px solid var(--sk-line); border-radius: var(--sk-r-md); }
+
+/* graph, command palette, site export */
+html[data-theme] body :is(.lngv-box, .lnp-box, .lnse-box) { background: var(--sk-card) !important; color: var(--sk-ink) !important; border: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-xl) !important; box-shadow: var(--sk-shadow-up) !important; overflow: hidden; }
+html[data-theme] body :is(.lngv-hd, .lnse-hd) { background: var(--sk-card) !important; color: var(--sk-ink) !important; border-bottom: 1px solid var(--sk-line) !important; }
+html[data-theme] body :is(.lngv-hd, .lnse-hd) :is(h2, h3, .lnse-sub, span) { color: inherit; }
+html[data-theme] body .lnse-ft { background: var(--sk-raise) !important; border-top: 1px solid var(--sk-line) !important; }
+html[data-theme] body :is(.lngv-search, .lngv-select, .lnse-select, .lnse-input, .lnp-input) { background: var(--sk-raise) !important; color: var(--sk-ink) !important; border: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-md) !important; }
+html[data-theme] body :is(.lngv-search, .lngv-select, .lnse-select, .lnse-input, .lnp-input):focus { border-color: var(--sk-accent) !important; box-shadow: 0 0 0 4px var(--sk-accent-soft) !important; outline: none; }
+html[data-theme] body :is(.lngv-stats, .lngv-tip) { background: var(--sk-card) !important; color: var(--sk-ink) !important; border: 1px solid var(--sk-line); border-radius: var(--sk-r-sm); backdrop-filter: blur(6px); }
+html[data-theme] body .lnse-btn.primary { background: var(--sk-accent) !important; color: var(--sk-accent-ink) !important; border-color: transparent !important; border-radius: var(--sk-r-md) !important; }
+html[data-theme] body .lnse-btn:not(.primary) { background: var(--sk-raise) !important; color: var(--sk-ink) !important; border: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-md) !important; }
+html[data-theme] body .lnse-warn { background: var(--sk-warn-soft) !important; color: var(--sk-warn) !important; border-radius: var(--sk-r-sm); }
+html[data-theme] body .lnp-item { border-radius: var(--sk-r-md); color: var(--sk-ink); } html[data-theme] body .lnp-item.lnp-active { background: var(--sk-accent-soft) !important; }
+html[data-theme] body .lnp-grouphd, html[data-theme] body .lnp-snippet, html[data-theme] body .lnp-esc { color: var(--sk-mute) !important; }
+html[data-theme] body :is(.lngv-ov, .lnp-ov, .lnse-ov, .cal-overlay) { background: var(--sk-scrim) !important; }
+
+/* board leftovers */
+html[data-theme] body :is(button.tb-chip, .tb-due, .tb-tag) { background: var(--sk-raise) !important; color: var(--sk-ink) !important; border: 1px solid var(--sk-line) !important; }
+html[data-theme] body button.tb-chip.active, html[data-theme] body button.tb-chip.on { background: var(--sk-accent-soft) !important; color: var(--sk-accent) !important; border-color: color-mix(in srgb, var(--sk-accent) 40%, var(--sk-line)) !important; }
+html[data-theme] body .tb-seg button.on { background: var(--sk-accent) !important; color: var(--sk-accent-ink) !important; }
+html[data-theme] body .tb-due-overdue { background: var(--sk-bad-soft) !important; color: var(--sk-bad) !important; border-color: transparent !important; }
+html[data-theme] body .tb-due-today { background: var(--sk-warn-soft) !important; color: var(--sk-warn) !important; border-color: transparent !important; }
+html[data-theme] body .tb-due-soon { background: var(--sk-info-soft) !important; color: var(--sk-info) !important; border-color: transparent !important; }
+
+/* editor leftovers */
+html[data-theme] body #editModal { background: var(--sk-scrim) !important; }
+html[data-theme] body #editModal .modal-buttons-container { background: var(--sk-card) !important; border-top: 1px solid var(--sk-line) !important; }
+html[data-theme] body .lne-style-tile { background: var(--sk-raise) !important; color: var(--sk-ink) !important; border: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-sm) !important; }
+html[data-theme] body div#editModal.modal { background: var(--sk-drawer) !important; }
+html[data-theme] body div#editModal.modal .modal-content .modal-buttons-container { background: var(--sk-card) !important; border-top: 1px solid var(--sk-line) !important; }
+html[data-theme] body button#moreActionsToggle.more-actions-toggle { background: var(--sk-card) !important; color: var(--sk-ink) !important; border: 1px solid var(--sk-line) !important; }
+
+/* Legacy tokens now resolve to the skin, so every old rule that still reads them follows the new palette */
+html[data-theme] { --modal-bg: var(--sk-card); --modal-border: var(--sk-line); --bg-secondary: var(--sk-raise); --card-bg: var(--sk-card); --input-bg: var(--sk-raise); --button-bg: var(--sk-raise); --button-border: var(--sk-line); --button-hover: color-mix(in srgb, var(--sk-accent) 12%, var(--sk-raise)); --border-color: var(--sk-line); }
+html[data-theme] { --text-color: var(--sk-ink); --text-secondary: var(--sk-mute); --bg-color: var(--sk-drawer); }
+html[data-theme] body button#moreActionsToggle.more-actions-toggle[aria-expanded="true"] { background: var(--sk-accent-soft) !important; color: var(--sk-accent) !important; border-color: color-mix(in srgb, var(--sk-accent) 40%, var(--sk-line)) !important; }
+
+/* Checklist progress: a quiet meter that matches the card */
+html[data-theme] body .checklist-progress { margin: 4px 0 12px !important; padding: 10px 12px 12px !important; background: var(--sk-raise) !important; border: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-md) !important; box-shadow: none !important; }
+html[data-theme] body .checklist-progress-header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 8px !important; }
+html[data-theme] body .checklist-progress-label { font-size: 12.5px !important; font-weight: 600; color: var(--sk-ink) !important; letter-spacing: 0; }
+html[data-theme] body .checklist-progress-pct { font-size: 12px !important; font-weight: 700; color: var(--sk-mute) !important; font-variant-numeric: tabular-nums; }
+html[data-theme] body .checklist-progress-bar-track { height: 6px !important; background: var(--sk-line) !important; border-radius: 999px !important; overflow: hidden; }
+html[data-theme] body .checklist-progress-bar-fill { height: 100% !important; background: var(--sk-accent) !important; border-radius: 999px !important; box-shadow: none !important; transition: width .35s var(--sk-ease); }
+html[data-theme] body .checklist-progress-bar-fill[style*="width:0%"], html[data-theme] body .checklist-progress-bar-fill[style*="width: 0%"] { min-width: 0; }
+html[data-theme] body .checklist-progress-bar-fill[style*="width:100%"], html[data-theme] body .checklist-progress-bar-fill[style*="width: 100%"] { background: var(--sk-accent) !important; }
+html[data-theme] body .note:has(.checklist-progress-bar-fill[style*="width:100%"]) .checklist-progress-pct { color: var(--sk-accent) !important; }
+
+/* "All notes" panel and its tab */
+@media (min-width: 901px) { html[data-theme] body button#sidebarToggleTab.ln-sidebar-toggle-tab { width: 40px; height: 72px; border: 1px solid var(--sk-line) !important; border-right: 0 !important; border-radius: var(--sk-r-md) 0 0 var(--sk-r-md) !important; background: var(--sk-card) !important; color: var(--sk-mute) !important; box-shadow: -6px 0 18px -10px rgba(0,0,0,.45) !important; font-size: 18px; transition: right .28s ease, background .15s, color .15s, width .15s; } }
+@media (min-width: 901px) { html[data-theme] body button#sidebarToggleTab.ln-sidebar-toggle-tab:hover { width: 44px; background: var(--sk-accent-soft) !important; color: var(--sk-accent) !important; } }
+html[data-theme] body button#sidebarToggleTab.ln-sidebar-toggle-tab.ln-sidebar-open { background: var(--sk-accent) !important; color: var(--sk-accent-ink) !important; border-color: var(--sk-accent) !important; }
+html[data-theme] body button#sidebarToggleTab:focus-visible { outline: 2px solid var(--sk-accent); outline-offset: -3px; }
+html[data-theme] body aside.ln-sidebar { border-left: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-xl) 0 0 var(--sk-r-xl); overflow: hidden; width: 340px; max-width: 92vw; }
+@media (min-width: 901px) { html[data-theme] body button#sidebarToggleTab.ln-sidebar-toggle-tab.ln-sidebar-open { right: 340px; } }
+html[data-theme] body .ln-sidebar-header { padding: 20px 18px 14px !important; gap: 10px; }
+html[data-theme] body .ln-sidebar-heading { gap: 8px; color: var(--sk-ink); }
+html[data-theme] body .ln-sidebar-title { font-size: 17px; font-weight: 700; letter-spacing: -.01em; color: var(--sk-ink) !important; }
+html[data-theme] body :is(.ln-sidebar-close, .ln-sidebar-clear-selection) { width: 38px; height: 38px; border-radius: 12px !important; background: transparent !important; color: var(--sk-mute) !important; border: 0 !important; display: inline-grid; place-items: center; }
+html[data-theme] body :is(.ln-sidebar-close, .ln-sidebar-clear-selection):hover { background: var(--sk-accent-soft) !important; color: var(--sk-ink) !important; }
+html[data-theme] body .ln-sidebar-search-wrap { margin: 14px 16px 6px !important; }
+html[data-theme] body .ln-sidebar-list { padding: 6px 10px 18px; scrollbar-width: thin; }
+html[data-theme] body .ln-sidebar-item { padding: 11px 12px !important; margin: 2px 0; border: 1px solid transparent; }
+html[data-theme] body .ln-sidebar-item-title { font-weight: 650; color: var(--sk-ink) !important; }
+html[data-theme] body .ln-sidebar-item-active { border-color: color-mix(in srgb, var(--sk-accent) 35%, transparent) !important; }
+@media (max-width: 900px) { html[data-theme] body aside.ln-sidebar { width: 90vw; max-width: 380px; border-radius: var(--sk-r-lg) 0 0 var(--sk-r-lg); } html[data-theme] body button#sidebarToggleTab.ln-sidebar-toggle-tab { width: 48px; height: 48px; border: 1px solid var(--sk-line) !important; border-radius: 50% !important; box-shadow: var(--sk-shadow-up) !important; } html[data-theme] body button#sidebarToggleTab.ln-sidebar-toggle-tab.ln-sidebar-open { right: 18px; } }
+html[data-theme] body button#moreActionsToggle.more-actions-toggle { border-radius: var(--sk-r-md) !important; min-width: 44px; min-height: 44px; box-shadow: none !important; }

@@ -35,20 +35,20 @@ document.addEventListener('DOMContentLoaded', function() {
 // Load non-critical CSS asynchronously (replaces onload= event handlers on <link> tags)
 (function() {
     var sheets = [
-        '/css/img.css?v=1.20.2',
+        '/css/img.css?v=1.20.4',
         '/localnoteseditor/bootstrap-icons/font/bootstrap-icons.min.css',
-        '/css/highlight.css?v=1.20.2',
-        '/localnoteseditor/styles.css?v=1.20.2',
-        '/css/editor-modal.css?v=1.20.2',
-        '/css/apple.css?v=1.20.2',
-        '/css/tags-calendar.css?v=1.20.2',
-        '/css/workspaces.css?v=1.20.2',
-        '/css/task-board.css?v=1.20.2',
-        '/css/action-bar.css?v=1.20.2',
-        '/css/onboarding-tour.css?v=1.20.2',
-        '/css/sidebar.css?v=1.20.2',
-        '/css/modal-system.css?v=1.20.2',
-        '/css/editor-fullpage.css?v=1.20.2'
+        '/css/highlight.css?v=1.20.4',
+        '/localnoteseditor/styles.css?v=1.20.4',
+        '/css/editor-modal.css?v=1.20.4',
+        '/css/apple.css?v=1.20.4',
+        '/css/tags-calendar.css?v=1.20.4',
+        '/css/workspaces.css?v=1.20.4',
+        '/css/task-board.css?v=1.20.4',
+        '/css/action-bar.css?v=1.20.4',
+        '/css/onboarding-tour.css?v=1.20.4',
+        '/css/sidebar.css?v=1.20.4',
+        '/css/modal-system.css?v=1.20.4',
+        '/css/editor-fullpage.css?v=1.20.4'
     ];
     sheets.forEach(function(href) {
         var link = document.createElement('link');

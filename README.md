@@ -620,6 +620,12 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.20.4
+- **🎨 Polish:** "All notes" panel and its tab (attached edge tab on desktop, round button on phones, search icon inside the field), checklist progress meter, calendar (only today gets the filled day badge), rounded "⋯" button; assets `?v=1.20.4`.
+
+### v1.20.3
+- **🎨 Remaining surfaces on the new skin:** sidebar, calendar, graph, command palette, site export, board chips and due badges, language/theme selects, editor shell and the legacy colour tokens (`--modal-bg`, `--bg-secondary`, `--button-bg`, `--border-color`…) now resolve to the skin palette; note footer date has balanced padding; assets `?v=1.20.3`.
+
 ### v1.20.2
 - **🧹 Welcome panel** is centred and spans the whole grid at any window size (it was squeezed into the first column); lock setup: spacing under the acknowledgement box and a placeholder that fits; assets moved to `?v=1.20.2`.
 

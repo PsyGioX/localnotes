@@ -19,7 +19,7 @@
     function loadCss() {
         if (document.getElementById('pqCss')) return;
         const l = document.createElement('link');
-        l.id = 'pqCss'; l.rel = 'stylesheet'; l.href = '/css/pq.css?v=1.20.2';
+        l.id = 'pqCss'; l.rel = 'stylesheet'; l.href = '/css/pq.css?v=1.20.4';
         document.head.appendChild(l);
     }
     function loadScript(src) {
@@ -33,8 +33,8 @@
     }
     async function ensureLib() {
         if (window.LNPQ && window.LNPQ.ready()) return;
-        if (!window.LNPQC_PRIMS) await loadScript('/js/vendor/pqc-prims.js?v=1.20.2');
-        if (!window.LNPQ) await loadScript('/js/pq-crypto.js?v=1.20.2');
+        if (!window.LNPQC_PRIMS) await loadScript('/js/vendor/pqc-prims.js?v=1.20.4');
+        if (!window.LNPQ) await loadScript('/js/pq-crypto.js?v=1.20.4');
     }
 
     async function loadIdentity() {
