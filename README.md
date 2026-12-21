@@ -620,6 +620,12 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.20.2
+- **🧹 Welcome panel** is centred and spans the whole grid at any window size (it was squeezed into the first column); lock setup: spacing under the acknowledgement box and a placeholder that fits; assets moved to `?v=1.20.2`.
+
+### v1.20.1
+- **🧹 Style fixes:** delete/confirm dialogs (inline name instead of a boxed chip, clean action row, real danger button, stacked buttons on small phones); workspace tabs no longer clip the colour bar; assets moved to `?v=1.20.1`.
+
 ### v1.20.0
 - **🎨 One skin everywhere:** dialogs (confirm/error, Note settings, calendar, themes, workspaces), the Quantum-safe window and the Task Board now share the same tokens, radii, buttons, inputs and focus ring in light and dark.
 - **✍️ Editor:** pill ribbon tabs that scroll on phones, paper sheet on a tinted canvas, neutral status bar, accent Save button, safe-area bottom bar, 40px touch targets.

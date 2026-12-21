@@ -415,3 +415,37 @@ html[data-theme] body .tb-list-group, html[data-theme] body .tb-lane { border-co
 html[data-theme] body .btn_view_div > * { margin-inline: 0; }
 @media (min-width: 681px) and (max-width: 760px) { html[data-theme] body .btn_view_div { gap: 6px !important; } html[data-theme] body .btn_view_div #pqShareBtn, html[data-theme] body .btn_view_div #appLockBtnGroup { flex: 0 0 auto; margin-inline: 2px; } }
 @media (min-width: 681px) and (max-width: 760px) { html[data-theme] body .btn_view_div { flex-wrap: nowrap !important; overflow-x: auto; } }
+
+/* ===== 1.20.2 defect sweep ===== */
+/* Confirm/error dialogs: inline emphasis, clean action row, real danger button */
+html[data-theme] body .modal-content-error p strong, html[data-theme] body .modal-content-warning p strong { display: inline !important; background: none !important; padding: 0 !important; border-radius: 0; font-family: inherit !important; font-size: inherit !important; font-weight: 700; color: var(--sk-accent) !important; overflow-wrap: break-word; word-break: normal; }
+html[data-theme] body .modal-content-error .modal-content-inner, html[data-theme] body .modal-content-warning .modal-content-inner { padding: 26px 26px 18px !important; }
+html[data-theme] body .modal-content-error h3 { color: var(--sk-ink) !important; margin-bottom: 14px; }
+html[data-theme] body .modal-content-error p { margin: 0 0 14px !important; }
+html[data-theme] body .modal-content-error .modal-buttons-container, html[data-theme] body .modal-content-warning .modal-buttons-container { display: flex; gap: 10px; padding: 4px 26px 24px !important; margin: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+html[data-theme] body .modal-content-error .modal-buttons-container button, html[data-theme] body .modal-content-warning .modal-buttons-container button { flex: 1 1 0; justify-content: center; display: inline-flex; align-items: center; gap: 8px; }
+html[data-theme] body .modal:not(#editModal) .modal-buttons-container button.ws-delete-confirm-btn, html[data-theme] body .modal:not(#editModal) .modal-buttons-container button.btn-danger { background: var(--sk-bad) !important; color: #fff !important; border-color: transparent !important; }
+html[data-theme="dark"] body .modal:not(#editModal) .modal-buttons-container button.ws-delete-confirm-btn { color: #2a0705 !important; }
+html[data-theme] body .modal:not(#editModal) .modal-buttons-container button.ws-delete-confirm-btn:hover { filter: brightness(1.08); background: var(--sk-bad) !important; }
+@media (max-width: 420px) { html[data-theme] body .modal-content-error .modal-buttons-container { flex-direction: column-reverse; } }
+
+/* Workspace tabs: drop the clipped colour bar, keep the colour dot; room for shadows */
+html[data-theme] body .workspace-tab::before, html[data-theme] body .workspace-tab.active::before { display: none !important; }
+html[data-theme] body .workspace-tabs-container { background: transparent !important; border-bottom: 1px solid var(--sk-line) !important; }
+html[data-theme] body .workspace-tabs-wrapper { padding: 6px 12px 8px 16px !important; align-items: center !important; gap: 4px; overflow-y: visible; }
+html[data-theme] body .workspace-tab { margin: 0 !important; min-height: 40px; align-items: center; gap: 8px; }
+html[data-theme] body .workspace-tab.active { box-shadow: var(--sk-shadow) !important; background: var(--sk-card) !important; border-color: color-mix(in srgb, var(--ws-accent, var(--sk-accent)) 40%, var(--sk-line)) !important; }
+html[data-theme] body .workspace-tab-add { margin: 0 4px !important; }
+html[data-theme] body .workspace-tab-menu { min-width: 28px; min-height: 28px; border-radius: 999px; }
+
+/* Welcome panel: always spans the whole grid and sits in the centre */
+html[data-theme] body #notesContainer .welcome-message { grid-column: 1 / -1 !important; justify-self: center !important; width: min(100%, 880px) !important; max-width: 880px; box-sizing: border-box; margin: clamp(12px, 3vw, 28px) auto clamp(20px, 4vw, 36px) !important; background: var(--sk-card) !important; border: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-xl) !important; box-shadow: var(--sk-shadow) !important; color: var(--sk-ink); }
+html[data-theme] body .welcome-message .welcome-content { width: 100%; max-width: 100%; margin: 0 auto; box-sizing: border-box; padding: clamp(22px, 4vw, 40px) clamp(16px, 4vw, 36px); text-align: center; }
+html[data-theme] body .welcome-message .welcome-header { max-width: 720px; margin: 0 auto 24px; }
+html[data-theme] body .welcome-message .welcome-section { width: 100%; box-sizing: border-box; }
+html[data-theme] body .welcome-message .welcome-quick { justify-content: center; }
+
+/* Lock setup: spacing under the acknowledgement, placeholder that fits */
+html[data-theme] body .ln-lock-ack { margin-bottom: 14px !important; }
+html[data-theme] body .ln-lock-pin-input::placeholder { letter-spacing: 0; font-size: .82em; }
+html[data-theme] body .ln-lock-pin-input { text-overflow: ellipsis; }
