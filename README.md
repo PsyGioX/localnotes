@@ -620,6 +620,12 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.20.0
+- **🎨 One skin everywhere:** dialogs (confirm/error, Note settings, calendar, themes, workspaces), the Quantum-safe window and the Task Board now share the same tokens, radii, buttons, inputs and focus ring in light and dark.
+- **✍️ Editor:** pill ribbon tabs that scroll on phones, paper sheet on a tinted canvas, neutral status bar, accent Save button, safe-area bottom bar, 40px touch targets.
+- **📱 Action bar:** stays on a single scrolling row at 681-760px (no wrapped or touching buttons).
+- **🔖 Version:** all assets, loaders, worker and service worker moved to `?v=1.20.0` / cache `v1.20.0`.
+
 ### v1.19.0
 - **🎨 New skin — "index cards in a sealed drawer":** notes are index cards with a coloured spine (own colour, red when overdue, amber corner when pinned), ruled lines on hover, one shared token set for light/dark, floating action dock, pill workspace tabs, calmer header, AA contrast, visible focus, reduced-motion support.
 - **🧩 Fixed:** Task status / Priority blocks in Note settings lost their styles when the board CSS was replaced — rebuilt as segmented controls.
@@ -632,7 +638,7 @@ Click the install icon in Chrome/Edge address bar and confirm.
 - **🎨 UI:** redesigned note cards and action bar (`css/ui-refresh.css`); landing page updated in all 12 languages.
 - **🛡️ Hardening:** HTML/PDF export now sanitised with DOMPurify; HSTS, nosniff, COOP/CORP and Permissions-Policy headers; console filtering removed so CSP errors stay visible.
 - **🔎 SEO:** fixed `beta.html` hreflang/og:url (wrong domain, `ua` → `uk`), `robots.txt` no longer blocks `/landing/`, refreshed sitemaps, `og:locale` on landing pages, manifest icons split into `any` and `maskable`.
-- **🧹 Cleanup:** one asset version (`?v=1.18.0`) everywhere, deprecated `X-XSS-Protection` meta removed, 89 new strings × 12 languages.
+- **🧹 Cleanup:** one asset version (`?v=1.20.0`) everywhere, deprecated `X-XSS-Protection` meta removed, 89 new strings × 12 languages.
 
 ### v1.12.0 (current)
 - **🔓 Optional lock** — the first-run screen now has **Start without a password**: notes stay encrypted at rest and open automatically (vault *device mode*). A PIN / access file can be added later from the lock settings, and removed again (confirmed with the current PIN, file or recovery phrase). The toolbar button reads **Protect** while no password is set.

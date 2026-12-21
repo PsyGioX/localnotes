@@ -272,3 +272,146 @@ html[data-theme] body .btn_view_div :is(#toggleViewButton, #toggleTaskBoardButto
 html[data-theme] body .btn_view_div > *:last-child { border-radius: var(--sk-r-md) !important; }
 @media (max-width: 1000px) { html[data-theme] body .btn_view_div > * { flex-shrink: 0 !important; } html[data-theme] body .btn_view_div { overflow-x: auto; scrollbar-width: none; } }
 @media (max-width: 1100px) { html[data-theme] body .btn_view_div #pqShareBtn { flex: 0 0 auto !important; min-width: max-content !important; padding: 0 14px !important; } }
+
+/* ═══ 1.19 editor skin — a quiet desk with one sheet of paper ═══ */
+html[data-theme] body #editModal .modal-content { background: var(--sk-drawer) !important; height: 100vh; height: 100dvh; max-height: none; }
+html[data-theme] body .lne-wrapper { background: var(--sk-drawer) !important; color: var(--sk-ink); }
+html[data-theme] body .lne-toolbar { background: var(--sk-card) !important; border-bottom: 1px solid var(--sk-line) !important; box-shadow: 0 8px 20px -18px rgba(0, 0, 0, .6); position: relative; z-index: 3; }
+html[data-theme] body .lne-ribbon-tabs { background: transparent !important; border: 0 !important; gap: 4px; padding: 6px 10px 0; overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; }
+html[data-theme] body .lne-ribbon-tabs::-webkit-scrollbar { display: none; }
+html[data-theme] body .lne-rtab { flex: 0 0 auto; white-space: nowrap; min-height: 38px !important; padding: 0 14px !important; border: 0 !important; border-radius: 999px !important; background: transparent !important; color: var(--sk-mute) !important; font-weight: 600; transition: background .15s, color .15s; }
+html[data-theme] body .lne-rtab:hover { background: var(--sk-accent-soft) !important; color: var(--sk-ink) !important; }
+html[data-theme] body .lne-rtab.active { background: var(--sk-accent-soft) !important; color: var(--sk-accent) !important; box-shadow: none !important; }
+html[data-theme] body .lne-rtab.active::after, html[data-theme] body .lne-rtab.active::before { display: none !important; }
+html[data-theme] body .lne-toolbar-row { background: transparent !important; padding: 6px 10px 8px; }
+html[data-theme] body .lne-grp { border-color: var(--sk-line) !important; }
+html[data-theme] body .lne-grp-label, html[data-theme] body .lne-grp > .lne-lbl { color: var(--sk-mute) !important; font-size: 11px; letter-spacing: 0; text-transform: none; }
+html[data-theme] body .lne-toolbar .lne-btn { border-radius: 9px !important; color: var(--sk-ink); transition: background .12s, color .12s; }
+html[data-theme] body .lne-toolbar .lne-btn:hover { background: var(--sk-accent-soft) !important; }
+html[data-theme] body .lne-toolbar .lne-btn.active, html[data-theme] body .lne-toolbar .lne-btn[aria-pressed="true"] { background: var(--sk-accent-soft) !important; color: var(--sk-accent) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sk-accent) 40%, transparent); }
+html[data-theme] body .lne-toolbar .lne-sel { border-radius: 9px !important; background: var(--sk-raise) !important; color: var(--sk-ink) !important; border: 1px solid var(--sk-line) !important; }
+
+/* Writing surface */
+html[data-theme] body .lne-body { background: var(--sk-drawer) !important; scroll-padding-top: 12px; }
+html[data-theme] body .lne-editor { background: var(--sk-card) !important; color: var(--sk-ink) !important; caret-color: var(--sk-accent); }
+html[data-theme] body .lne-editor.lne-ox-paged { border-radius: 6px; box-shadow: var(--sk-shadow-up); margin-block: clamp(14px, 3vw, 32px); border: 1px solid var(--sk-line); }
+html[data-theme] body .lne-editor h1, html[data-theme] body .lne-editor h2, html[data-theme] body .lne-editor h3 { letter-spacing: -.01em; }
+html[data-theme] body .lne-editor ::selection { background: color-mix(in srgb, var(--sk-accent) 28%, transparent); }
+html[data-theme] body .lne-editor blockquote { border-left: 3px solid var(--sk-accent); background: var(--sk-accent-soft); border-radius: 0 10px 10px 0; padding: 6px 14px; }
+html[data-theme] body .lne-editor img { border-radius: 10px; max-width: 100%; height: auto; }
+html[data-theme] body .lne-editor table { border-collapse: collapse; } html[data-theme] body .lne-editor td, html[data-theme] body .lne-editor th { border-color: var(--sk-line); }
+
+/* Status bar: neutral, not a green slab */
+html[data-theme] body .lne-statusbar { background: var(--sk-card) !important; color: var(--sk-mute) !important; border-top: 1px solid var(--sk-line); min-height: 34px; font-size: 12px; }
+html[data-theme] body .lne-statusbar b, html[data-theme] body .lne-statusbar strong { color: var(--sk-ink); font-weight: 650; }
+html[data-theme] body .lne-pro-sprint { border: 1px solid var(--sk-line) !important; border-radius: 999px !important; color: var(--sk-mute) !important; background: transparent !important; min-height: 30px !important; min-width: 0 !important; }
+html[data-theme] body .lne-pro-fab { background: var(--sk-accent) !important; color: var(--sk-accent-ink) !important; box-shadow: 0 12px 24px -10px var(--sk-accent) !important; }
+
+/* Bottom actions */
+html[data-theme] body #editModal .modal-buttons-container { background: var(--sk-card) !important; border-top: 1px solid var(--sk-line) !important; padding: 10px clamp(12px, 3vw, 24px) calc(10px + env(safe-area-inset-bottom)) !important; gap: 10px; align-items: center; }
+html[data-theme] body #saveNoteButton { background: var(--sk-accent) !important; color: var(--sk-accent-ink) !important; border: 0 !important; border-radius: var(--sk-r-md) !important; min-height: 46px; font-weight: 700; box-shadow: 0 10px 20px -12px var(--sk-accent); }
+html[data-theme] body #cancelNoteButton, html[data-theme] body #noteSettingsBtn { background: transparent !important; color: var(--sk-mute) !important; border: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-md) !important; min-height: 46px; font-weight: 600; }
+html[data-theme] body #cancelNoteButton:hover, html[data-theme] body #noteSettingsBtn:hover { background: var(--sk-raise) !important; color: var(--sk-ink) !important; }
+
+/* Phones: toolbar scrolls sideways with an edge fade, bigger targets, full-bleed paper */
+@media (max-width: 768px) {
+    html[data-theme] body .lne-toolbar-row { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); scroll-snap-type: x proximity; }
+    html[data-theme] body .lne-toolbar-row::-webkit-scrollbar { display: none; }
+    html[data-theme] body .lne-toolbar .lne-btn { min-width: 40px; min-height: 40px; }
+    html[data-theme] body .lne-toolbar .lne-sel { min-height: 40px; font-size: 14px; }
+    html[data-theme] body .lne-editor { padding: 18px 18px 96px !important; font-size: 17px; line-height: 1.7; }
+    html[data-theme] body .lne-body { background: var(--sk-card) !important; }
+    html[data-theme] body .lne-sb-stats span:nth-child(2) { display: none; }
+    html[data-theme] body .lne-sb-stats { gap: 12px; }
+    html[data-theme] body .lne-pro-fab { right: 14px; bottom: 56px; width: 48px; height: 48px; }
+    html[data-theme] body #cancelNoteButton { padding-inline: 14px !important; }
+}
+@media (max-width: 400px) { html[data-theme] body .lne-sb-stats span:nth-child(3) { display: none; } html[data-theme] body #cancelNoteButton span.btn-label, html[data-theme] body #cancelNoteButton { min-width: 0 !important; } }
+@media (prefers-reduced-motion: reduce) { html[data-theme] body .lne-rtab, html[data-theme] body .lne-btn { transition: none !important; } }
+
+/* Editor: feed the skin into the office2024 tokens, then neutralise the coloured status bar. */
+html[data-theme="light"] { --canvas-bg: #e1e8e3; --paper-bg: #ffffff; --accent-fg: #0b7d3c; --accent-soft: rgba(15, 147, 71, .11); --heading-color: #0b4a25; }
+html[data-theme="dark"] { --canvas-bg: #070b09; --paper-bg: #121a15; --accent-fg: #3ad676; --accent-soft: rgba(40, 196, 102, .14); --heading-color: #7ee6a3; }
+html[data-theme] body .lne-wrapper .lne-statusbar, html[data-theme="dark"] body .lne-wrapper .lne-statusbar, html[data-theme] body #editModal .modal-content .lne-statusbar { background: var(--sk-card) !important; color: var(--sk-mute) !important; border-top: 1px solid var(--sk-line) !important; height: 34px; min-height: 34px; }
+html[data-theme] body .lne-wrapper .lne-statusbar span, html[data-theme] body .lne-wrapper .lne-statusbar .lne-zoom * { color: var(--sk-mute) !important; }
+html[data-theme] body .lne-wrapper .lne-statusbar b { color: var(--sk-ink) !important; font-weight: 650; }
+html[data-theme] body .lne-body { background: var(--canvas-bg) !important; }
+@media (max-width: 768px) {
+    html[data-theme] body .lne-body, html[data-theme] body #editModal .lne-body { background: var(--sk-card) !important; }
+    html[data-theme] body .lne-wrapper .lne-statusbar { height: 30px; min-height: 30px; font-size: 11.5px; padding: 0 10px; }
+    html[data-theme] body .lne-toolbar .lne-rtab { flex: 0 0 auto; min-width: 0; height: 38px; padding: 0 14px; font-size: 14px; }
+    html[data-theme] body .lne-body .lne-editor { padding: 18px 18px 96px; font-size: 17px; }
+}
+html[data-theme] body .lne-toolbar .lne-rtab { overflow: visible !important; text-overflow: clip !important; max-width: none !important; }
+html[data-theme] body .lne-zoom input[type="range"] { accent-color: var(--sk-accent); }
+html[data-theme] body .lne-zoom button { color: var(--sk-mute) !important; }
+html[data-theme] body .lne-toolbar .lne-ribbon-tabs { overflow-x: auto !important; flex-wrap: nowrap !important; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+html[data-theme] body .lne-toolbar .lne-ribbon-tabs .lne-rtab { flex: 0 0 auto !important; width: auto !important; min-width: max-content !important; scroll-snap-align: start; }
+
+/* ===== 1.20 — one skin for dialogs, quantum-safe window, task board ===== */
+html[data-theme] { --sk-scrim: rgba(8, 14, 10, .56); --sk-r-xl: 24px; }
+html[data-theme="dark"] { --sk-scrim: rgba(2, 6, 4, .72); }
+
+/* Dialog system: one scrim, one surface, one header/footer rhythm */
+html[data-theme] body .modal:not(#editModal), html[data-theme] body .pq-overlay, html[data-theme] body .nsm-overlay, html[data-theme] body .cal-overlay, html[data-theme] body .dcm-overlay, html[data-theme] body .ws-selector-overlay, html[data-theme] body .theme-modal {
+  background: var(--sk-scrim) !important; -webkit-backdrop-filter: blur(6px) saturate(1.05); backdrop-filter: blur(6px) saturate(1.05); }
+html[data-theme] body .modal:not(#editModal) > .modal-content, html[data-theme] body .modal:not(#editModal) > .modal-content-error, html[data-theme] body .modal:not(#editModal) > .modal-content-warning,
+html[data-theme] body .pq-dialog, html[data-theme] body .nsm-panel, html[data-theme] body .cal-modal, html[data-theme] body .dcm-panel, html[data-theme] body .theme-modal-content, html[data-theme] body .ws-selector-box {
+  background: var(--sk-card) !important; color: var(--sk-ink) !important; border: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-xl) !important; box-shadow: var(--sk-shadow-up) !important; }
+html[data-theme] body .modal-content-error h3, html[data-theme] body .modal-content-warning h3, html[data-theme] body .modal-content-inner h3, html[data-theme] body .pq-title h2, html[data-theme] body .nsm-header h2, html[data-theme] body .nsm-title { color: var(--sk-ink) !important; letter-spacing: -.01em; }
+html[data-theme] body .modal-content-error p, html[data-theme] body .modal-content-warning p { color: var(--sk-mute) !important; line-height: 1.55; }
+html[data-theme] body .modal-content-error::before, html[data-theme] body .modal-content-warning::before { display: none !important; }
+html[data-theme] body .modal-content-inner { padding: 26px 26px 22px; }
+html[data-theme] body .modal:not(#editModal) .modal-buttons-container { gap: 10px; padding: 0; background: transparent; border: 0; }
+/* buttons: primary / ghost / danger */
+html[data-theme] body .modal:not(#editModal) .modal-buttons-container button, html[data-theme] body .modal:not(#editModal) .modal-buttons button, html[data-theme] body .pq-btn, html[data-theme] body .nsm-footer button {
+  min-height: 44px; border-radius: var(--sk-r-md) !important; padding: 0 18px; font-weight: 600; background: var(--sk-raise) !important; color: var(--sk-ink) !important; border: 1px solid var(--sk-line) !important; box-shadow: none !important; transition: background .15s, border-color .15s, transform .15s var(--sk-ease); }
+html[data-theme] body .modal:not(#editModal) .modal-buttons-container button:hover, html[data-theme] body .pq-btn:hover:not(:disabled) { border-color: color-mix(in srgb, var(--sk-accent) 45%, var(--sk-line)) !important; background: var(--sk-accent-soft) !important; }
+html[data-theme] body .modal:not(#editModal) .modal-buttons-container button:is(.save, .confirm, .btn-primary, #confirmYes, #confirmOk), html[data-theme] body .pq-primary { background: var(--sk-accent) !important; color: var(--sk-accent-ink) !important; border-color: transparent !important; box-shadow: 0 10px 20px -12px var(--sk-accent) !important; }
+html[data-theme] body .pq-primary:hover:not(:disabled) { background: var(--sk-accent) !important; filter: brightness(1.07); }
+html[data-theme] body .pq-danger { color: var(--sk-bad) !important; background: var(--sk-bad-soft) !important; border-color: transparent !important; }
+html[data-theme] body :is(.modal, .pq-dialog, .nsm-panel) :is(button, input, textarea, select, [tabindex]):focus-visible { outline: 2px solid var(--sk-accent); outline-offset: 2px; }
+html[data-theme] body :is(.modal:not(#editModal), .pq-dialog, .nsm-panel) :is(input:not([type=checkbox]):not([type=radio]), textarea, select) { background: var(--sk-raise) !important; color: var(--sk-ink) !important; border: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-md) !important; }
+html[data-theme] body :is(.modal:not(#editModal), .pq-dialog, .nsm-panel) :is(input, textarea, select):focus { border-color: var(--sk-accent) !important; box-shadow: 0 0 0 4px var(--sk-accent-soft) !important; outline: none; }
+html[data-theme] body :is(.pq-x, .nsm-close, .modal-close) { border-radius: 12px; color: var(--sk-mute); min-width: 40px; min-height: 40px; }
+html[data-theme] body :is(.pq-x, .nsm-close, .modal-close):hover { background: var(--sk-accent-soft); color: var(--sk-ink); }
+
+/* Quantum-safe window */
+html[data-theme] body .pq-tabs { border-bottom: 1px solid var(--sk-line); gap: 6px; padding: 0 18px 10px; }
+html[data-theme] body .pq-tabs button { border: 0; border-radius: 999px; min-height: 38px; padding: 0 16px; color: var(--sk-mute); opacity: 1; }
+html[data-theme] body .pq-tabs button:hover { background: var(--sk-accent-soft); color: var(--sk-ink); }
+html[data-theme] body .pq-tabs button.active { background: var(--sk-accent-soft); color: var(--sk-accent); border: 0; }
+html[data-theme] body .pq-card, html[data-theme] body .pq-preview { background: var(--sk-raise) !important; border: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-md) !important; }
+html[data-theme] body .pq-preview-head { background: var(--sk-accent-soft); color: var(--sk-accent); border-bottom: 1px solid var(--sk-line); }
+html[data-theme] body .pq-label { color: var(--sk-mute); opacity: 1; }
+html[data-theme] body .pq-fp, html[data-theme] body .pq-link, html[data-theme] body .pq-title > i, html[data-theme] body .pq-hero > i, html[data-theme] body .pq-fp-line code { color: var(--sk-accent); }
+html[data-theme] body .pq-title p, html[data-theme] body .pq-hero p { color: var(--sk-mute); opacity: 1; }
+html[data-theme] body .pq-badge-ok { background: var(--sk-accent-soft); color: var(--sk-accent); } html[data-theme] body .pq-badge-bad { background: var(--sk-bad-soft); color: var(--sk-bad); }
+html[data-theme] body .pq-badge-neutral { background: var(--sk-raise); color: var(--sk-mute); }
+html[data-theme] body .pq-tests .ok i { color: var(--sk-accent); } html[data-theme] body .pq-tests .bad, html[data-theme] body .pq-tests .bad i, html[data-theme] body .pq-fp-line.bad, html[data-theme] body .pq-err i { color: var(--sk-bad); }
+html[data-theme] body .pq-area { background: var(--sk-raise) !important; color: var(--sk-ink) !important; border-color: var(--sk-line) !important; }
+html[data-theme] body .pq-toast { background: var(--sk-ink); color: var(--sk-card); border-radius: var(--sk-r-md); }
+@media (max-width: 520px) { html[data-theme] body .pq-dialog { border-radius: var(--sk-r-xl) var(--sk-r-xl) 0 0 !important; border-bottom: 0 !important; } html[data-theme] body .pq-tabs { padding: 0 12px 10px; overflow-x: auto; flex-wrap: nowrap; } }
+
+/* Task board in the same skin */
+html[data-theme] body .tb-column { background: color-mix(in srgb, var(--tb-col-accent) 6%, var(--sk-drawer)) !important; border: 1px solid color-mix(in srgb, var(--tb-col-accent) 20%, var(--sk-line)) !important; border-radius: var(--sk-r-lg) !important; box-shadow: none; }
+html[data-theme] body .tb-card { background: var(--sk-card) !important; border: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-md) !important; box-shadow: var(--sk-shadow); color: var(--sk-ink); transition: transform .2s var(--sk-ease), box-shadow .2s, border-color .2s; }
+html[data-theme] body .tb-card:hover { transform: translateY(-2px); box-shadow: var(--sk-shadow-up); border-color: color-mix(in srgb, var(--tb-accent, var(--sk-accent)) 45%, var(--sk-line)) !important; }
+html[data-theme] body .tb-card-title { color: var(--sk-ink); } html[data-theme] body .tb-card-preview, html[data-theme] body .tb-column-empty, html[data-theme] body .tb-pop-hint { color: var(--sk-mute); }
+html[data-theme] body .tb-column-count { background: var(--sk-raise); color: var(--sk-ink); border: 1px solid var(--sk-line); }
+html[data-theme] body .tb-toolbar, html[data-theme] body .tb-bar-top, html[data-theme] body .tb-bar-opts { background: transparent; }
+html[data-theme] body :is(.tb-search, .tb-select, .tb-quick-input) { background: var(--sk-card) !important; color: var(--sk-ink) !important; border: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-md) !important; min-height: 40px; }
+html[data-theme] body :is(.tb-search, .tb-select, .tb-quick-input):focus { border-color: var(--sk-accent) !important; box-shadow: 0 0 0 4px var(--sk-accent-soft) !important; outline: none; }
+html[data-theme] body .tb-seg { background: var(--sk-raise); border: 1px solid var(--sk-line); border-radius: 999px; padding: 3px; }
+html[data-theme] body .tb-seg button { border-radius: 999px; color: var(--sk-mute); } html[data-theme] body .tb-seg button.active { background: var(--sk-card); color: var(--sk-accent); box-shadow: var(--sk-shadow); }
+html[data-theme] body .tb-pop { background: var(--sk-card) !important; border: 1px solid var(--sk-line) !important; border-radius: var(--sk-r-md) !important; box-shadow: var(--sk-shadow-up) !important; color: var(--sk-ink); }
+html[data-theme] body .tb-pop-item:hover { background: var(--sk-accent-soft); }
+html[data-theme] body .tb-progress { background: var(--sk-line); } html[data-theme] body .tb-progress-bar { background: var(--sk-accent); }
+html[data-theme] body .tb-due-soon { color: var(--sk-warn); } html[data-theme] body .tb-g-overdue, html[data-theme] body .tb-stat-bad { color: var(--sk-bad); }
+html[data-theme] body .tb-toast { background: var(--sk-ink); color: var(--sk-card); border-radius: var(--sk-r-md); }
+html[data-theme] body .tb-list-group, html[data-theme] body .tb-lane { border-color: var(--sk-line); }
+
+/* Action bar: never let neighbours touch at any width */
+html[data-theme] body .btn_view_div > * { margin-inline: 0; }
+@media (min-width: 681px) and (max-width: 760px) { html[data-theme] body .btn_view_div { gap: 6px !important; } html[data-theme] body .btn_view_div #pqShareBtn, html[data-theme] body .btn_view_div #appLockBtnGroup { flex: 0 0 auto; margin-inline: 2px; } }
+@media (min-width: 681px) and (max-width: 760px) { html[data-theme] body .btn_view_div { flex-wrap: nowrap !important; overflow-x: auto; } }
