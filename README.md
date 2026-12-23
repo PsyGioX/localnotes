@@ -620,6 +620,9 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.21.8
+- **🏷 Tags on cards:** the separate background strip is gone; rounded chips with a colour dot, readable in both themes.
+
 ### v1.21.7
 - **📱 Editor tabs:** extra space above them on phones and tablets so the browser bar does not cover their names.
 - **📱 Editor toolbar:** full width on phones; removed the solid block at its right edge.

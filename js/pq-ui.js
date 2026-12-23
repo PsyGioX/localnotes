@@ -28,8 +28,8 @@
     }
     async function ensureLib() {
         if (window.LNPQ && window.LNPQ.ready()) return;
-        if (!window.LNPQC_PRIMS) await loadScript('/js/vendor/pqc-prims.js?v=1.21.7');
-        if (!window.LNPQ) await loadScript('/js/pq-crypto.js?v=1.21.7');
+        if (!window.LNPQC_PRIMS) await loadScript('/js/vendor/pqc-prims.js?v=1.21.8');
+        if (!window.LNPQ) await loadScript('/js/pq-crypto.js?v=1.21.8');
     }
 
     async function loadIdentity() {

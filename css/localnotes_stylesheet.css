@@ -5456,6 +5456,20 @@ html body .lne-toolbar:not(#_):not(#_)::after { display: none !important; }
   html body #editModal .modal-content .lne-toolbar:not(#_):not(#_) { padding-top: calc(env(safe-area-inset-top, 0px) + 14px) !important; max-height: none !important; box-sizing: border-box; }
 }
 
+/* ---- Card tags: no separate strip, rounded chips with a colour dot ---- */
+html body .note .note-tags:not(#_):not(#_) { background: transparent !important; border: 0 !important; box-shadow: none !important; display: flex; flex-wrap: wrap; gap: 6px; width: 100%; box-sizing: border-box; margin: 0 !important; padding: 2px 0 10px !important; flex: 0 0 100%; }
+html body .note .note-tags .note-tag-pill:not(#_):not(#_) { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 26px; box-sizing: border-box; padding: 3px 11px 3px 9px; border-radius: 999px !important; border: 1px solid color-mix(in srgb, var(--tag-color) 45%, transparent) !important; background: color-mix(in srgb, var(--tag-color) 13%, transparent) !important; color: var(--ln-text-0) !important; font-size: 12px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+html body .note .note-tags .note-tag-pill::before { content: ''; flex: 0 0 8px; height: 8px; border-radius: 50%; background: var(--tag-color); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ln-text-0) 30%, transparent); }
+html body .note .note-tags:not(#_):not(#_):not(#_) { flex-wrap: wrap !important; align-items: center !important; align-content: flex-start; flex: 0 0 auto !important; min-height: 0 !important; height: auto !important; max-height: 62px; overflow-x: hidden !important; overflow-y: auto !important; scrollbar-width: thin; }
+html body .note .note-tags .note-tag-pill:not(#_):not(#_):not(#_) { flex: 0 1 auto !important; height: 26px !important; min-height: 26px !important; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; line-height: 18px; padding-left: 9px !important; }
+html body .note .note-tags .note-tag-pill:not(#_)::before { display: inline-block; width: 8px; height: 8px; margin-right: 6px; vertical-align: 0; }
+html body .note > .note-buttons:not(#_) { flex: 0 0 auto !important; height: auto !important; max-height: none !important; }
+html body .note > .noteContent:not(#_):not(#_) { flex: 1 1 0 !important; min-height: 0 !important; }
+@media (max-width: 599px) {
+  html body .note:has(.note-tags):not(#_):not(#_) { height: auto !important; max-height: none !important; }
+  html body .note:has(.note-tags) > .noteContent:not(#_):not(#_) { flex: 1 1 auto !important; min-height: 84px !important; max-height: 240px; }
+}
+
 /* ---- Dark text on every solid accent surface (generated) ---- */
 #app-preloader-bar:not(#_):not(#_), #app-preloader-bar:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
 #addNoteButton:not(#_):not(#_), #addNoteButton:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
