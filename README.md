@@ -620,6 +620,12 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.22.0
+- **🗂 Task board:** the dragged card follows the cursor or finger again; neighbouring cards slide apart and the dropped card settles.
+- **📱 Phones:** space between search and menu button, add button raised above the bottom bar, quantum-safe exchange window no longer goes off the top.
+- **📝 Editor:** the same gap under the tabs on every ribbon tab.
+- **🔘 Dialogs:** new buttons with hover and press animations.
+
 ### v1.21.9
 - **📄 Note cards:** restored the body height that shrank in v1.21.8.
 

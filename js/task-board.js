@@ -671,7 +671,7 @@
                     activate();
                 }
                 ev.preventDefault(); st.moved = true;
-                st.ghost.style.transform = `translate(${ev.clientX - st.dx}px, ${ev.clientY - st.dy}px) rotate(2deg)`;
+                st.ghost.style.transform = `translate(${ev.clientX - st.dx}px, ${ev.clientY - st.dy}px) rotate(2deg) scale(1.03)`;
                 this._dragOver(st, ev.clientX, ev.clientY);
             };
             const up = async () => {
@@ -680,6 +680,12 @@
                 if (wasActive && target) {
                     const before = target.before ? target.before.dataset.noteId : null;
                     await this._dropOn(st.id, target.status, before, target.lane);
+                    requestAnimationFrame(() => {
+                        const el = document.querySelector(`.tb-card[data-note-id="${CSS.escape(st.id)}"]`);
+                        if (!el) return;
+                        el.classList.add('tb-dropped');
+                        setTimeout(() => el.classList.remove('tb-dropped'), 400);
+                    });
                 }
                 setTimeout(() => { this._drag = null; }, 0);
             };
@@ -726,8 +732,22 @@
             const cards = [...body.querySelectorAll('.tb-card:not(.tb-dragging)')];
             let before = null;
             for (const c of cards) { const r = c.getBoundingClientRect(); if (y < r.top + r.height / 2) { before = c; break; } }
-            if (before) body.insertBefore(st.ph, before); else body.appendChild(st.ph);
+            const moved = st.ph.parentNode !== body || (before ? st.ph.nextElementSibling !== before : body.lastElementChild !== st.ph);
+            if (moved) this._slideCards(body, () => { if (before) body.insertBefore(st.ph, before); else body.appendChild(st.ph); });
             st.target = { status: body.closest('.tb-column').dataset.status, before, lane: body.dataset.lane || null };
+        }
+
+        // соседние карточки плавно расступаются перед местом вставки
+        _slideCards(body, mutate) {
+            const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const cards = [...body.querySelectorAll('.tb-card:not(.tb-dragging)')];
+            const tops = cards.map(c => c.getBoundingClientRect().top);
+            mutate();
+            if (calm) return;
+            cards.forEach((c, i) => {
+                const d = tops[i] - c.getBoundingClientRect().top;
+                if (d && c.animate) c.animate([{ translate: `0 ${d}px` }, { translate: '0 0' }], { duration: 180, easing: 'ease-out' });
+            });
         }
 
         async _dropOn(noteId, status, beforeId, lane) {

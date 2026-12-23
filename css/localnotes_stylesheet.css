@@ -5097,8 +5097,8 @@ html[data-theme] body button#sidebarToggleTab.ln-sidebar-toggle-tab:hover, html[
 
 /* ---- task board ---- */
 html[data-theme] body .tb-column { background: var(--ln-bg-0) !important; border: 1px solid var(--ln-line-0) !important; border-radius: var(--ln-r-lg) !important; box-shadow: none !important; }
-html[data-theme] body .tb-card { background: var(--ln-bg-1) !important; border: 1px solid var(--ln-line-0) !important; border-radius: var(--ln-r) !important; box-shadow: none !important; transform: none !important; }
-html[data-theme] body .tb-card:hover { border-color: var(--ln-line-1) !important; transform: none !important; }
+html[data-theme] body .tb-card:not(.tb-ghost) { background: var(--ln-bg-1) !important; border: 1px solid var(--ln-line-0) !important; border-radius: var(--ln-r) !important; box-shadow: none !important; transform: none !important; }
+html[data-theme] body .tb-card:not(.tb-ghost):hover { border-color: var(--ln-line-1) !important; transform: none !important; }
 html[data-theme] body .tb-toolbar { background: var(--ln-bg-1) !important; border: 1px solid var(--ln-line-0) !important; border-radius: var(--ln-r-lg) !important; }
 html[data-theme] body .tb-seg { background: var(--ln-bg-0) !important; border: 1px solid var(--ln-line-1) !important; border-radius: var(--ln-r) !important; }
 html[data-theme] body .tb-seg button { border-radius: var(--ln-r-sm) !important; }
@@ -5465,6 +5465,54 @@ html body .note .note-tags .note-tag-pill:not(#_):not(#_):not(#_) { flex: 0 1 au
 html body .note .note-tags .note-tag-pill:not(#_)::before { display: inline-block; width: 8px; height: 8px; margin-right: 6px; vertical-align: 0; }
 html body .note > .note-buttons:not(#_) { flex: 0 0 auto !important; }
 
+/* ── task board: drag animation ── */
+html[data-theme] body .tb-card.tb-ghost:not(#_) { transition: none !important; box-shadow: 0 18px 40px rgba(0, 0, 0, .38) !important; border-color: var(--ln-accent-text) !important; animation: tb-lift .16s ease-out; }
+@keyframes tb-lift { from { box-shadow: 0 0 0 rgba(0, 0, 0, 0); } }
+html[data-theme] body .tb-placeholder { border: 2px dashed var(--ln-accent-text); background: var(--ln-accent-soft); animation: tb-slot .9s ease-in-out infinite alternate; }
+@keyframes tb-slot { to { opacity: .55; } }
+html[data-theme] body .tb-card.tb-dropped { animation: tb-drop .34s cubic-bezier(.2, .9, .3, 1.4) !important; }
+@keyframes tb-drop { from { scale: 1.06; box-shadow: 0 12px 28px rgba(0, 0, 0, .3); } }
+
+/* ── editor ribbon: the same gap under the tabs on every tab ── */
+html[data-theme] body .lne-toolbar .lne-toolbar-row.lne-panel:not(#_) { margin-top: 0 !important; border-top: 0 !important; padding-top: 10px !important; }
+
+/* ── search row: breathing room between the field and the buttons ── */
+html[data-theme] body .sticky:not(#_) { gap: 10px !important; align-items: center !important; }
+html[data-theme] body .sticky .block_btn:not(#_) { padding: 0 !important; margin: 0 !important; gap: 8px !important; align-items: center !important; flex-shrink: 0; }
+html[data-theme] body .sticky #moreActionsToggle:not(#_) { margin: 0 !important; height: 48px; width: 48px; flex: 0 0 48px; }
+html[data-theme] body .sticky #searchInput:not(#_) { border-radius: 14px !important; height: 48px; }
+html[data-theme] body .sticky #searchInput:not(#_):focus { border-color: var(--ln-accent-text) !important; box-shadow: 0 0 0 3px var(--ln-accent-soft) !important; }
+@media (max-width: 599px) { html[data-theme] body .sticky:not(#_) { padding: 10px 12px !important; } }
+
+/* ── floating add button stays clear of the bottom bar ── */
+@media (max-width: 599px) {
+  html[data-theme] body button#mobileAddNoteFab.mobile-add-fab:not(#_) { bottom: calc(106px + env(safe-area-inset-bottom, 0px)) !important; right: 18px !important; box-shadow: 0 8px 22px rgba(0, 0, 0, .35) !important; }
+}
+
+/* ── quantum-safe exchange: never taller than the visible screen ── */
+html[data-theme] body .pq-overlay:not(#_) { display: flex !important; flex-direction: column; align-items: center; justify-content: center; padding-top: calc(env(safe-area-inset-top, 0px) + 20px) !important; }
+html[data-theme] body .pq-overlay .pq-dialog:not(#_) { max-height: min(100%, 760px) !important; min-height: 0; flex: 0 1 auto; }
+html[data-theme] body .pq-dialog .pq-head, html[data-theme] body .pq-dialog .pq-tabs { flex: 0 0 auto; }
+html[data-theme] body .pq-dialog .pq-body { flex: 1 1 auto; min-height: 0; overscroll-behavior: contain; }
+@media (max-width: 699px) { html[data-theme] body .pq-overlay:not(#_) { justify-content: flex-end; } }
+
+/* ── dialog buttons ── */
+html[data-theme] body .ln-dlg-input { width: 100%; box-sizing: border-box; min-height: 46px; padding: 0 14px; font-size: 16px; margin-bottom: 16px; }
+html[data-theme] body .ln-dlg-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+html[data-theme] body .ln-dlg-actions button.ln-dlg-btn:not(#_) { min-height: 46px; min-width: 128px; padding: 0 24px !important; border-radius: 999px !important; font: 600 15px/1 inherit; font-family: inherit; cursor: pointer; border: 1px solid var(--ln-line-1) !important; background: transparent !important; color: var(--ln-text-0) !important; transition: translate .16s ease, scale .1s ease, box-shadow .16s ease, background-color .16s ease, border-color .16s ease; -webkit-tap-highlight-color: transparent; }
+html[data-theme] body .ln-dlg-actions button.ln-dlg-btn--primary:not(#_) { border-color: transparent !important; background: var(--ln-accent) !important; color: var(--ln-on-accent) !important; }
+html[data-theme] body .ln-dlg-actions button.ln-dlg-btn:not(#_):active { scale: .95; translate: 0 0; box-shadow: none !important; }
+html[data-theme] body .ln-dlg-actions button.ln-dlg-btn:not(#_):focus-visible { outline: 2px solid var(--ln-accent-text); outline-offset: 3px; }
+@media (hover: hover) {
+  html[data-theme] body .ln-dlg-actions button.ln-dlg-btn:not(#_):hover { translate: 0 -2px; box-shadow: 0 8px 18px rgba(0, 0, 0, .25) !important; }
+  html[data-theme] body .ln-dlg-actions button.ln-dlg-btn--ghost:not(#_):hover { background: var(--ln-accent-soft) !important; border-color: var(--ln-accent-line) !important; }
+}
+html[data-theme] body #customPromptModal > div, html[data-theme] body #customAlertModal > div { animation: ln-dlg-in .24s cubic-bezier(.2, .9, .3, 1.25); }
+@keyframes ln-dlg-in { from { opacity: 0; translate: 0 14px; scale: .96; } }
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] body :is(.tb-ghost, .tb-placeholder, .tb-dropped, .ln-dlg-btn, #customPromptModal > div, #customAlertModal > div):not(#_) { animation: none !important; transition: none !important; }
+}
+
 /* ---- Dark text on every solid accent surface (generated) ---- */
 #app-preloader-bar:not(#_):not(#_), #app-preloader-bar:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
 #addNoteButton:not(#_):not(#_), #addNoteButton:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
@@ -5571,3 +5619,4 @@ html body button.cookies-banner-btn-primary:not(#_):not(#_), html body button.co
 .cookies-preference-toggle input:checked + .cookies-preference-slider:not(#_):not(#_), .cookies-preference-toggle input:checked + .cookies-preference-slider:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
 html[data-theme] body :is(#welcomeNewNote, #welcomeDismissBtn, #confirmYes, #confirmOk, #ln-lss-save, #customPromptOk):is(*, #x):not(#_):not(#_), html[data-theme] body :is(#welcomeNewNote, #welcomeDismissBtn, #confirmYes, #confirmOk, #ln-lss-save, #customPromptOk):is(*, #x):not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
 html body :is(#noteSettingsModal, .nsm-overlay) :is(.nsm-status-btn, .nsm-pri-btn, .nsm-pin-btn).active:not(#_):not(#_), html body :is(#noteSettingsModal, .nsm-overlay) :is(.nsm-status-btn, .nsm-pri-btn, .nsm-pin-btn).active:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
+html[data-theme] body .ln-dlg-actions button.ln-dlg-btn--primary:not(#_):not(#_):not(#_), html[data-theme] body .ln-dlg-actions button.ln-dlg-btn--primary:not(#_):not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }

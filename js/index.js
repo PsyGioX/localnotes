@@ -1557,8 +1557,8 @@ function showCustomAlert(title, message, type = 'info') {
                 <i class="bi ${iconMap[type]}" style="font-size:24px;" aria-hidden="true"></i><span id="_caa_title"></span>
             </h3>
             <p style="margin:15px 0;line-height:1.5;" id="_caa_msg"></p>
-            <div style="display:flex;justify-content:center;margin-top:20px;">
-                <button id="customAlertOk" style="background:${colorMap[type]};color:white;border:none;padding:10px 30px;border-radius:5px;cursor:pointer;font-size:16px;">OK</button>
+            <div class="ln-dlg-actions">
+                <button type="button" id="customAlertOk" class="ln-dlg-btn ln-dlg-btn--primary">OK</button>
             </div>
         </div>`;
     document.body.appendChild(alertModal);
@@ -1583,13 +1583,12 @@ function showCustomPrompt(title, message, defaultValue = '', onConfirm = null) {
                 <i class="bi bi-pencil-square" style="font-size:24px;" aria-hidden="true"></i><span id="_csp_title"></span>
             </h3>
             <p style="margin:15px 0;line-height:1.5;" id="_csp_msg"></p>
-            <input id="customPromptInput" type="text" value=""
-                style="width:100%;box-sizing:border-box;padding:8px 12px;font-size:15px;border:1px solid #ccc;border-radius:5px;margin-bottom:15px;">
-            <div style="display:flex;justify-content:center;gap:10px;margin-top:5px;">
-                <button id="customPromptCancel" style="background:#6c757d;color:white;border:none;padding:10px 24px;border-radius:5px;cursor:pointer;font-size:15px;">
+            <input id="customPromptInput" class="ln-dlg-input" type="text" value="">
+            <div class="ln-dlg-actions">
+                <button type="button" id="customPromptCancel" class="ln-dlg-btn ln-dlg-btn--ghost">
                     ${window.t ? window.t('cancel') : 'Cancel'}
                 </button>
-                <button id="customPromptOk" style="background:#12ae44;color:white;border:none;padding:10px 24px;border-radius:5px;cursor:pointer;font-size:15px;">OK</button>
+                <button type="button" id="customPromptOk" class="ln-dlg-btn ln-dlg-btn--primary">OK</button>
             </div>
         </div>`;
     document.body.appendChild(promptModal);
