@@ -11,7 +11,7 @@
  * Исходники: https://github.com/PsyGioX/localnotes — Сайт: https://localnotes-three.vercel.app
  */
 // Service Worker для Local Notes
-const CACHE_VERSION = 'v1.21.4';
+const CACHE_VERSION = 'v1.21.5';
 const STATIC_CACHE  = `static-${CACHE_VERSION}`;
 const DYNAMIC_CACHE = `dynamic-${CACHE_VERSION}`;
 const CACHE_LIMIT   = 60;
@@ -137,6 +137,8 @@ const LANGUAGE_PAGES = [
 // Policy and beta pages, so they open as themselves without a connection
 const DOC_PAGES = ['/beta.html', '/cookie.html', '/privacy_policy.html', '/usage_policy.html'].concat(
     ...LANGUAGE_PAGES.map(p => ['beta', 'cookie_policy', 'privacy_policy', 'usage_policy'].map(n => `${p}${n}.html`)));
+// Addresses of the app itself: "/", "/index.html", "/ru/", "/ru/index.html"
+const APP_ROUTE = /^\/(?:([a-z]{2})\/)?(?:index\.html)?$/;
 const ALL_STATIC_FILES = STATIC_FILES.concat(LANGUAGE_PAGES, DOC_PAGES);
 
 // ─── Расширения, которые всегда берём из кэша (Cache First) ──────────────────
@@ -246,6 +248,16 @@ self.addEventListener('fetch', event => {
     });
 
     const ext = url.pathname.substring(url.pathname.lastIndexOf('.'));
+
+    // ── Policy, beta and landing pages: the browser loads them itself ────────
+    // While there is a connection the worker stays out of the way, whatever the
+    // app's network mode is. The cache is used only when the device is offline.
+    if (request.mode === 'navigate' && !APP_ROUTE.test(url.pathname)) {
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+            event.respondWith(cacheOnly(cleanRequest, request));
+        }
+        return;
+    }
 
     // ── Принудительный офлайн-режим: только кэш ──────────────────────────────
     // 'offline' — всегда; 'auto' — только когда реально нет соединения
@@ -384,7 +396,7 @@ async function networkFirst(cleanReq, origReq) {
  *  Any other page gets a plain "offline" notice instead of a second copy of the app. */
 async function navigationFallback(origReq) {
     const path = new URL(origReq.url).pathname;
-    const route = path.match(/^\/(?:([a-z]{2})\/)?(?:index\.html)?$/);
+    const route = path.match(APP_ROUTE);
     if (route) {
         const own = route[1] && await caches.match(`/${route[1]}/index.html`, { ignoreSearch: true });
         return own || await caches.match('/index.html');

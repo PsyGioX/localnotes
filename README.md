@@ -620,6 +620,10 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.21.5
+- **📄 Policy pages:** with a connection they always load from the server; no more "Offline" notice until a hard reload.
+- **📶 Network mode:** the chosen mode now reaches the service worker after a hard reload too.
+
 ### v1.21.4
 - **🔗 Links:** addresses typed without `https://` open the real site; `#section` links scroll inside the note; policy links on the landing pages point to existing pages.
 - **📴 Offline:** an uncached page shows an offline notice instead of the app.

@@ -53,9 +53,11 @@
   }
 
   function notifySW(mode) {
-    if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
-      navigator.serviceWorker.controller.postMessage({ type: 'SET_NETWORK_MODE', mode });
-    }
+    if (!('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.ready.then(function (reg) {
+      var sw = navigator.serviceWorker.controller || reg.active;
+      if (sw) sw.postMessage({ type: 'SET_NETWORK_MODE', mode });
+    });
   }
 
   function tr(key, fb) { return (window.t ? window.t(key) || fb : fb); }
