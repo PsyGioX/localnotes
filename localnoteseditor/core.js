@@ -1216,7 +1216,10 @@ class LocalNotesEditor {
     /** Small dropdown anchored under a ribbon button. items: [{label,icon,action,active,hint}|'sep'] */
     _popMenu(anchor, items) {
         var self = this;
+        // A second press on the same button closes its menu
+        var sameButton = this._pop && this._pop.anchor === anchor;
         this._closePopMenu();
+        if (sameButton) return;
         var m = document.createElement('div');
         m.className = 'lne-pop';
         m.setAttribute('role', 'menu');

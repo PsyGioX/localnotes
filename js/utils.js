@@ -266,3 +266,11 @@ if (typeof module !== 'undefined' && module.exports) {
         window.open(href, '_blank', 'noopener');
     };
 })();
+
+// The editor ribbon is one row: let an ordinary mouse wheel scroll it sideways.
+document.addEventListener('wheel', function (e) {
+    var row = e.target && e.target.closest ? e.target.closest('.lne-toolbar-row') : null;
+    if (!row || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || row.scrollWidth <= row.clientWidth) return;
+    row.scrollLeft += e.deltaY;
+    e.preventDefault();
+}, { passive: false });

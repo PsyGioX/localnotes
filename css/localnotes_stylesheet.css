@@ -5398,6 +5398,64 @@ html body .clear-notes-dialog button.clear-notes-delete:disabled:not(#_):not(#_)
 /* ---- Note card: clipped preview fades out instead of cutting a line in half ---- */
 html body .note > .noteContent:not(#_) { padding-bottom: 28px !important; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); }
 
+/* ---- First paint: the preloader is opaque until it fades out ---- */
+html body #app-preloader:not(#_) { position: fixed !important; inset: 0 !important; width: auto !important; height: auto !important; background: var(--ln-bg-0, #10130f) !important; }
+html body.styles-loading > :not(#app-preloader):not(script):not(.ln-lock-overlay):not(.modal):not([role="dialog"]) { visibility: hidden; }
+
+/* ======== One look for every dropdown menu ======== */
+html body :is(.lne-pop, .workspace-menu, .more-actions-menu, .tb-col-menu, .lne-slash-menu, .lne-tpl-menu, .nte-dropdown, .search-tag-dropdown):not(#_) { background: var(--ln-bg-2) !important; border: 1px solid var(--ln-line-1) !important; border-radius: 14px !important; box-shadow: var(--ln-shadow-pop), 0 0 0 1px rgba(0,0,0,.12) !important; color: var(--ln-text-0); overscroll-behavior: contain; scrollbar-width: thin; }
+html body :is(.lne-pop, .workspace-menu, .more-actions-menu, .tb-col-menu, .lne-slash-menu, .lne-tpl-menu, .nte-dropdown):not(#_) { padding: 6px !important; }
+html body :is(.lne-pop-item, .workspace-menu-item, .lne-slash-item, .nte-drop-item, .search-tag-item):not(#_):not(#_),
+html body :is(.more-actions-menu, .lne-tpl-menu) button:not(#_):not(#_),
+html body .tb-col-menu > button:not(#_):not(#_) { min-height: 40px; border-radius: 9px !important; border: 0 !important; margin: 1px 0; padding-block: 8px; padding-inline: 10px; color: var(--ln-text-0) !important; background: transparent !important; box-shadow: none !important; transform: none !important; }
+html body :is(.lne-pop-item, .workspace-menu-item, .lne-slash-item, .nte-drop-item, .search-tag-item) :is(i, .lne-pop-ico, .lne-pop-hint):not(#_):not(#_),
+html body :is(.more-actions-menu, .lne-tpl-menu, .tb-col-menu) > button i:not(#_):not(#_) { color: var(--ln-text-2) !important; }
+html body :is(.lne-pop-item, .workspace-menu-item, .lne-slash-item, .nte-drop-item, .search-tag-item):is(:hover, :focus-visible):not(#_):not(#_),
+html body :is(.more-actions-menu, .lne-tpl-menu) button:is(:hover, :focus-visible):not(#_):not(#_),
+html body .tb-col-menu > button:is(:hover, :focus-visible):not(:disabled):not(#_):not(#_),
+html body .lne-slash-item:is(.active, .selected):not(#_):not(#_) { background: var(--ln-hover) !important; }
+html body :is(.lne-pop-item, .workspace-menu-item, .lne-slash-item, .nte-drop-item, .search-tag-item):is(:hover, :focus-visible) i:not(#_):not(#_),
+html body :is(.more-actions-menu, .tb-col-menu) > button:is(:hover, :focus-visible) i:not(#_):not(#_) { color: var(--ln-accent-text) !important; }
+html body .lne-pop-item.active:not(#_):not(#_) { background: var(--ln-accent-soft) !important; font-weight: 600; }
+html body .lne-pop-item.active :is(i, .lne-pop-ico):not(#_):not(#_) { color: var(--ln-accent-text) !important; }
+html body :is(.workspace-menu-item-danger, #clearAllButton, .tb-col-menu > button.danger, .tb-col-menu > button:has(.bi-trash3)):not(#_):not(#_):not(#_),
+html body :is(.workspace-menu-item-danger, #clearAllButton, .tb-col-menu > button:has(.bi-trash3)) i:not(#_):not(#_):not(#_) { color: var(--ln-danger) !important; }
+html body :is(.workspace-menu-item-danger, #clearAllButton, .tb-col-menu > button:has(.bi-trash3)):hover:not(#_):not(#_):not(#_) { background: var(--ln-danger-soft) !important; }
+html body .more-actions-menu #clearAllButton { border-top: 1px solid var(--ln-line-0) !important; }
+html body :is(.lne-pop-sep, .nte-drop-sep):not(#_) { height: 1px; margin: 5px 6px; background: var(--ln-line-0) !important; border: 0; }
+html body :is(.lne-pop-head, .lne-slash-header, .search-hint-header):not(#_) { color: var(--ln-text-2) !important; background: transparent !important; text-transform: none !important; letter-spacing: 0 !important; font-weight: 600; }
+@media (pointer: coarse) { html body :is(.lne-pop-item, .workspace-menu-item, .lne-slash-item, .nte-drop-item, .search-tag-item):not(#_):not(#_), html body :is(.more-actions-menu, .tb-col-menu) > button:not(#_):not(#_) { min-height: 48px; } }
+html body select:not(#_) option { background: var(--ln-bg-2); color: var(--ln-text-0); }
+
+/* ======== Editor: one-row ribbon, more room for writing ======== */
+@media (min-width: 840px) and (pointer: fine) {
+  html body .lne-toolbar .lne-toolbar-row.lne-panel.active:not(#_) { flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--ln-line-1) transparent; align-items: stretch; }
+  html body .lne-toolbar .lne-toolbar-row.lne-panel.active > .lne-grp:not(#_) { flex: 0 0 auto; }
+}
+html body .lne-toolbar .lne-ribbon-tabs [role="tab"][aria-selected="true"]:not(#_) { color: var(--ln-accent-text) !important; font-weight: 700; background: var(--ln-accent-soft) !important; border-radius: 9px 9px 0 0; }
+html body .lne-toolbar .lne-btn:not(#_) { border-radius: 9px; }
+html body .lne-toolbar .lne-btn.active:not(#_):not(#_), html body .lne-toolbar .lne-btn[aria-pressed="true"]:not(#_):not(#_) { background: var(--ln-accent-soft) !important; color: var(--ln-accent-text) !important; box-shadow: inset 0 0 0 1px var(--ln-accent-text) !important; }
+html body .lne-toolbar .lne-btn.active :is(i, span):not(#_):not(#_) { color: var(--ln-accent-text) !important; }
+html body .lne-toolbar .lne-style-tile.active:not(#_):not(#_):not(#_):not(#_), html body .lne-toolbar .lne-style-tile.active:not(#_):not(#_):not(#_):not(#_) * { color: var(--ln-accent-text) !important; }
+html body .lne-toolbar .lne-style-tile.active:not(#_):not(#_):not(#_):not(#_) { background: var(--ln-accent-soft) !important; }
+@media (max-width: 599px) {
+  html body .lne-toolbar select:first-of-type:not(#_):not(#_) { width: 118px !important; max-width: 118px !important; min-width: 118px !important; text-overflow: ellipsis; }
+  html body .lne-toolbar select + select:not(#_):not(#_) { width: 76px !important; max-width: 76px !important; min-width: 76px !important; padding-right: 18px !important; }
+}
+
+/* Former see-through gradients were flattened into solid blocks: the ribbon one
+   cut 28px off the toolbar, the others washed over buttons. Scroll fading is
+   already done by the mask on the ribbon row. */
+html body :is(#toggleViewButton, .welcome-dismiss-btn):not(#_):not(#_)::before,
+html body .lne-toolbar:not(#_):not(#_)::after { display: none !important; }
+
+/* ---- Phones and tablets: air above the editor tabs, so the browser or status
+   bar does not sit on their names. The space is part of the toolbar itself. ---- */
+@media (max-width: 839px), (pointer: coarse) {
+  html[data-theme] body #editModal#editModal .modal-content:not(#_) { padding-top: 0 !important; }
+  html body #editModal .modal-content .lne-toolbar:not(#_):not(#_) { padding-top: calc(env(safe-area-inset-top, 0px) + 14px) !important; max-height: none !important; box-sizing: border-box; }
+}
+
 /* ---- Dark text on every solid accent surface (generated) ---- */
 #app-preloader-bar:not(#_):not(#_), #app-preloader-bar:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
 #addNoteButton:not(#_):not(#_), #addNoteButton:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }

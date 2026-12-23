@@ -748,6 +748,10 @@ html body .cookie-banner .cookie-btn-accept { background: var(--ln-accent) !impo
 /* App and editor previews: solid themed surface instead of the overlay tint */
 html body :is(.mock-app, .editor-mock) { background: var(--ln-bg-1) !important; box-shadow: var(--ln-shadow-pop); }
 
+/* Former see-through glows were flattened into solid tints over the page */
+html body::before, html body .cta-box::before { display: none !important; }
+html body .hero-visual::before { background: radial-gradient(circle, var(--ln-accent-soft) 0%, transparent 70%) !important; }
+
 /* ---- Dark text on every solid accent surface (generated) ---- */
 .nav-cta:not(#_):not(#_), .nav-cta:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
 .hero-title .accent:not(#_):not(#_), .hero-title .accent:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }

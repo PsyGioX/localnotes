@@ -620,6 +620,16 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.21.7
+- **📱 Editor tabs:** extra space above them on phones and tablets so the browser bar does not cover their names.
+- **📱 Editor toolbar:** full width on phones; removed the solid block at its right edge.
+- **🎨 Leftover tints:** removed solid washes over some buttons and over the landing page.
+
+### v1.21.6
+- **⏳ Preloader:** opaque background, the unfinished interface no longer shows through.
+- **📋 Menus:** one look for all dropdown menus; a second press on an editor button closes its menu.
+- **✍️ Editor:** one-row ribbon on desktop with mouse-wheel scrolling, clearer active tab and buttons, wider font lists on phones.
+
 ### v1.21.5
 - **📄 Policy pages:** with a connection they always load from the server; no more "Offline" notice until a hard reload.
 - **📶 Network mode:** the chosen mode now reaches the service worker after a hard reload too.
