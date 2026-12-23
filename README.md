@@ -620,6 +620,9 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.21.9
+- **📄 Note cards:** restored the body height that shrank in v1.21.8.
+
 ### v1.21.8
 - **🏷 Tags on cards:** the separate background strip is gone; rounded chips with a colour dot, readable in both themes.
 

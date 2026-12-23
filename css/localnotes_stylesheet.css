@@ -5463,12 +5463,7 @@ html body .note .note-tags .note-tag-pill::before { content: ''; flex: 0 0 8px; 
 html body .note .note-tags:not(#_):not(#_):not(#_) { flex-wrap: wrap !important; align-items: center !important; align-content: flex-start; flex: 0 0 auto !important; min-height: 0 !important; height: auto !important; max-height: 62px; overflow-x: hidden !important; overflow-y: auto !important; scrollbar-width: thin; }
 html body .note .note-tags .note-tag-pill:not(#_):not(#_):not(#_) { flex: 0 1 auto !important; height: 26px !important; min-height: 26px !important; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; line-height: 18px; padding-left: 9px !important; }
 html body .note .note-tags .note-tag-pill:not(#_)::before { display: inline-block; width: 8px; height: 8px; margin-right: 6px; vertical-align: 0; }
-html body .note > .note-buttons:not(#_) { flex: 0 0 auto !important; height: auto !important; max-height: none !important; }
-html body .note > .noteContent:not(#_):not(#_) { flex: 1 1 0 !important; min-height: 0 !important; }
-@media (max-width: 599px) {
-  html body .note:has(.note-tags):not(#_):not(#_) { height: auto !important; max-height: none !important; }
-  html body .note:has(.note-tags) > .noteContent:not(#_):not(#_) { flex: 1 1 auto !important; min-height: 84px !important; max-height: 240px; }
-}
+html body .note > .note-buttons:not(#_) { flex: 0 0 auto !important; }
 
 /* ---- Dark text on every solid accent surface (generated) ---- */
 #app-preloader-bar:not(#_):not(#_), #app-preloader-bar:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
