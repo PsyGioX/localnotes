@@ -814,8 +814,7 @@
             <div style="width:44px;height:44px;border:4px solid rgba(88,220,131,0.25);
                 border-top:4px solid #58dc83;border-radius:50%;
                 animation:ln-spin 0.75s linear infinite;"></div>
-            <span style="font-size:15px;opacity:0.85;">${genText}</span>
-            <style>@keyframes ln-spin{to{transform:rotate(360deg)}}</style>`;
+            <span style="font-size:15px;opacity:0.85;">${genText}</span>`;
         document.body.appendChild(el);
     }
     function hideLoading() {

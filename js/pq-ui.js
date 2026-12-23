@@ -16,12 +16,7 @@
     let identity = null;
     let root = null;
 
-    function loadCss() {
-        if (document.getElementById('pqCss')) return;
-        const l = document.createElement('link');
-        l.id = 'pqCss'; l.rel = 'stylesheet'; l.href = '/css/pq.css?v=1.20.4';
-        document.head.appendChild(l);
-    }
+    function loadCss() { /* styles ship in localnotes_stylesheet.css */ }
     function loadScript(src) {
         return new Promise((res, rej) => {
             const s = document.createElement('script'); s.src = src; s.async = true;
@@ -33,8 +28,8 @@
     }
     async function ensureLib() {
         if (window.LNPQ && window.LNPQ.ready()) return;
-        if (!window.LNPQC_PRIMS) await loadScript('/js/vendor/pqc-prims.js?v=1.20.4');
-        if (!window.LNPQ) await loadScript('/js/pq-crypto.js?v=1.20.4');
+        if (!window.LNPQC_PRIMS) await loadScript('/js/vendor/pqc-prims.js?v=1.21.4');
+        if (!window.LNPQ) await loadScript('/js/pq-crypto.js?v=1.21.4');
     }
 
     async function loadIdentity() {

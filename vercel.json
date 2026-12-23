@@ -73,5 +73,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/cookie_policy.html",
+      "destination": "/cookie.html",
+      "permanent": true
+    }
   ]
 }

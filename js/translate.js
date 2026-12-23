@@ -144,6 +144,7 @@ function updateInterface(langData, language) {
     const addNoteButton = document.getElementById('addNoteButton');
     if (addNoteButton && has(langData.addNoteButton)) {
         addNoteButton.innerHTML = `<i class="bi bi-plus-lg"></i> ${escapeLabel(langData.addNoteButton)}`;
+        addNoteButton.title = langData.addNoteButton || '';
     }
 
     const importButton = document.getElementById('importButton');
@@ -284,6 +285,7 @@ function updateButtonTextsFallback() {
 
     if (addNoteButton) {
         addNoteButton.innerHTML = `<i class="bi bi-plus-lg"></i> ${txt(addNoteButton)}`;
+        addNoteButton.title = addNoteButton.textContent.trim();
     }
     if (importButton) {
         importButton.innerHTML = `<i class="bi bi-box-arrow-in-down"></i> ${txt(importButton)}`;

@@ -29,7 +29,49 @@
         return fallback;
     }
 
+    // Compact/medium screens (Material 3): destinations that don't fit the
+    // bottom bar / rail are mirrored into the "⋯" overflow menu. Labels are
+    // read from the source buttons, so they are already translated.
+    var OVERFLOW = [
+        ['sidebarToggleTab', 'bi-layout-text-sidebar-reverse', 'ln-proxy-medium'],
+        ['siteExportBtn', 'bi-globe2', 'ln-proxy-compact'],
+        ['appLockSettingsBtn', 'bi-gear', 'ln-proxy-compact']
+    ];
+
+    function syncOverflow() {
+        var menu = document.getElementById('moreActionsMenu');
+        if (!menu) return;
+        OVERFLOW.forEach(function (item) {
+            var source = document.getElementById(item[0]);
+            var proxy = menu.querySelector('[data-ln-proxy="' + item[0] + '"]');
+            if (!source) { if (proxy) proxy.remove(); return; }
+            if (!proxy) {
+                proxy = document.createElement('button');
+                proxy.type = 'button';
+                proxy.className = 'ln-proxy ' + item[2];
+                proxy.setAttribute('data-ln-proxy', item[0]);
+                proxy.innerHTML = '<i class="bi ' + item[1] + '" aria-hidden="true"></i> <span></span>';
+                proxy.addEventListener('click', function () {
+                    var target = document.getElementById(item[0]);
+                    if (target) setTimeout(function () { target.click(); }, 0);
+                });
+                menu.appendChild(proxy);
+            }
+            var label = source.textContent.trim() || source.title || source.getAttribute('aria-label') || '';
+            proxy.querySelector('span').textContent = label;
+        });
+    }
+
+    function initOverflow() {
+        var toggle = document.getElementById('moreActionsToggle');
+        if (!toggle) return;
+        // Capture phase: runs before the menu opens, so late-injected buttons are included.
+        toggle.addEventListener('click', syncOverflow, true);
+        toggle.addEventListener('touchstart', syncOverflow, { capture: true, passive: true });
+    }
+
     function init() {
+        initOverflow();
         var bar = document.querySelector('.btn_view_div');
         if (!bar || bar.querySelector('.ln-actionbar-collapse')) return;
 

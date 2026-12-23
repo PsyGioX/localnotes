@@ -32,31 +32,4 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-// Load non-critical CSS asynchronously (replaces onload= event handlers on <link> tags)
-(function() {
-    var sheets = [
-        '/css/img.css?v=1.20.4',
-        '/localnoteseditor/bootstrap-icons/font/bootstrap-icons.min.css',
-        '/css/highlight.css?v=1.20.4',
-        '/localnoteseditor/styles.css?v=1.20.4',
-        '/css/editor-modal.css?v=1.20.4',
-        '/css/apple.css?v=1.20.4',
-        '/css/tags-calendar.css?v=1.20.4',
-        '/css/workspaces.css?v=1.20.4',
-        '/css/task-board.css?v=1.20.4',
-        '/css/action-bar.css?v=1.20.4',
-        '/css/onboarding-tour.css?v=1.20.4',
-        '/css/sidebar.css?v=1.20.4',
-        '/css/modal-system.css?v=1.20.4',
-        '/css/editor-fullpage.css?v=1.20.4'
-    ];
-    sheets.forEach(function(href) {
-        var link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = href;
-        // Insert BEFORE the static office2024.css link so that sheet always stays last (wins the cascade)
-        var anchor = document.querySelector('link[href*="office2024.css"]');
-        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(link, anchor);
-        else document.head.appendChild(link);
-    });
-})();
+// All styles ship in /css/localnotes_stylesheet*.css (linked from each page).

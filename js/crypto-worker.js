@@ -15,7 +15,7 @@
 // Логика формата лежит в note-crypto-core.js (общая с главным потоком).
 // op = 'encrypt' | 'decrypt'
 // ============================================================================
-importScripts('/js/note-crypto-core.js?v=1.20.4');
+importScripts('/js/note-crypto-core.js?v=1.21.4');
 
 self.onmessage = async ({ data }) => {
     const { id, op, password, originInfo } = data;

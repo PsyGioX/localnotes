@@ -2849,6 +2849,10 @@ function buildNoteCardElement(note, allTags) {
 
             // Ensure links open in new tab (target may be stripped by browser in contenteditable)
             notePreview.querySelectorAll('a[href]').forEach(a => {
+                const href = a.getAttribute('href');
+                const full = window.lnNormalizeUrl ? window.lnNormalizeUrl(href) : href;
+                if (full !== href) a.setAttribute('href', full);
+                if (full.charAt(0) === '#') { a.removeAttribute('target'); return; }
                 if (!a.getAttribute('target')) a.setAttribute('target', '_blank');
                 if (!a.getAttribute('rel')) a.setAttribute('rel', 'noopener');
             });
@@ -3079,10 +3083,14 @@ function buildNoteCardElement(note, allTags) {
 
             const btnRow = document.createElement('div'); btnRow.className = 'note-btn-row';
             const editBtn = document.createElement('button'); editBtn.classList.add('editBtn');
-            editBtn.innerHTML = typeof t === 'function' ? t('edit') : 'Edit';
+            editBtn.innerHTML = '<i class="bi bi-pencil" aria-hidden="true"></i>';
+            editBtn.title = typeof t === 'function' ? t('edit') : 'Edit';
+            editBtn.setAttribute('aria-label', editBtn.title);
             editBtn.onclick = () => openModal(note.id, note.content, note.creationTime);
             const delBtn = document.createElement('button'); delBtn.classList.add('deleteBtn');
-            delBtn.innerHTML = typeof t === 'function' ? t('delete') : 'Delete';
+            delBtn.innerHTML = '<i class="bi bi-trash3" aria-hidden="true"></i>';
+            delBtn.title = typeof t === 'function' ? t('delete') : 'Delete';
+            delBtn.setAttribute('aria-label', delBtn.title);
             delBtn.onclick = () => {
                 const msg = typeof t === 'function' ? t('confirmDeleteOneNote') : 'Delete this note? This cannot be undone.';
                 const doDelete = () => {
@@ -3095,7 +3103,9 @@ function buildNoteCardElement(note, allTags) {
                 showConfirmModal(msg, doDelete);
             };
             const expBtn = document.createElement('button'); expBtn.classList.add('exportBtn');
-            expBtn.innerHTML = typeof t === 'function' ? t('export') : 'Export';
+            expBtn.innerHTML = '<i class="bi bi-download" aria-hidden="true"></i>';
+            expBtn.title = typeof t === 'function' ? t('export') : 'Export';
+            expBtn.setAttribute('aria-label', expBtn.title);
             expBtn.onclick = () => showExportOptions(note.content);
 
             // Share button — opens Local Notes' own share modal (styled like

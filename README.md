@@ -620,6 +620,31 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.21.4
+- **🔗 Links:** addresses typed without `https://` open the real site; `#section` links scroll inside the note; policy links on the landing pages point to existing pages.
+- **📴 Offline:** an uncached page shows an offline notice instead of the app.
+
+### v1.21.3
+- **✏️ Hover:** icons on note card buttons stay visible under the cursor.
+- **🗑 Delete-all dialog:** no empty strip, red delete button, compact list.
+- **📄 Note cards:** long previews fade out instead of cutting a line in half.
+
+### v1.21.2
+- **🟢 Readable buttons:** every green button now has dark text, including the access-file and screenshot dialogs.
+- **✅ Selected settings:** status, priority, pin and color choices are clearly marked.
+- **⬆️ Back to top:** restored the button styles.
+- **🗂 Task list:** removed the box inside the search and new-task fields.
+
+### v1.21.1
+- **🟢 Green buttons:** text on accent buttons is dark in both themes.
+- **🍪 Cookie banner:** the app and landing banners follow the light and dark themes; landing previews use solid themed surfaces.
+
+### v1.21.0
+- **🎨 Redesign:** the "Mint Vault" theme: a calm mint-green interface in light and dark. All old CSS files and `<style>` blocks were removed; styles now live in `css/localnotes_stylesheet*.css`.
+- **📱 Phones and tablets:** bottom navigation and a single "+" button on phones, navigation rail on tablets, 48px touch targets; extra actions moved to the "⋯" menu.
+- **🔘 Icon buttons:** note card actions and "Add a note" are icons on every screen, with names in tooltips and for screen readers.
+- **🐞 Fixes:** the logo is visible in the light theme; the "+" glyph is visible in the dark theme; selected dropdown items are readable.
+
 ### v1.20.4
 - **🎨 Polish:** "All notes" panel and its tab (attached edge tab on desktop, round button on phones, search icon inside the field), checklist progress meter, calendar (only today gets the filled day badge), rounded "⋯" button; assets `?v=1.20.4`.
 

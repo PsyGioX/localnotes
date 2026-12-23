@@ -205,3 +205,64 @@ if (typeof module !== 'undefined' && module.exports) {
 }
 
 
+
+// ── Links inside notes ──────────────────────────────────────────────────────
+// "example.com" without a scheme is a relative URL: the browser would open it
+// inside the app. Complete such addresses, and never let "#…" or an empty link
+// open a second copy of the app.
+(function () {
+    'use strict';
+    var FILES = /\.(html?|php|md|txt|pdf|docx?|xlsx?|png|jpe?g|gif|webp|svg|zip|json|note)$/i;
+
+    function normalize(href) {
+        var h = String(href == null ? '' : href).trim();
+        if (!h || h.charAt(0) === '#' || h.charAt(0) === '/' && h.charAt(1) !== '/') return h;
+        if (h.indexOf('//') === 0) return 'https:' + h;
+        if (/^(https?|mailto|tel|sms|ftp|blob|data):/i.test(h)) return h;
+        if (/^[^\s@\/:]+@[^\s@\/]+\.[^\s@\/]{2,}$/.test(h)) return 'mailto:' + h;
+        var host = h.split(/[\/?#]/)[0];
+        var isHost = /^([\p{L}\p{N}-]+\.)+[\p{L}]{2,}(:\d+)?$/u.test(host) || /^(localhost|\d{1,3}(\.\d{1,3}){3})(:\d+)?$/.test(host);
+        return isHost && !FILES.test(host) ? 'https://' + h : h;
+    }
+
+    // true when following the link would only open the app again (or do nothing useful)
+    function opensApp(h) {
+        if (!h || h.charAt(0) === '#') return true;
+        try {
+            var u = new URL(h, location.href);
+            if (u.origin !== location.origin || u.protocol === 'blob:') return false;
+            if (!/^(https?:|\/)/i.test(h)) return true;           // unknown relative text
+            return /^\/(([a-z]{2})\/)?(index\.html)?$/.test(u.pathname) && !u.search;
+        } catch (_) { return true; }
+    }
+
+    function scrollToAnchor(scope, hash) {
+        var id = hash.slice(1);
+        if (!id || !scope) return;
+        try { id = decodeURIComponent(id); } catch (_) {}
+        var t = scope.querySelector('[id="' + CSS.escape(id) + '"], [name="' + CSS.escape(id) + '"]');
+        if (t) t.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+
+    function onClick(e) {
+        var a = e.target && e.target.closest ? e.target.closest('.noteContent a[href], .lne-editor a[href]') : null;
+        if (!a) return;
+        var raw = a.getAttribute('href') || '';
+        var href = normalize(raw);
+        if (opensApp(href)) {
+            e.preventDefault();
+            if (href.charAt(0) === '#') scrollToAnchor(a.closest('.noteContent, .lne-editor'), href);
+            return;
+        }
+        if (href !== raw && !a.isContentEditable) a.setAttribute('href', href);
+    }
+
+    document.addEventListener('click', onClick, true);
+    document.addEventListener('auxclick', onClick, true);
+    window.lnNormalizeUrl = normalize;
+    window.lnOpenLink = function (anchor) {
+        var href = normalize(anchor.getAttribute('href'));
+        if (opensApp(href)) { scrollToAnchor(anchor.closest('.lne-editor, .noteContent'), href); return; }
+        window.open(href, '_blank', 'noopener');
+    };
+})();

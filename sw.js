@@ -11,7 +11,7 @@
  * Исходники: https://github.com/PsyGioX/localnotes — Сайт: https://localnotes-three.vercel.app
  */
 // Service Worker для Local Notes
-const CACHE_VERSION = 'v1.20.4';
+const CACHE_VERSION = 'v1.21.4';
 const STATIC_CACHE  = `static-${CACHE_VERSION}`;
 const DYNAMIC_CACHE = `dynamic-${CACHE_VERSION}`;
 const CACHE_LIMIT   = 60;
@@ -24,39 +24,18 @@ const STATIC_FILES = [
     '/robots.txt',
 
     // CSS
-    '/css/index.css',
-    '/css/img.css',
-    '/css/highlight.css',
-    '/css/editor-modal.css',
-    '/css/editor-fullpage.css',
-    '/css/tags-calendar.css',
-    '/css/page.css',
+    '/css/localnotes_stylesheet.css',
+    '/css/localnotes_stylesheet_docs.css',
+    '/css/localnotes_stylesheet_landing.css',
+    '/css/localnotes_stylesheet_vendor.css',
     '/js/doc-theme.js',
-    '/css/apple.css',
-    '/css/adaptive.css',
-    '/css/app-lock.css',
-    '/css/workspaces.css',
-    '/css/task-board.css',
-    '/css/ui-refresh.css',
-    '/css/pq.css',
-    '/css/screenshot.css',
-    '/css/action-bar.css',
-    '/css/onboarding-tour.css',
-    '/css/sidebar.css',
-    '/css/modal-system.css',
-    '/css/scroll-top.css',
-    '/css/office2024.css',
-    '/css/office-ext.css',
 
     // Шрифты — CSS
-    '/fonts/local-fonts.css',
-    '/fonts/lekton-nerd-font-mono/lekton-nerd-font-mono.css',
 
     // Шрифты — файлы
     '/fonts/lekton-nerd-font-mono/lekton-nerd-font-mono.woff2',
 
     // Bootstrap Icons (редактор)
-    '/localnoteseditor/bootstrap-icons/font/bootstrap-icons.min.css',
     '/localnoteseditor/bootstrap-icons/font/fonts/bootstrap-icons.woff2',
     '/localnoteseditor/bootstrap-icons/font/fonts/bootstrap-icons.woff',
 
@@ -64,7 +43,6 @@ const STATIC_FILES = [
     '/localnoteseditor/core.js',
     '/localnoteseditor/docx-io.js',
     '/localnoteseditor/office-ext.js',
-    '/localnoteseditor/styles.css',
 
     // JavaScript
     '/js/page-init.js',
@@ -156,7 +134,10 @@ const LANGUAGE_PAGES = [
 ];
 
 // Добавляем языковые страницы в статический кэш
-const ALL_STATIC_FILES = STATIC_FILES.concat(LANGUAGE_PAGES);
+// Policy and beta pages, so they open as themselves without a connection
+const DOC_PAGES = ['/beta.html', '/cookie.html', '/privacy_policy.html', '/usage_policy.html'].concat(
+    ...LANGUAGE_PAGES.map(p => ['beta', 'cookie_policy', 'privacy_policy', 'usage_policy'].map(n => `${p}${n}.html`)));
+const ALL_STATIC_FILES = STATIC_FILES.concat(LANGUAGE_PAGES, DOC_PAGES);
 
 // ─── Расширения, которые всегда берём из кэша (Cache First) ──────────────────
 const CACHE_FIRST_EXTS = ['.woff', '.woff2', '.ttf', '.otf', '.png', '.jpg',
@@ -318,7 +299,7 @@ async function cacheOnly(cleanReq, origReq) {
     const cached = await caches.match(cleanReq, { ignoreSearch: true })
                 || await caches.match(origReq,  { ignoreSearch: true });
     if (cached) return cached;
-    if (origReq.mode === 'navigate') return await caches.match('/index.html');
+    if (origReq.mode === 'navigate') return navigationFallback(origReq);
     return new Response('', { status: 503, statusText: 'Offline' });
 }
 
@@ -394,19 +375,22 @@ async function networkFirst(cleanReq, origReq) {
         const cached = await caches.match(cleanReq, { ignoreSearch: true })
                     || await caches.match(origReq,  { ignoreSearch: true });
         if (cached) return cached;
-        if (origReq.mode === 'navigate') {
-            // Для языковых страниц (/ru/, /ua/ и т.д.) пробуем их кэш, не корневой index.html
-            const url = new URL(origReq.url);
-            const langMatch = url.pathname.match(/^\/([a-z]{2})\//);
-            if (langMatch) {
-                const langCached = await caches.match(url.pathname)
-                                || await caches.match(url.pathname + 'index.html');
-                if (langCached) return langCached;
-            }
-            return await caches.match('/index.html');
-        }
+        if (origReq.mode === 'navigate') return navigationFallback(origReq);
         return new Response('', { status: 503, statusText: 'Offline' });
     }
+}
+
+/** Offline and not cached: the app answers only for its own addresses.
+ *  Any other page gets a plain "offline" notice instead of a second copy of the app. */
+async function navigationFallback(origReq) {
+    const path = new URL(origReq.url).pathname;
+    const route = path.match(/^\/(?:([a-z]{2})\/)?(?:index\.html)?$/);
+    if (route) {
+        const own = route[1] && await caches.match(`/${route[1]}/index.html`, { ignoreSearch: true });
+        return own || await caches.match('/index.html');
+    }
+    return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Offline</title><h1>Offline</h1><p>This page is not saved on this device yet. <a href="/">Local Notes</a></p>',
+        { status: 503, statusText: 'Offline', headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
 // ─── MESSAGES ────────────────────────────────────────────────────────────────

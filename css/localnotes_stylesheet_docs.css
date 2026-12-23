@@ -1,0 +1,156 @@
+/*
+ * Local Notes — a local-first, privacy-focused notes app (PWA).
+ * Copyright (c) 2026 PsyGioX. Licensed under the MIT License.
+ * Source: https://github.com/PsyGioX/localnotes — Site: https://localnotes-three.vercel.app
+ *
+ * localnotes_stylesheet_docs.css — policy, cookie and beta pages
+ * Theme: Mint Vault — calm flat surfaces and a mint-green seal. Tokens live in the first block (--ln-*).
+ */
+
+/* ==========================================================================
+   Local Notes — design tokens
+   Mint Vault: flat surfaces, hairline borders, mint-green accent.
+   Dark is the default; [data-theme] (set by themes.js / doc-theme.js) wins,
+   otherwise the OS preference decides.
+   ========================================================================== */
+:root, :root[data-theme="light"] {
+  --ln-bg-0: #f2f5f3; --ln-bg-1: #ffffff; --ln-bg-2: #e9efeb; --ln-bg-3: #dbe5de;
+  --ln-line-0: #e1e8e3; --ln-line-1: #ccd8d0;
+  --ln-text-0: #1c2420; --ln-text-1: #38443d; --ln-text-2: #66736b;
+  --ln-accent: #b4ddc3; --ln-accent-text: #2d7a4e; --ln-accent-soft: rgba(70,160,105,.14); --ln-accent-line: rgba(45,122,78,.35); --ln-on-accent: #14301f;
+  --ln-danger: #b64545; --ln-danger-soft: rgba(182,69,69,.10);
+  --ln-warn: #8c6a12; --ln-warn-soft: rgba(176,130,20,.14);
+  --ln-info: #2f6f94; --ln-info-soft: rgba(47,111,148,.12);
+  --ln-hover: rgba(28,36,32,.05); --ln-active: rgba(28,36,32,.09); --ln-scrim: rgba(20,30,24,.42);
+  --ln-shadow-pop: 0 10px 30px rgba(20,40,28,.18), 0 0 0 1px rgba(20,40,28,.06);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --ln-bg-0: #141815; --ln-bg-1: #1b201c; --ln-bg-2: #232924; --ln-bg-3: #2d352f;
+  --ln-line-0: #272e29; --ln-line-1: #343d37;
+  --ln-text-0: #e8eee9; --ln-text-1: #c3ccc5; --ln-text-2: #8c9890;
+  --ln-accent: #a8d8b9; --ln-accent-text: #a8d8b9; --ln-accent-soft: rgba(168,216,185,.13); --ln-accent-line: rgba(168,216,185,.38); --ln-on-accent: #0f1c14;
+  --ln-danger: #eaa0a0; --ln-danger-soft: rgba(234,160,160,.14);
+  --ln-warn: #e6cd94; --ln-warn-soft: rgba(230,205,148,.14);
+  --ln-info: #9fcbe0; --ln-info-soft: rgba(159,203,224,.13);
+  --ln-hover: rgba(232,238,233,.06); --ln-active: rgba(232,238,233,.11); --ln-scrim: rgba(6,10,7,.66);
+  --ln-shadow-pop: 0 14px 40px rgba(0,0,0,.5), 0 0 0 1px rgba(232,238,233,.06);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --ln-bg-0: #141815; --ln-bg-1: #1b201c; --ln-bg-2: #232924; --ln-bg-3: #2d352f;
+    --ln-line-0: #272e29; --ln-line-1: #343d37;
+    --ln-text-0: #e8eee9; --ln-text-1: #c3ccc5; --ln-text-2: #8c9890;
+    --ln-accent: #a8d8b9; --ln-accent-text: #a8d8b9; --ln-accent-soft: rgba(168,216,185,.13); --ln-accent-line: rgba(168,216,185,.38); --ln-on-accent: #0f1c14;
+    --ln-danger: #eaa0a0; --ln-danger-soft: rgba(234,160,160,.14);
+    --ln-warn: #e6cd94; --ln-warn-soft: rgba(230,205,148,.14);
+    --ln-info: #9fcbe0; --ln-info-soft: rgba(159,203,224,.13);
+    --ln-hover: rgba(232,238,233,.06); --ln-active: rgba(232,238,233,.11); --ln-scrim: rgba(6,10,7,.66);
+    --ln-shadow-pop: 0 14px 40px rgba(0,0,0,.5), 0 0 0 1px rgba(232,238,233,.06);
+    color-scheme: dark;
+  }
+}
+:root {
+  --ln-r-sm: 4px; --ln-r: 6px; --ln-r-lg: 8px;
+  --ln-font: Inter, "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --ln-mono: "Lekton Nerd Font Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ln-ease: cubic-bezier(.2,.7,.2,1);
+}
+
+/* ---- css/page.css ---- */
+:root{--font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;--font-doc: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;--titlebar: var(--ln-accent);--canvas: var(--ln-bg-0);--paper: var(--ln-bg-1);--paper-border: var(--ln-line-1);--text: var(--ln-text-0);--text-2: var(--ln-text-1);--text-3: var(--ln-text-1);--heading: var(--ln-accent-text);--accent: var(--ln-accent-text);--accent-soft: var(--ln-accent-soft);--accent-line: var(--ln-accent-line);--rule: var(--ln-line-0);--code-bg: var(--ln-bg-0);--shadow: 0 0 2px var(--ln-text-2), 0 2px 8px var(--ln-text-2);--sel: var(--ln-accent-soft);color-scheme: light}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]){--canvas: var(--ln-bg-1);--paper: var(--ln-bg-2);--paper-border: var(--ln-line-1);--text: var(--ln-text-0);--text-2: var(--ln-text-1);--text-3: var(--ln-text-1);--heading: var(--ln-accent-text);--accent: var(--ln-accent-text);--accent-soft: var(--ln-accent-soft);--accent-line: var(--ln-accent-line);--rule: var(--ln-line-1);--code-bg: var(--ln-bg-1);--titlebar: var(--ln-bg-1);--shadow: 0 0 2px var(--ln-text-2),0 2px 8px var(--ln-text-2);--sel: var(--ln-accent-soft);color-scheme: dark}
+}
+:root[data-theme="dark"]{--canvas: var(--ln-bg-1);--paper: var(--ln-bg-2);--paper-border: var(--ln-line-1);--text: var(--ln-text-0);--text-2: var(--ln-text-1);--text-3: var(--ln-text-1);--heading: var(--ln-accent-text);--accent: var(--ln-accent-text);--accent-soft: var(--ln-accent-soft);--accent-line: var(--ln-accent-line);--rule: var(--ln-line-1);--code-bg: var(--ln-bg-1);--titlebar: var(--ln-bg-1);--shadow: 0 0 2px var(--ln-text-2),0 2px 8px var(--ln-text-2);--sel: var(--ln-accent-soft);color-scheme: dark}
+*, *::before, *::after{box-sizing: border-box;margin: 0;padding: 0}
+html{scroll-behavior: smooth;-webkit-text-size-adjust: 100%;text-size-adjust: 100%}
+body{font-family: var(--font-ui);background: var(--canvas);color: var(--text);line-height: 1.7;font-size: 15px;min-height: 100vh;-webkit-font-smoothing: antialiased;padding-top: 48px}
+::selection{background: var(--sel)}
+*{scrollbar-width: thin}
+@media (hover: none) and (pointer: coarse){
+::-webkit-scrollbar{display: none;width: 0}
+*{scrollbar-width: none}
+}
+body::before{content: "Local Notes";position: fixed;top: 0;left: 0;right: 0;z-index: 100;height: 48px;padding: 0 clamp(16px, 4vw, 32px);display: flex;align-items: center;background: var(--titlebar);color: var(--ln-text-0);font-size: 14px;font-weight: 600;letter-spacing: .01em;border-bottom: 1px solid var(--ln-line-1)}
+body:has(.page-nav)::before{display: none}
+.page-nav{position: fixed;top: 0;left: 0;right: 0;z-index: 100;height: 48px;padding: 0 clamp(16px, 4vw, 32px);display: flex;align-items: center;gap: 14px;background: var(--titlebar);color: var(--ln-text-0);border-bottom: 1px solid var(--ln-line-1)}
+.page-nav-back{display: inline-flex;align-items: center;gap: 6px;color: var(--ln-text-0);font-size: 14px;font-weight: 600;white-space: nowrap;padding: 5px 12px 5px 8px;border-radius: 4px;border: 1px solid var(--ln-line-1);background: var(--ln-active);text-decoration: none;transition: background .15s}
+.page-nav-back:hover{background: var(--ln-active);color: var(--ln-text-0)}
+.page-nav-back svg{flex-shrink: 0}
+.page-nav-title{font-size: 13px;color: var(--ln-text-1);overflow: hidden;text-overflow: ellipsis;white-space: nowrap}
+.content_center{display: flex;justify-content: center;padding: clamp(16px, 4vw, 40px) clamp(8px, 3vw, 24px) 56px}
+.block_content{width: 100%;max-width: 820px;background: var(--paper);border: 1px solid var(--ln-line-1);border-radius: 2px;padding: clamp(24px, 6vw, 64px) clamp(20px, 6vw, 72px);font-family: var(--font-doc)}
+.tag{margin-bottom: 28px;padding-bottom: 20px;border-bottom: 2px solid var(--accent)}
+.name_page{font-family: var(--font-doc);font-size: clamp(1.7rem, 4.2vw, 2.3rem);font-weight: 600;line-height: 1.2;letter-spacing: -.01em;color: var(--heading)}
+.page-meta{margin-top: 8px;font-size: 13px;color: var(--text-3)}
+.text_block{display: flex;flex-direction: column}
+.text_p{padding: 16px 0;border-bottom: 1px solid var(--ln-line-1);color: var(--text-2);font-size: 15px;line-height: 1.75}
+.text_p:last-child{border-bottom: 0;padding-bottom: 0}
+.text_p:first-child{padding-top: 0}
+.text_p b, .text_p strong{display: block;margin-bottom: 6px;font-size: 1.08rem;font-weight: 600;color: var(--heading);line-height: 1.35}
+.text_p b + b, .text_p strong + strong{display: inline;font-size: inherit;margin: 0;color: var(--text)}
+.text_p br + b, .text_p br + strong{display: inline;font-size: inherit;margin: 0;color: var(--text)}
+.text_p > b:first-child + br, .text_p > strong:first-child + br{display: none}
+ul, ol{padding-left: 22px;margin: 8px 0 4px;display: flex;flex-direction: column;gap: 5px}
+li{color: var(--text-2);line-height: 1.65;font-size: 14.5px}
+li::marker{color: var(--ln-accent-text)}
+a{color: var(--ln-accent-text);text-decoration: none;font-weight: 600;border-bottom: 1px solid transparent;transition: border-color .15s}
+a:hover{border-bottom-color: currentColor}
+a:focus-visible, .page-nav-back:focus-visible{outline: 2px solid var(--accent);outline-offset: 2px;border-radius: 2px}
+.page-nav a:focus-visible{outline-color: var(--ln-line-0)}
+.text_p a[href="/"], .text_p a[href*="Back"]{display: inline-flex;align-items: center;gap: 6px;margin-top: 8px;padding: 6px 14px;border-radius: 4px;border: 1px solid var(--ln-line-1);background: var(--ln-accent);font-size: 14px}
+.callout{background: var(--ln-accent);border-left: 3px solid var(--accent);border-radius: 0 4px 4px 0;padding: 12px 16px;margin: 8px 0;color: var(--text-2);font-size: 14px}
+code{font-family: 'Lekton Nerd Font Mono', Consolas, 'Courier New', monospace;font-size: .9em;background: var(--code-bg);color: var(--text);padding: 1px 6px;border-radius: 3px;border: 1px solid var(--ln-line-1)}
+.page-footer{margin-top: 40px;padding-top: 16px;border-top: 1px solid var(--ln-line-1);display: flex;flex-wrap: wrap;align-items: center;justify-content: space-between;gap: 10px;font-size: 12px;color: var(--text-3)}
+.page-footer a{color: var(--text-3);font-weight: 500;font-size: 12px}
+.page-footer a:hover{color: var(--ln-accent-text)}
+@media (max-width: 600px){
+body{padding-top: 44px;font-size: 14px}
+body::before, .page-nav{height: 44px}
+.page-nav-title{display: none}
+.content_center{padding: 0 0 32px}
+.block_content{border-radius: 0;border-left: 0;border-right: 0}
+.text_p{font-size: 14px}
+.page-footer{flex-direction: column;align-items: flex-start}
+}
+@media print{
+body::before, .page-nav{display: none}
+body{background: var(--ln-bg-1);color: var(--ln-text-0);padding: 0}
+.block_content{max-width: 100%;border: 0;padding: 0;background: var(--ln-bg-1)}
+.name_page, .text_p b, .text_p strong{color: var(--ln-text-0)}
+.text_p, li{color: var(--ln-text-0)}
+a{color: var(--ln-text-0);border: 0}
+.tag{border-bottom-color: var(--ln-line-0)}
+}
+
+/* ---- css/scroll-top.css ---- */
+.ln-scroll-top{position: fixed;right: 24px;bottom: calc(var(--ln-footer-h, 80px) + 16px + env(safe-area-inset-bottom, 0px));width: 44px;height: 44px;padding: 0;border-radius: 50%;border: 1px solid var(--border-color, var(--ln-line-1));background: var(--modal-bg, var(--ln-bg-1));color: var(--text-secondary, var(--ln-text-1));display: flex;align-items: center;justify-content: center;cursor: pointer;z-index: 38;-webkit-tap-highlight-color: transparent;touch-action: manipulation;opacity: 0;visibility: hidden;pointer-events: none;transform: translateY(12px) scale(0.9);transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s,
+                color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease}
+.ln-scroll-top svg{width: 20px;height: 20px;display: block;pointer-events: none}
+.ln-scroll-top.is-visible{opacity: 1;visibility: visible;pointer-events: auto;transform: none;transition-delay: 0s}
+@media (hover: hover){
+.ln-scroll-top:hover{color: var(--ln-accent-text);border-color: var(--primary-color, var(--ln-accent-text))}
+}
+.ln-scroll-top:active{transform: scale(0.92)}
+.ln-scroll-top:focus-visible{outline: 2px solid var(--primary-color, var(--ln-accent-text));outline-offset: 3px}
+@media (max-width: 900px){
+.ln-scroll-top{right: 18px;bottom: calc(88px + 56px + 12px + 44px + 12px + env(safe-area-inset-bottom, 0px))}
+}
+body.quick-edit-active .ln-scroll-top.is-visible{opacity: 0.55}
+@media (prefers-reduced-motion: reduce){
+.ln-scroll-top{transition: none}
+}
+@media print{
+.ln-scroll-top{display: none !important}
+}
+
+/* ---- Mint Vault layer ---- */
+html body a { color: var(--ln-accent-text); }
+@media (pointer: coarse), (max-width: 839px) { html body button, html body select { min-height: 48px; } }
+
+/* ---- Dark text on every solid accent surface (generated) ---- */
+.text_p a[href="/"]:not(#_):not(#_), .text_p a[href="/"]:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
+.text_p a[href*="Back"]:not(#_):not(#_), .text_p a[href*="Back"]:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
+.callout:not(#_):not(#_), .callout:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }

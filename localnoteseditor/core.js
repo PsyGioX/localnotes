@@ -3774,6 +3774,7 @@ class LocalNotesEditor {
         function(ov, close) {
             var url = ov.querySelector('#lnk-url').value.trim();
             if (!url) return;
+            if (window.lnNormalizeUrl) url = window.lnNormalizeUrl(url);
             var text = ov.querySelector('#lnk-txt').value.trim() || url;
             var title = ov.querySelector('#lnk-ttl').value.trim();
             var tgt = ov.querySelector('#lnk-tgt').value;
@@ -3811,7 +3812,7 @@ class LocalNotesEditor {
         var bar = this._ctxBar([
             {
                 icon: 'bi bi-box-arrow-up-right', label: this._('openLink', 'Open link'),
-                action: function() { var a = document.createElement('a'); a.href = anchor.href; a.target = '_blank'; a.rel = 'noopener'; a.click(); }
+                action: function() { window.lnOpenLink(anchor); }
             },
             {
                 icon: 'bi bi-pencil', label: this._('editLink', 'Edit link'),
@@ -3864,6 +3865,7 @@ class LocalNotesEditor {
         function(ov, close) {
             var url = ov.querySelector('#lnk-url').value.trim();
             if (!url) return;
+            if (window.lnNormalizeUrl) url = window.lnNormalizeUrl(url);
             var text  = ov.querySelector('#lnk-txt').value.trim() || url;
             var title = ov.querySelector('#lnk-ttl').value.trim();
             var tgt   = ov.querySelector('#lnk-tgt').value;

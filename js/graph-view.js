@@ -55,57 +55,7 @@
     }
 
     // ── styles ──────────────────────────────────────────────────────────────
-    function injectStyles() {
-        if (document.getElementById('lngv-style')) return;
-        var css =
-            '.lngv-ov{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;' +
-                'background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .15s;}' +
-            '.lngv-ov.lngv-open{opacity:1;pointer-events:auto;}' +
-            '.lngv-box{width:min(1100px,96vw);height:min(760px,92vh);display:flex;flex-direction:column;' +
-                'background:var(--modal-bg,#1a1a1a);border:1px solid var(--modal-border,#272727);border-radius:14px;' +
-                'box-shadow:0 20px 70px rgba(0,0,0,.5);overflow:hidden;}' +
-            '.lngv-hd{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border-color,#272727);flex-shrink:0;flex-wrap:wrap;}' +
-            '.lngv-hd h3{margin:0;font-size:15px;color:var(--text-color,#e0e0e0);flex-shrink:0;display:flex;align-items:center;gap:8px;}' +
-            '.lngv-search{flex:1;min-width:120px;background:var(--input-bg,#242424);border:1px solid var(--border-color,#333);' +
-                'border-radius:8px;padding:7px 10px;color:var(--text-color,#e0e0e0);font-size:13px;outline:0;}' +
-            '.lngv-select{background:var(--input-bg,#242424);border:1px solid var(--border-color,#333);border-radius:8px;' +
-                'padding:6px 8px;color:var(--text-color,#e0e0e0);font-size:12.5px;}' +
-            '.lngv-chk{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text-secondary,#999);white-space:nowrap;}' +
-            '.lngv-close{margin-left:auto;background:transparent;border:0;color:var(--text-secondary,#999);font-size:20px;cursor:pointer;line-height:1;padding:2px 6px;}' +
-            '.lngv-close:hover{color:var(--text-color,#e0e0e0);}' +
-            '.lngv-body{position:relative;flex:1;min-height:0;}' +
-            '.lngv-canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none;}' +
-            '.lngv-canvas.lngv-grabbing{cursor:grabbing;}' +
-            '.lngv-stats{position:absolute;left:12px;bottom:10px;font-size:11px;color:var(--text-secondary,#999);' +
-                'background:rgba(0,0,0,.35);padding:4px 8px;border-radius:6px;pointer-events:none;}' +
-            '.lngv-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;' +
-                'color:var(--text-secondary,#999);font-size:13px;text-align:center;padding:0 24px;}' +
-            '.lngv-tip{position:absolute;right:12px;bottom:10px;font-size:11px;color:var(--text-secondary,#999);' +
-                'background:rgba(0,0,0,.35);padding:4px 8px;border-radius:6px;pointer-events:none;}' +
-            '@media (max-width:640px){.lngv-box{width:100vw;height:100dvh;border-radius:0;}.lngv-tip{display:none;}}' +
-            // Toolbar button gets no custom class/styling here — see the note
-            // in mountToolbarButton() below for why. css/action-bar.css
-            // (loaded by every page via page-init.js) already restyles
-            // #graphViewBtn to match #toggleTaskBoardButton/#appLockBtn.
-            // Custom checkbox — same visual language as the checklist checkbox
-            // already used inside rendered notes (.noteContent .tbl-cb in
-            // css/index.css: 16px box, rounded corners, accent-green fill +
-            // checkmark on :checked) instead of the bare native control.
-            '.lngv-hd input[type="checkbox"]{appearance:none;-webkit-appearance:none;width:16px;height:16px;' +
-                'min-width:16px;border:2px solid rgba(88,220,131,.55);border-radius:4px;background:transparent;' +
-                'cursor:pointer;position:relative;flex-shrink:0;transition:background .15s,border-color .15s;margin:0;}' +
-            '.lngv-hd input[type="checkbox"]:checked{background:#58dc83;border-color:#58dc83;}' +
-            '.lngv-hd input[type="checkbox"]:checked::after{content:"";position:absolute;top:1px;left:4px;' +
-                'width:5px;height:8px;border:2px solid #000;border-top:none;border-left:none;transform:rotate(45deg);}' +
-            '.lngv-hd input[type="checkbox"]:hover{border-color:#58dc83;box-shadow:0 0 0 3px rgba(88,220,131,.15);}' +
-            '[data-theme="light"] .lngv-hd input[type="checkbox"]{border-color:rgba(9,139,56,.5);}' +
-            '[data-theme="light"] .lngv-hd input[type="checkbox"]:checked{background:#098b38;border-color:#098b38;}' +
-            '[data-theme="light"] .lngv-hd input[type="checkbox"]:checked::after{border-color:#fff;}';
-        var style = document.createElement('style');
-        style.id = 'lngv-style';
-        style.textContent = css;
-        document.head.appendChild(style);
-    }
+    function injectStyles() { /* styles ship in localnotes_stylesheet.css */ }
 
     // ── DOM ─────────────────────────────────────────────────────────────────
     function buildDOM() {
