@@ -620,6 +620,12 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.23.0
+- **💻 Code blocks:** Enter adds a line instead of a new block, Ctrl+Enter leaves the block; already broken notes are repaired when opened.
+- **🎙 Voice input:** the site no longer blocks its own microphone and asks for permission before dictation.
+- **🔒 Lock screen:** the key file can be dragged and dropped.
+- **🎨 Fixes:** white drawing paper, board column colours, task menu labels, calendar hover, messages above dialogs, one button style in all dialogs.
+
 ### v1.22.0
 - **🗂 Task board:** the dragged card follows the cursor or finger again; neighbouring cards slide apart and the dropped card settles.
 - **📱 Phones:** space between search and menu button, add button raised above the bottom bar, quantum-safe exchange window no longer goes off the top.

@@ -145,6 +145,26 @@
     P._proStartDictation = function () {
         var self = this;
         if (!SR) { toast(tr(this, 'proDictateUnsupported', "Voice dictation isn't supported in this browser"), 'error'); return; }
+        if (this._proDictating || this._proAsking) return;
+        // Ask for the microphone explicitly, so the browser shows its permission prompt.
+        var media = navigator.mediaDevices;
+        if (media && media.getUserMedia) {
+            this._proAsking = true;
+            media.getUserMedia({ audio: true }).then(function (stream) {
+                stream.getTracks().forEach(function (track) { track.stop(); });
+                self._proAsking = false;
+                if (self.ed && self.ed.isConnected) self._proRecognize();
+            }, function () {
+                self._proAsking = false;
+                toast(tr(self, 'proDictateDenied', 'Microphone access was denied'), 'error');
+            });
+            return;
+        }
+        this._proRecognize();
+    };
+
+    P._proRecognize = function () {
+        var self = this;
         if (this._proDictating) return;
         var rec = new SR();
         rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;

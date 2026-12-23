@@ -469,6 +469,10 @@
         return new Promise(resolve => {
             const finish = () => {
                 clearRateLimit();
+                window.removeEventListener('dragenter', onDrag);
+                window.removeEventListener('dragover', onDrag);
+                window.removeEventListener('dragleave', onLeave);
+                window.removeEventListener('drop', onDrop);
                 touchActivity();
                 setupIdleWatcher();
                 overlay.classList.add('ln-lock-unlocking');
@@ -493,8 +497,7 @@
                 if (pinDots) pinDots.innerHTML = '<span></span>'.repeat(4);
             });
 
-            overlay.querySelector('#ln-lock-file-input')?.addEventListener('change', async (e) => {
-                const file = e.target.files?.[0];
+            const unlockWithFile = async (file) => {
                 if (!file) return;
                 const nameEl = overlay.querySelector('#ln-lock-file-name');
                 if (nameEl) nameEl.textContent = file.name;
@@ -506,7 +509,35 @@
                     recordFailure();
                     showLockError(tr('lockWrongFile'));
                 } catch { showLockError(tr('lockWrongFile')); }
+            };
+            overlay.querySelector('#ln-lock-file-input')?.addEventListener('change', (e) => {
+                const file = e.target.files?.[0];
+                e.target.value = ''; // the same file can be picked again after a failure
+                unlockWithFile(file);
             });
+
+            // Drag and drop: without this the browser opens the dropped file itself.
+            const hasFiles = e => Array.from(e.dataTransfer?.types || []).includes('Files');
+            const dropZone = overlay.querySelector('#ln-lock-file-btn');
+            const onDrag = e => {
+                if (!overlay.isConnected || !hasFiles(e)) return;
+                e.preventDefault();
+                e.dataTransfer.dropEffect = dropZone ? 'copy' : 'none';
+                dropZone?.classList.add('ln-lock-drag');
+            };
+            const onLeave = e => { if (!e.relatedTarget) dropZone?.classList.remove('ln-lock-drag'); };
+            const onDrop = e => {
+                if (!overlay.isConnected || !hasFiles(e)) return;
+                e.preventDefault();
+                dropZone?.classList.remove('ln-lock-drag');
+                if (!dropZone) return;
+                overlay.querySelector('[data-tab="file"]')?.click();
+                unlockWithFile(e.dataTransfer.files?.[0]);
+            };
+            window.addEventListener('dragenter', onDrag);
+            window.addEventListener('dragover', onDrag);
+            window.addEventListener('dragleave', onLeave);
+            window.addEventListener('drop', onDrop);
 
             overlay.querySelector('#ln-lock-forgot')?.addEventListener('click', () => {
                 const panel = overlay.querySelector('#ln-lock-recovery-panel');

@@ -274,3 +274,36 @@ document.addEventListener('wheel', function (e) {
     row.scrollLeft += e.deltaY;
     e.preventDefault();
 }, { passive: false });
+
+// Code blocks: keep exactly one <code> per <pre> with real "\n" line breaks.
+// Browsers split a code element on Enter (one <code> per line, with copied inline styles).
+window.lnNormalizeCode = function (root) {
+    (root || document).querySelectorAll('pre').forEach(function (pre) {
+        var broken = pre.querySelector('br, div, p, code ~ code, code[style], pre > code ~ *');
+        if (!broken) return;
+        var text = '';
+        var newline = function () { if (text && text.slice(-1) !== '\n') text += '\n'; };
+        (function walk(node) {
+            node.childNodes.forEach(function (child) {
+                if (child.nodeType === 3) { text += child.nodeValue; return; }
+                if (child.nodeType !== 1) return;
+                if (child.tagName === 'BR') { text += '\n'; return; }
+                var block = /^(CODE|DIV|P)$/.test(child.tagName);
+                if (block) newline();
+                walk(child);
+            });
+        })(pre);
+        var first = pre.querySelector('code');
+        var code = document.createElement('code');
+        if (first) {
+            if (first.className) code.className = first.className;
+            if (first.hasAttribute('contenteditable')) code.contentEditable = first.getAttribute('contenteditable');
+        }
+        code.classList.remove('hljs');
+        if (!code.className) code.removeAttribute('class');
+        delete code.dataset.highlighted;
+        code.textContent = text.replace(/\n+$/, '');
+        pre.textContent = '';
+        pre.appendChild(code);
+    });
+};

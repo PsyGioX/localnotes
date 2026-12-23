@@ -2587,7 +2587,7 @@ function openModal(noteId, noteContent, noteCreationTime) {
                     requestAnimationFrame(forceRepaint);
                     setTimeout(forceRepaint, 350);
                 }
-                setTimeout(() => { if (typeof hljs !== 'undefined') hljs.highlightAll(); fixCodeBlockStyles(); }, 100);
+                setTimeout(() => { window.lnNormalizeCode?.(); if (typeof hljs !== 'undefined') hljs.highlightAll(); fixCodeBlockStyles(); }, 100);
             } catch (e) {
                 console.error('Error setting content:', e);
             }
@@ -2743,7 +2743,7 @@ function renderNextNotesBatch(count) {
     _notesRenderState.rendered = nextEnd;
     renderLoadMoreButton();
     setTimeout(function () {
-        if (typeof hljs !== 'undefined') hljs.highlightAll();
+        window.lnNormalizeCode?.(); if (typeof hljs !== 'undefined') hljs.highlightAll();
         initCodeBlockCopyButtons(container);
         fixCodeBlockStyles(container);
     }, 100);
@@ -3250,7 +3250,7 @@ async function _loadNotesImpl() {
         });
         renderLoadMoreButton();
 
-        setTimeout(() => { if (typeof hljs !== 'undefined') hljs.highlightAll(); initCodeBlockCopyButtons(notesContainer); fixCodeBlockStyles(notesContainer); }, 200);
+        setTimeout(() => { window.lnNormalizeCode?.(); if (typeof hljs !== 'undefined') hljs.highlightAll(); initCodeBlockCopyButtons(notesContainer); fixCodeBlockStyles(notesContainer); }, 200);
     } catch (e) {
         console.error('Error loading notes:', e);
         showCustomAlert(typeof t === 'function' ? t('error') : 'Error', typeof t === 'function' ? t('errorLoadingNotes') : 'Error loading notes!', 'error');

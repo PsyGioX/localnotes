@@ -412,15 +412,14 @@ class WorkspacesManager {
 
         const confirmBtn = document.createElement('button');
         confirmBtn.className = 'btn ws-delete-confirm-btn';
-        confirmBtn.style.cssText = 'background:#f44336;color:#fff;border-color:#f44336;';
         confirmBtn.innerHTML = '<i class="bi bi-trash3"></i> ' + this._t('delete', 'Delete');
 
         const cancelBtn = document.createElement('button');
         cancelBtn.className = 'btn cancel ws-delete-cancel-btn';
         cancelBtn.innerHTML = '<i class="bi bi-x-lg"></i> ' + this._t('cancel', 'Cancel');
 
-        btns.appendChild(confirmBtn);
         btns.appendChild(cancelBtn);
+        btns.appendChild(confirmBtn);
         contentError.appendChild(inner);
         contentError.appendChild(btns);
         modal.appendChild(contentError);

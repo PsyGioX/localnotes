@@ -5513,6 +5513,58 @@ html[data-theme] body #customPromptModal > div, html[data-theme] body #customAle
   html[data-theme] body :is(.tb-ghost, .tb-placeholder, .tb-dropped, .ln-dlg-btn, #customPromptModal > div, #customAlertModal > div):not(#_) { animation: none !important; transition: none !important; }
 }
 
+/* ── one button look for every confirmation and form dialog ── */
+html[data-theme] body :is(#confirmNo, .ws-delete-cancel-btn, .clear-notes-cancel, .cnp-btn-cancel, #ecm-cancel, .ln-lss-btn-cancel, .ln-ss-btn-cancel, .lne-mbtn-sec, .nsm-btn-sec, .lnse-btn.secondary, .cnp-btn:not(.cnp-btn-cancel):not(.cnp-btn-delete), .dcm-btn.dcm-primary, .ln-lss-btn-primary, .ln-ss-btn-primary, .lne-mbtn-pri, .nsm-btn-pri, .lnse-btn.primary, #confirmYes, .ws-delete-confirm-btn, .clear-notes-delete, .cnp-btn-delete, .ln-lss-btn-danger, .lne-mbtn-danger):not(#_):not(#_) { display: inline-flex !important; align-items: center; justify-content: center; gap: 8px; min-height: 46px !important; min-width: 120px; margin: 0 !important; padding: 0 22px !important; border-radius: 999px !important; border: 1px solid transparent !important; font-family: inherit; font-size: 15px !important; font-weight: 600 !important; cursor: pointer; transition: translate .16s ease, scale .1s ease, box-shadow .16s ease, filter .16s ease !important; -webkit-tap-highlight-color: transparent; }
+html[data-theme] body :is(#confirmNo, .ws-delete-cancel-btn, .clear-notes-cancel, .cnp-btn-cancel, #ecm-cancel, .ln-lss-btn-cancel, .ln-ss-btn-cancel, .lne-mbtn-sec, .nsm-btn-sec, .lnse-btn.secondary, .cnp-btn:not(.cnp-btn-cancel):not(.cnp-btn-delete), .dcm-btn.dcm-primary, .ln-lss-btn-primary, .ln-ss-btn-primary, .lne-mbtn-pri, .nsm-btn-pri, .lnse-btn.primary, #confirmYes, .ws-delete-confirm-btn, .clear-notes-delete, .cnp-btn-delete, .ln-lss-btn-danger, .lne-mbtn-danger):not(#_):not(#_) i { color: inherit !important; }
+html[data-theme] body :is(#confirmNo, .ws-delete-cancel-btn, .clear-notes-cancel, .cnp-btn-cancel, #ecm-cancel, .ln-lss-btn-cancel, .ln-ss-btn-cancel, .lne-mbtn-sec, .nsm-btn-sec, .lnse-btn.secondary):not(#_):not(#_) { background: transparent !important; border-color: var(--ln-line-1) !important; color: var(--ln-text-0) !important; }
+html[data-theme] body :is(.cnp-btn:not(.cnp-btn-cancel):not(.cnp-btn-delete), .dcm-btn.dcm-primary, .ln-lss-btn-primary, .ln-ss-btn-primary, .lne-mbtn-pri, .nsm-btn-pri, .lnse-btn.primary):not(#_):not(#_) { background: var(--ln-accent) !important; color: var(--ln-on-accent) !important; }
+html[data-theme] body :is(#confirmYes, .ws-delete-confirm-btn, .clear-notes-delete, .cnp-btn-delete, .ln-lss-btn-danger, .lne-mbtn-danger):not(#_):not(#_) { background: #c93643 !important; color: #fff !important; }
+html[data-theme] body :is(#confirmNo, .ws-delete-cancel-btn, .clear-notes-cancel, .cnp-btn-cancel, #ecm-cancel, .ln-lss-btn-cancel, .ln-ss-btn-cancel, .lne-mbtn-sec, .nsm-btn-sec, .lnse-btn.secondary, .cnp-btn:not(.cnp-btn-cancel):not(.cnp-btn-delete), .dcm-btn.dcm-primary, .ln-lss-btn-primary, .ln-ss-btn-primary, .lne-mbtn-pri, .nsm-btn-pri, .lnse-btn.primary, #confirmYes, .ws-delete-confirm-btn, .clear-notes-delete, .cnp-btn-delete, .ln-lss-btn-danger, .lne-mbtn-danger):not(#_):not(#_):disabled { opacity: .45; cursor: not-allowed; }
+html[data-theme] body :is(#confirmNo, .ws-delete-cancel-btn, .clear-notes-cancel, .cnp-btn-cancel, #ecm-cancel, .ln-lss-btn-cancel, .ln-ss-btn-cancel, .lne-mbtn-sec, .nsm-btn-sec, .lnse-btn.secondary, .cnp-btn:not(.cnp-btn-cancel):not(.cnp-btn-delete), .dcm-btn.dcm-primary, .ln-lss-btn-primary, .ln-ss-btn-primary, .lne-mbtn-pri, .nsm-btn-pri, .lnse-btn.primary, #confirmYes, .ws-delete-confirm-btn, .clear-notes-delete, .cnp-btn-delete, .ln-lss-btn-danger, .lne-mbtn-danger):not(#_):not(#_):not(:disabled):active { scale: .95; translate: 0 0; box-shadow: none !important; }
+html[data-theme] body :is(#confirmNo, .ws-delete-cancel-btn, .clear-notes-cancel, .cnp-btn-cancel, #ecm-cancel, .ln-lss-btn-cancel, .ln-ss-btn-cancel, .lne-mbtn-sec, .nsm-btn-sec, .lnse-btn.secondary, .cnp-btn:not(.cnp-btn-cancel):not(.cnp-btn-delete), .dcm-btn.dcm-primary, .ln-lss-btn-primary, .ln-ss-btn-primary, .lne-mbtn-pri, .nsm-btn-pri, .lnse-btn.primary, #confirmYes, .ws-delete-confirm-btn, .clear-notes-delete, .cnp-btn-delete, .ln-lss-btn-danger, .lne-mbtn-danger):not(#_):not(#_):focus-visible { outline: 2px solid var(--ln-accent-text); outline-offset: 3px; }
+@media (hover: hover) {
+  html[data-theme] body :is(#confirmNo, .ws-delete-cancel-btn, .clear-notes-cancel, .cnp-btn-cancel, #ecm-cancel, .ln-lss-btn-cancel, .ln-ss-btn-cancel, .lne-mbtn-sec, .nsm-btn-sec, .lnse-btn.secondary, .cnp-btn:not(.cnp-btn-cancel):not(.cnp-btn-delete), .dcm-btn.dcm-primary, .ln-lss-btn-primary, .ln-ss-btn-primary, .lne-mbtn-pri, .nsm-btn-pri, .lnse-btn.primary, #confirmYes, .ws-delete-confirm-btn, .clear-notes-delete, .cnp-btn-delete, .ln-lss-btn-danger, .lne-mbtn-danger):not(#_):not(#_):not(:disabled):hover { translate: 0 -2px; box-shadow: 0 8px 18px rgba(0, 0, 0, .25) !important; filter: brightness(1.07); }
+  html[data-theme] body :is(#confirmNo, .ws-delete-cancel-btn, .clear-notes-cancel, .cnp-btn-cancel, #ecm-cancel, .ln-lss-btn-cancel, .ln-ss-btn-cancel, .lne-mbtn-sec, .nsm-btn-sec, .lnse-btn.secondary):not(#_):not(#_):hover { background: var(--ln-accent-soft) !important; border-color: var(--ln-accent-line) !important; }
+}
+html[data-theme] body #confirmModal .ln-dlg-actions, html[data-theme] body #confirmModal #confirmMessage { text-align: center; }
+html[data-theme] body #confirmModal #confirmMessage { margin: 4px 0 20px; line-height: 1.5; font-size: 16px; }
+@media (prefers-reduced-motion: reduce) { html[data-theme] body :is(#confirmNo, .ws-delete-cancel-btn, .clear-notes-cancel, .cnp-btn-cancel, #ecm-cancel, .ln-lss-btn-cancel, .ln-ss-btn-cancel, .lne-mbtn-sec, .nsm-btn-sec, .lnse-btn.secondary, .cnp-btn:not(.cnp-btn-cancel):not(.cnp-btn-delete), .dcm-btn.dcm-primary, .ln-lss-btn-primary, .ln-ss-btn-primary, .lne-mbtn-pri, .nsm-btn-pri, .lnse-btn.primary, #confirmYes, .ws-delete-confirm-btn, .clear-notes-delete, .cnp-btn-delete, .ln-lss-btn-danger, .lne-mbtn-danger):not(#_):not(#_) { transition: none !important; } }
+
+/* ── drawing: the paper is white, like the exported picture ── */
+html[data-theme] body .lne-draw-cv:not(#_), html[data-theme] body .lne-draw-prevcv:not(#_) { background: #fff !important; }
+
+/* ── task board: the column colour is visible again ── */
+html[data-theme] body .tb-column:not(#_) { background: color-mix(in srgb, var(--tb-col-accent) 8%, var(--ln-bg-0)) !important; border-color: color-mix(in srgb, var(--tb-col-accent) 34%, var(--ln-line-0)) !important; box-shadow: inset 0 3px 0 var(--tb-col-accent) !important; }
+html[data-theme] body .tb-column .tb-column-head > i:not(#_) { color: var(--tb-col-accent) !important; }
+
+/* ── task menu: two buttons per row, long words fit in every language ── */
+html[data-theme] body .tb-pop .tb-pop-seg:not(#_) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+html[data-theme] body .tb-pop .tb-pop-seg button:not(#_) { white-space: normal !important; overflow-wrap: anywhere; min-height: 40px; min-width: 0; line-height: 1.2; }
+
+/* ── calendar: visible hover ── */
+html[data-theme] body .cal-note-chip:not(#_) { cursor: pointer; transition: translate .14s ease, box-shadow .14s ease, background-color .14s ease; }
+html[data-theme] body .cal-note-chip:not(#_):hover { opacity: 1; translate: 0 -1px; background: color-mix(in srgb, var(--ln-accent) 34%, var(--ln-bg-1)) !important; box-shadow: 0 0 0 1px var(--ln-accent-text), 0 4px 10px rgba(0, 0, 0, .25) !important; }
+html[data-theme] body .cal-agenda-item:not(#_):hover { background: var(--ln-accent-soft) !important; border-color: var(--ln-accent-text) !important; box-shadow: 0 4px 14px rgba(0, 0, 0, .2) !important; }
+
+/* ── lock screen drop target ── */
+html[data-theme] body .ln-lock-file-label.ln-lock-drag:not(#_) { border: 2px dashed var(--ln-accent-text) !important; background: var(--ln-accent-soft) !important; }
+
+/* ── messages always sit above the dialog that raised them ── */
+html[data-theme] body :is(#customAlertModal, #customPromptModal, #confirmModal):not(#_) { z-index: 2147483600 !important; }
+
+/* ── code blocks ── */
+html[data-theme] body :is(.noteContent, .lne-editor, .lne-md-preview) pre code:not(#_) { display: block; background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; outline: 0; padding: 0 !important; margin: 0; color: inherit !important; font-family: var(--ln-mono); font-size: inherit; line-height: 1.6; white-space: pre; min-height: 1.6em; }
+html[data-theme] body :is(.noteContent, .lne-editor) .lne-code-wrapper pre:not(#_) { padding: 14px 16px !important; color: var(--ln-text-0) !important; font-size: 13px; line-height: 1.6; cursor: text; overflow-x: auto; }
+html[data-theme] body :is(.noteContent, .lne-editor) .lne-code-header:not(#_) { padding: 4px 8px 4px 16px !important; min-height: 40px; font-family: var(--ln-mono); color: var(--ln-text-2) !important; }
+html[data-theme] body .lne-code-header .lne-copy-btn:not(#_) { min-height: 30px !important; height: 30px; min-width: 0 !important; padding: 0 10px !important; font-family: var(--ln-font, inherit); font-size: 12px !important; border-radius: 8px !important; }
+html[data-theme] body #confirmModal .ln-dlg-actions:not(#_):not(#_) { justify-content: center !important; width: 100%; }
+/* ── delete-all dialog: hover on every control ── */
+html[data-theme] body [class*="clear-notes"]:is(label):not(#_) { cursor: pointer; transition: border-color .14s ease, background-color .14s ease; }
+@media (hover: hover) {
+  html[data-theme] body [class*="clear-notes"]:is(label):not(#_):hover { border-color: var(--ln-accent-text) !important; background: var(--ln-accent-soft) !important; }
+  html[data-theme] body [class*="clear-notes"] button[class*="close"]:not(#_):hover { background: var(--ln-accent-soft) !important; border-color: var(--ln-accent-text) !important; color: var(--ln-text-0) !important; }
+}
+
 /* ---- Dark text on every solid accent surface (generated) ---- */
 #app-preloader-bar:not(#_):not(#_), #app-preloader-bar:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
 #addNoteButton:not(#_):not(#_), #addNoteButton:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
@@ -5620,3 +5672,4 @@ html body button.cookies-banner-btn-primary:not(#_):not(#_), html body button.co
 html[data-theme] body :is(#welcomeNewNote, #welcomeDismissBtn, #confirmYes, #confirmOk, #ln-lss-save, #customPromptOk):is(*, #x):not(#_):not(#_), html[data-theme] body :is(#welcomeNewNote, #welcomeDismissBtn, #confirmYes, #confirmOk, #ln-lss-save, #customPromptOk):is(*, #x):not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
 html body :is(#noteSettingsModal, .nsm-overlay) :is(.nsm-status-btn, .nsm-pri-btn, .nsm-pin-btn).active:not(#_):not(#_), html body :is(#noteSettingsModal, .nsm-overlay) :is(.nsm-status-btn, .nsm-pri-btn, .nsm-pin-btn).active:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
 html[data-theme] body .ln-dlg-actions button.ln-dlg-btn--primary:not(#_):not(#_):not(#_), html[data-theme] body .ln-dlg-actions button.ln-dlg-btn--primary:not(#_):not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
+html[data-theme] body :is(.cnp-btn:not(.cnp-btn-cancel):not(.cnp-btn-delete), .dcm-btn.dcm-primary, .ln-lss-btn-primary, .ln-ss-btn-primary, .lne-mbtn-pri, .nsm-btn-pri, .lnse-btn.primary):not(#_):not(#_):not(#_):not(#_), html[data-theme] body :is(.cnp-btn:not(.cnp-btn-cancel):not(.cnp-btn-delete), .dcm-btn.dcm-primary, .ln-lss-btn-primary, .ln-ss-btn-primary, .lne-mbtn-pri, .nsm-btn-pri, .lnse-btn.primary):not(#_):not(#_):not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }

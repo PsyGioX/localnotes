@@ -1768,6 +1768,43 @@ class LocalNotesEditor {
         return false;
     }
 
+    _codeNewline(pre) {
+        this._saveSnap();
+        var sel = window.getSelection();
+        if (!sel.rangeCount) return;
+        var range = sel.getRangeAt(0);
+        range.deleteContents();
+        var nl = document.createTextNode('\n');
+        range.insertNode(nl);
+        // A trailing newline is invisible until something follows it
+        var rest = document.createRange();
+        rest.setStartAfter(nl);
+        rest.setEnd(pre, pre.childNodes.length);
+        if (rest.toString() === '') nl.parentNode.insertBefore(document.createTextNode('\n'), nl.nextSibling);
+        range.setStartAfter(nl);
+        range.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(range);
+        this.ed.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    _exitCodeBlock(pre) {
+        var block = pre.closest('.lne-code-wrapper') || pre;
+        var p = block.nextElementSibling;
+        if (!p || p.tagName !== 'P') {
+            p = document.createElement('p');
+            p.innerHTML = '<br>';
+            block.parentNode.insertBefore(p, block.nextSibling);
+        }
+        var range = document.createRange();
+        range.setStart(p, 0);
+        range.collapse(true);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        this.ed.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
     _onKey(e) {
         // Mobile IMEs (Gboard, SwiftKey, iOS predictive text) fire a keydown for
         // Enter/Backspace/etc. to confirm a composition candidate, with
@@ -1793,6 +1830,11 @@ class LocalNotesEditor {
         if (e.code && codeMap[e.code]) c = codeMap[e.code];
         // Hide context toolbar on any keypress
         if (this._removeCtx) this._removeCtx();
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+            var at = window.getSelection().anchorNode;
+            var inPre = at && (at.nodeType === 3 ? at.parentNode : at).closest('pre');
+            if (inPre && this.ed.contains(inPre)) { e.preventDefault(); this._exitCodeBlock(inPre); return; }
+        }
         if (e.ctrlKey || e.metaKey) {
             if (!e.shiftKey && c === 'z') { e.preventDefault(); this.undo(); return; }
             if ((e.shiftKey && c === 'z') || c === 'y') { e.preventDefault(); this.redo(); return; }
@@ -1884,6 +1926,13 @@ class LocalNotesEditor {
             var sel = window.getSelection();
             var n = sel && sel.anchorNode;
             if (n && n.nodeType === 3) n = n.parentNode;
+            // Inside a code block Enter adds a line; Ctrl/Cmd+Enter leaves the block
+            var codePre = n && n.closest && n.closest('pre');
+            if (codePre && this.ed.contains(codePre)) {
+                e.preventDefault();
+                if (e.ctrlKey || e.metaKey) this._exitCodeBlock(codePre); else this._codeNewline(codePre);
+                return;
+            }
             // Exit video-wrapper: insert <p> after it
             if (n && n.closest && n.closest('.lne-video-wrapper, .video-embed-wrapper')) {
                 e.preventDefault();
@@ -2315,6 +2364,7 @@ class LocalNotesEditor {
         var code = wrapper.querySelector('code');
         if (code) code.contentEditable = 'true';
         this._insertBlockNode(wrapper, code || wrapper.querySelector('pre'));
+        if (code && !selected) window.getSelection().selectAllChildren(code);
     }
 
     _makeCodeWrapper(codeText, lang) {
@@ -5586,6 +5636,7 @@ class LocalNotesEditor {
 
     _initCodeBlocks() {
         var self = this;
+        if (window.lnNormalizeCode) window.lnNormalizeCode(this.ed);
         this.ed.querySelectorAll('pre, .lne-code').forEach(function(pre) {
             if (pre.closest('.lne-code-wrapper')) return;
             var wrapper = self._makeCodeWrapper('');
