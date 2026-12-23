@@ -620,6 +620,12 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.23.2
+- **🔒 App lock:** "Remove this method" also works for the only method: it opens the confirmation on the "No password" tab.
+
+### v1.23.1
+- **🔒 App lock:** "Remove this method" no longer shows when nothing is set up; the settings window closes after changes are saved.
+
 ### v1.23.0
 - **💻 Code blocks:** Enter adds a line instead of a new block, Ctrl+Enter leaves the block; already broken notes are repaired when opened.
 - **🎙 Voice input:** the site no longer blocks its own microphone and asks for permission before dictation.

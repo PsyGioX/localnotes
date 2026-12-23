@@ -925,6 +925,8 @@
                 </div>
             </div>`;
 
+        // Opening is async: a second tap may have added a window meanwhile.
+        document.querySelectorAll('#ln-lock-settings-modal').forEach(el => el.remove());
         document.body.appendChild(overlay);
         requestAnimationFrame(() => overlay.classList.add('ln-lock-settings-visible'));
 
@@ -951,11 +953,10 @@
             const el = overlay.querySelector('#ln-lss-status');
             el.textContent = parts.length ? `${tr('lockConfigured')} ${parts.join(' + ')}` : '';
             el.style.display = parts.length ? '' : 'none';
-            // Can only remove PIN/file if another PRIMARY method would still
-            // remain — recovery alone isn't meant to be the everyday
-            // unlock, so it doesn't count as "another method" here.
-            overlay.querySelector('#ln-lss-remove-pin').style.display = (pin && file) ? '' : 'none';
-            overlay.querySelector('#ln-lss-remove-file').style.display = (pin && file) ? '' : 'none';
+            // Offered for every method that is actually set up. Removing the
+            // only one means turning protection off (see removeMethod).
+            overlay.querySelector('#ln-lss-remove-pin').style.display = pin ? '' : 'none';
+            overlay.querySelector('#ln-lss-remove-file').style.display = file ? '' : 'none';
         };
 
         applyTab();
@@ -985,6 +986,7 @@
 
         overlay.querySelector('#ln-lss-idle')?.addEventListener('change', e => {
             setIdleMinutes(parseInt(e.target.value, 10));
+            close();
             showToast(tr('lockSaved'));
         });
 
@@ -1008,14 +1010,24 @@
 
         overlay.querySelector('#ln-lss-lock-now')?.addEventListener('click', () => { close(); lockNow(); });
 
-        overlay.querySelector('#ln-lss-remove-pin')?.addEventListener('click', async () => {
-            try { await db().removeVaultCredential('pin'); await refreshStatus(); showToast(tr('lockSaved')); }
+        // With another method left this one is removed directly. The last one
+        // goes through the "no password" tab, which asks to confirm it first.
+        const removeMethod = async slot => {
+            const other = slot === 'pin' ? await hasFileConfigured() : await hasPinConfigured();
+            if (!other) {
+                activeTab = 'off';
+                applyTab();
+                showError('');
+                const field = overlay.querySelector('#ln-lss-off-section input');
+                field?.scrollIntoView({ block: 'center' });
+                field?.focus();
+                return;
+            }
+            try { await db().removeVaultCredential(slot); close(); showToast(tr('lockSaved')); }
             catch { showError(tr('lockCannotRemoveLast')); }
-        });
-        overlay.querySelector('#ln-lss-remove-file')?.addEventListener('click', async () => {
-            try { await db().removeVaultCredential('file'); await refreshStatus(); showToast(tr('lockSaved')); }
-            catch { showError(tr('lockCannotRemoveLast')); }
-        });
+        };
+        overlay.querySelector('#ln-lss-remove-pin')?.addEventListener('click', () => removeMethod('pin'));
+        overlay.querySelector('#ln-lss-remove-file')?.addEventListener('click', () => removeMethod('file'));
 
         overlay.querySelector('#ln-lss-regen-recovery')?.addEventListener('click', () => {
             const section = overlay.querySelector('#ln-lss-recovery-section .ln-lss-field');
