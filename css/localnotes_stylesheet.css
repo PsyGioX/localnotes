@@ -5568,6 +5568,32 @@ html[data-theme] body [class*="clear-notes"]:is(label):not(#_) { cursor: pointer
 /* hidden buttons stay hidden */
 html[data-theme] body :is(.ln-lss-btn, .lne-mbtn, .nsm-btn, .lnse-btn, .dcm-btn, .cnp-btn, .btn)[hidden]:not(#_) { display: none !important; }
 
+/* ── spell checking ── */
+::highlight(ln-spell) { text-decoration-line: underline; text-decoration-style: wavy; text-decoration-color: #e5484d; text-decoration-thickness: 1px; }
+html[data-theme] body .ln-spell-pop { position: fixed; z-index: 2147483500; box-sizing: border-box; width: min(260px, calc(100vw - 16px)); max-height: 60vh; overflow: auto; display: flex; flex-direction: column; gap: 4px; padding: 8px; border-radius: 14px; border: 1px solid var(--ln-line-1); background: var(--ln-bg-1); color: var(--ln-text-0); box-shadow: 0 14px 36px rgba(0, 0, 0, .35); }
+html[data-theme] body .ln-spell-word { padding: 2px 8px 4px; font-size: 13px; color: var(--ln-text-2); text-decoration: underline wavy #e5484d; overflow-wrap: anywhere; }
+html[data-theme] body .ln-spell-pop .ln-spell-sugs { display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid var(--ln-line-0); padding-bottom: 4px; }
+html[data-theme] body .ln-spell-pop button:not(#_) { display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 10px; border: 0 !important; border-radius: 9px; background: transparent !important; color: var(--ln-text-0) !important; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+html[data-theme] body .ln-spell-pop .ln-spell-sug:not(#_) { font-weight: 600; }
+html[data-theme] body .ln-spell-pop button:not(#_):is(:hover, :focus-visible) { background: var(--ln-accent-soft) !important; }
+html[data-theme] body .ln-spell-wait { padding: 6px 10px; color: var(--ln-text-2); font-size: 13px; }
+html[data-theme] body .ln-spell-switch { display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; }
+html[data-theme] body .ln-spell-switch input { width: 18px; height: 18px; accent-color: var(--ln-accent-text); }
+html[data-theme] body .ln-spell-list { display: flex; flex-direction: column; gap: 8px; max-height: 50vh; overflow: auto; }
+html[data-theme] body .ln-spell-row { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; align-items: center; padding: 8px 10px; border: 1px solid var(--ln-line-0); border-radius: 12px; }
+html[data-theme] body .ln-spell-row b { text-decoration: underline wavy #e5484d; overflow-wrap: anywhere; }
+html[data-theme] body .ln-spell-row .ln-spell-sugs { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; gap: 6px; }
+html[data-theme] body .ln-spell-row button:not(#_) { min-height: 34px; min-width: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--ln-line-1) !important; background: transparent !important; color: var(--ln-text-0) !important; cursor: pointer; font: inherit; font-size: 13px; }
+html[data-theme] body .ln-spell-row button:not(#_):hover { border-color: var(--ln-accent-text) !important; background: var(--ln-accent-soft) !important; }
+
+/* ── accessibility report ── */
+html[data-theme] body .ln-a11y-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+html[data-theme] body .ln-a11y-row .lne-ox-row { flex: 1 1 220px; min-width: 0; text-align: left; white-space: normal; }
+html[data-theme] body .ln-a11y-fix:not(#_) { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--ln-accent-line); background: var(--ln-accent-soft); color: var(--ln-text-0); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+html[data-theme] body .ln-a11y-fix:not(#_):hover { border-color: var(--ln-accent-text); }
+html[data-theme] body .ln-a11y-checked { margin-top: 14px; font-size: 12px; color: var(--ln-text-2); }
+html[data-theme] body .lne-modal label.ln-spell-switch:not(#_) { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 500; color: var(--ln-text-0); }
+
 /* ---- Dark text on every solid accent surface (generated) ---- */
 #app-preloader-bar:not(#_):not(#_), #app-preloader-bar:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
 #addNoteButton:not(#_):not(#_), #addNoteButton:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }

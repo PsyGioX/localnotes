@@ -11,7 +11,7 @@
  * Исходники: https://github.com/PsyGioX/localnotes — Сайт: https://localnotes-three.vercel.app
  */
 // Service Worker для Local Notes
-const CACHE_VERSION = 'v1.23.2';
+const CACHE_VERSION = 'v1.24.0';
 const STATIC_CACHE  = `static-${CACHE_VERSION}`;
 const DYNAMIC_CACHE = `dynamic-${CACHE_VERSION}`;
 const CACHE_LIMIT   = 60;
@@ -43,6 +43,8 @@ const STATIC_FILES = [
     '/localnoteseditor/core.js',
     '/localnoteseditor/docx-io.js',
     '/localnoteseditor/office-ext.js',
+    '/localnoteseditor/proofing.js',
+    '/js/spell-worker.js',
 
     // JavaScript
     '/js/page-init.js',
@@ -218,7 +220,8 @@ self.addEventListener('activate', event => {
         caches.keys().then(names =>
             Promise.all(
                 names.map(name => {
-                    if (name !== STATIC_CACHE && name !== DYNAMIC_CACHE) {
+                    // spelling dictionaries survive updates: they are large and rarely change
+                    if (name !== STATIC_CACHE && name !== DYNAMIC_CACHE && name !== 'ln-dict-v1') {
                         return caches.delete(name);
                     }
                 })
@@ -237,6 +240,9 @@ self.addEventListener('fetch', event => {
 
     // Только GET, только свой origin
     if (request.method !== 'GET' || url.origin !== location.origin) return;
+
+    // Dictionaries are cached by the spell checker itself (js/spell-worker.js)
+    if (url.pathname.startsWith('/resources/dict/')) return;
 
     // Убираем query-параметры для поиска в кэше (cache-busting ?v=...)
     const cleanRequest = new Request(url.origin + url.pathname, {
