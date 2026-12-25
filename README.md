@@ -620,6 +620,10 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.24.4
+
+- Phones: modal windows now sit at the bottom of the screen with square bottom corners; dialog buttons no longer stick together; the calendar shows all seven days.
+
 ### v1.24.3
 
 - Fixed: Read aloud now starts right on the tap, prefers voices installed on the device, asks before using an online voice and explains why when it cannot start.
