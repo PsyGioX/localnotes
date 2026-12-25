@@ -5621,14 +5621,14 @@ html[data-theme] body .note.ln-note-highlight-pulse:not(#_){animation:ln-note-ri
   html[data-theme] body div.btn_view_div:not(#_) :is(button,#toggleViewButton,#pqShareBtn){font-size:10.5px!important;letter-spacing:-.01em;padding-left:1px!important;padding-right:1px!important;word-break:normal!important;overflow-wrap:normal!important;hyphens:manual}
 }
 
-/* 1.24.4 — phones: modal windows have square bottom corners */
+/* 1.24.5 — phones: modal windows have square bottom corners */
 @media (max-width:599px), (max-height:500px) and (pointer:coarse){
   html[data-theme] body :is(.modal-content,.modal-content-error,.modal-content-warning,.export-modal-content,.theme-modal-content,.clear-notes-dialog,.lne-modal,.cal-modal,.pq-dialog,.nsm-panel,.dcm-panel,.ws-selector-box,.lngv-box,.lnp-box,.lnse-box,.ln-import-progress-panel,.cnp-panel,[role=dialog]):not(#_):not(#_),
   html[data-theme] body #editModal:not(#_) :is(.modal-content,.lne-wrapper){border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
 }
 @media (max-width:599px){html[data-theme] body :is(.modal-buttons-container,.modal-buttons):not(#_){gap:10px!important}}
 
-/* 1.24.4 — phones: modal windows are bottom sheets */
+/* 1.24.5 — phones: modal windows are bottom sheets */
 @media (max-width:599px){
   html[data-theme] body :is(.modal,.export-modal,.theme-modal,.lne-modal-ov,.cal-overlay,.cnp-overlay,.cnp-confirm-overlay,.dcm-overlay,.pq-overlay,.nsm-overlay,.ws-selector-overlay,.lnp-ov,.lngv-ov,.lnse-ov,.ln-lock-settings-overlay,.ln-import-progress-overlay):not(#editModal):not(#_):not(#_){padding:0!important}
   html[data-theme] body :is(.modal,.export-modal,.theme-modal,.lne-modal-ov,.cal-overlay,.cnp-overlay,.cnp-confirm-overlay,.dcm-overlay,.pq-overlay,.nsm-overlay,.ws-selector-overlay,.lnp-ov,.lngv-ov,.lnse-ov,.ln-lock-settings-overlay,.ln-import-progress-overlay):not(#editModal):not(#_):not(#_) > *:not(button){margin:auto auto 0!important;align-self:flex-end;width:100%!important;max-width:100%!important;max-height:92dvh;border-radius:var(--ln-r-lg) var(--ln-r-lg) 0 0!important}
@@ -5642,6 +5642,12 @@ html[data-theme] body .note.ln-note-highlight-pulse:not(#_){animation:ln-note-ri
 }
 @media (max-width:599px){html[data-theme] body :is(.modal-content-error,.modal-content-warning,.modal-content) > button.btn ~ button.btn:not(#_):not(#_){margin-top:10px!important}}
 @media (max-width:599px){html[data-theme] body .modal-content-error:not(#_):not(#_):not(#_) > button.btn + button.btn:not(#_){margin:10px 0 0!important}}
+
+/* 1.24.5 — collapsed view bar shows only its toggle (not on phones, where the toggle is hidden) */
+@media (min-width:600px){
+  html[data-theme] body div.btn_view_div.ln-collapsed:not(#_):not(#_) > :not(.ln-actionbar-collapse),
+  html[data-theme] body div.btn_view_div.ln-collapsed:not(#_):not(#_) > .ln-lock-btn-group > button{display:none!important}
+}
 
 /* ---- Dark text on every solid accent surface (generated) ---- */
 #app-preloader-bar:not(#_):not(#_), #app-preloader-bar:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }

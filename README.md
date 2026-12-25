@@ -620,6 +620,10 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.24.5
+
+- Fixed: collapsing the view bar hides all its buttons again.
+
 ### v1.24.4
 
 - Phones: modal windows now sit at the bottom of the screen with square bottom corners; dialog buttons no longer stick together; the calendar shows all seven days.
