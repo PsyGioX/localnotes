@@ -43,8 +43,8 @@
   <link rel="alternate" hreflang="sl" href="https://localnotes-three.vercel.app/landing/sl/" />
   <link rel="alternate" hreflang="x-default" href="https://localnotes-three.vercel.app/landing/" />
   <link rel="icon" href="../favicon.png" />
-    <link rel="stylesheet" href="/css/localnotes_stylesheet_vendor.css?v=1.24.5">
-    <link rel="stylesheet" href="/css/localnotes_stylesheet_landing.css?v=1.24.5">
+    <link rel="stylesheet" href="/css/localnotes_stylesheet_vendor.css?v=1.25.1">
+    <link rel="stylesheet" href="/css/localnotes_stylesheet_landing.css?v=1.25.1">
   <meta name="theme-color" content="#0a0a0a" />
 </head>
 <body>
@@ -87,7 +87,7 @@
     <div class="hero-inner">
       <div class="hero-content">
         <div class="hero-eyebrow animate-in">Besplatno · Bez registracije</div>
-        <a href="#pq" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>Novo: kvantno sigurno dijeljenje i Ploča zadataka 2.0</span><i class="bi bi-arrow-right"></i></a>
+        <a href="#messenger" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>Novo u 1.25: messenger bez servera</span><i class="bi bi-arrow-right"></i></a>
         <h1 class="hero-title animate-in delay-1">
           Vaše bilješke.<br>
           <span class="accent blur-reveal"><span class="blur-text">Privatno. Šifrirano.</span><span class="blur-hint">dodirnite</span></span><br>
@@ -479,6 +479,48 @@
   </div>
 </section>
 
+<section class="features whats-new" id="messenger">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label animate-in">Novo u 1.25</div>
+      <h2 class="section-title animate-in delay-1">Messenger bez servera</h2>
+      <p class="section-subtitle animate-in delay-2">Dva uređaja razgovaraju direktno. Bez broja telefona i računa: dovoljno je pokazati jedno drugom QR kod.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass animate-in">
+        <div class="feature-icon"><i class="bi bi-qr-code"></i></div>
+        <div class="feature-title">Povezivanje QR kodom</div>
+        <div class="feature-desc">Jedan pokazuje pozivnicu, drugi odgovara svojim kodom. Niste zajedno? Pošaljite kod kao tekst i uporedite sigurnosni broj glasom.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-shield-lock"></i></div>
+        <div class="feature-title">Postkvantno šifriranje</div>
+        <div class="feature-desc">ML-KEM-1024 + X25519, potpisi ML-DSA-87 i novi ključ za svaku poruku.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-journal-plus"></i></div>
+        <div class="feature-title">Ništa se ne gomila</div>
+        <div class="feature-desc">Historija razgovora se ne čuva. Važne poruke sačuvajte u bilješku jednim dodirom.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-3">
+        <div class="feature-icon"><i class="bi bi-info-circle"></i></div>
+        <div class="feature-title">Iskreno o ograničenjima</div>
+        <div class="feature-desc">Oboje morate biti na mreži. Podrazumijevano je potrebna ista mreža; putem interneta STUN server saznaje vašu IP adresu, a neke mreže blokiraju direktnu vezu. Nezavisne revizije još nije bilo.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-spellcheck"></i></div>
+        <div class="feature-title">Provjera pravopisa na uređaju</div>
+        <div class="feature-desc">Rječnici za svih 12 jezika interfejsa. Vaš tekst se nikuda ne šalje.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-universal-access"></i></div>
+        <div class="feature-title">Provjera pristupačnosti</div>
+        <div class="feature-desc">Pronalazi slike bez opisa, slab kontrast i preskočene naslove te ih pomaže ispraviti.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="features whats-new" id="pq">
   <div class="container">
     <div class="features-header">
@@ -669,7 +711,7 @@
 <script>
 (function(){var c=localStorage.getItem('ln_cookie_consent');if(c==='accepted'||c==='declined'){var b=document.getElementById('cookieBanner');if(b)b.style.display='none';}})();
 </script></div>
-<script src="/js/lang-core.js?v=1.24.5"></script>
+<script src="/js/lang-core.js?v=1.25.1"></script>
 <script src="../js/landing.js"></script>
 </body>
 </html>

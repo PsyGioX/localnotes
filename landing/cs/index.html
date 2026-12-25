@@ -43,8 +43,8 @@
   <link rel="alternate" hreflang="sl" href="https://localnotes-three.vercel.app/landing/sl/" />
   <link rel="alternate" hreflang="x-default" href="https://localnotes-three.vercel.app/landing/" />
   <link rel="icon" href="../favicon.png" />
-    <link rel="stylesheet" href="/css/localnotes_stylesheet_vendor.css?v=1.24.5">
-    <link rel="stylesheet" href="/css/localnotes_stylesheet_landing.css?v=1.24.5">
+    <link rel="stylesheet" href="/css/localnotes_stylesheet_vendor.css?v=1.25.1">
+    <link rel="stylesheet" href="/css/localnotes_stylesheet_landing.css?v=1.25.1">
   <meta name="theme-color" content="#0a0a0a" />
 </head>
 <body>
@@ -87,7 +87,7 @@
     <div class="hero-inner">
       <div class="hero-content">
         <div class="hero-eyebrow animate-in">Zdarma · Bez registrace</div>
-        <a href="#pq" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>Novinka: kvantově bezpečné sdílení a Úkolová tabule 2.0</span><i class="bi bi-arrow-right"></i></a>
+        <a href="#messenger" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>Novinka ve verzi 1.25: messenger bez serveru</span><i class="bi bi-arrow-right"></i></a>
         <h1 class="hero-title animate-in delay-1">
           Vaše poznámky.<br>
           <span class="accent blur-reveal"><span class="blur-text">Soukromě. Šifrovaně.</span><span class="blur-hint">klikněte</span></span><br>
@@ -481,6 +481,48 @@
   </div>
 </section>
 
+<section class="features whats-new" id="messenger">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label animate-in">Novinka ve verzi 1.25</div>
+      <h2 class="section-title animate-in delay-1">Messenger bez serveru</h2>
+      <p class="section-subtitle animate-in delay-2">Dvě zařízení spolu mluví přímo. Bez telefonního čísla a účtu: stačí si ukázat QR kód.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass animate-in">
+        <div class="feature-icon"><i class="bi bi-qr-code"></i></div>
+        <div class="feature-title">Spojení přes QR</div>
+        <div class="feature-desc">Jeden ukáže pozvánku, druhý odpoví svým kódem. Nejste vedle sebe? Pošlete kód jako text a porovnejte bezpečnostní číslo hlasem.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-shield-lock"></i></div>
+        <div class="feature-title">Postkvantové šifrování</div>
+        <div class="feature-desc">ML-KEM-1024 + X25519, podpisy ML-DSA-87 a nový klíč pro každou zprávu.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-journal-plus"></i></div>
+        <div class="feature-title">Nic se nehromadí</div>
+        <div class="feature-desc">Historie chatu se neukládá. Důležité zprávy uložíte do poznámky jedním klepnutím.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-3">
+        <div class="feature-icon"><i class="bi bi-info-circle"></i></div>
+        <div class="feature-title">Upřímně o omezeních</div>
+        <div class="feature-desc">Oba musí být online. Ve výchozím stavu je potřeba stejná síť; přes internet server STUN zjistí vaši IP adresu a některé sítě přímé spojení blokují. Nezávislý audit zatím neproběhl.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-spellcheck"></i></div>
+        <div class="feature-title">Kontrola pravopisu v zařízení</div>
+        <div class="feature-desc">Slovníky pro všech 12 jazyků rozhraní. Váš text se nikam neposílá.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-universal-access"></i></div>
+        <div class="feature-title">Kontrola přístupnosti</div>
+        <div class="feature-desc">Najde obrázky bez popisu, slabý kontrast a přeskočené nadpisy a pomůže je opravit.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="features whats-new" id="pq">
   <div class="container">
     <div class="features-header">
@@ -671,7 +713,7 @@
 <script>
 (function(){var c=localStorage.getItem('ln_cookie_consent');if(c==='accepted'||c==='declined'){var b=document.getElementById('cookieBanner');if(b)b.style.display='none';}})();
 </script></div>
-<script src="/js/lang-core.js?v=1.24.5"></script>
+<script src="/js/lang-core.js?v=1.25.1"></script>
 <script src="../js/landing.js"></script>
 </body>
 </html>

@@ -5621,14 +5621,14 @@ html[data-theme] body .note.ln-note-highlight-pulse:not(#_){animation:ln-note-ri
   html[data-theme] body div.btn_view_div:not(#_) :is(button,#toggleViewButton,#pqShareBtn){font-size:10.5px!important;letter-spacing:-.01em;padding-left:1px!important;padding-right:1px!important;word-break:normal!important;overflow-wrap:normal!important;hyphens:manual}
 }
 
-/* 1.24.5 — phones: modal windows have square bottom corners */
+/* 1.24.4 — phones: modal windows have square bottom corners */
 @media (max-width:599px), (max-height:500px) and (pointer:coarse){
   html[data-theme] body :is(.modal-content,.modal-content-error,.modal-content-warning,.export-modal-content,.theme-modal-content,.clear-notes-dialog,.lne-modal,.cal-modal,.pq-dialog,.nsm-panel,.dcm-panel,.ws-selector-box,.lngv-box,.lnp-box,.lnse-box,.ln-import-progress-panel,.cnp-panel,[role=dialog]):not(#_):not(#_),
   html[data-theme] body #editModal:not(#_) :is(.modal-content,.lne-wrapper){border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
 }
 @media (max-width:599px){html[data-theme] body :is(.modal-buttons-container,.modal-buttons):not(#_){gap:10px!important}}
 
-/* 1.24.5 — phones: modal windows are bottom sheets */
+/* 1.24.4 — phones: modal windows are bottom sheets */
 @media (max-width:599px){
   html[data-theme] body :is(.modal,.export-modal,.theme-modal,.lne-modal-ov,.cal-overlay,.cnp-overlay,.cnp-confirm-overlay,.dcm-overlay,.pq-overlay,.nsm-overlay,.ws-selector-overlay,.lnp-ov,.lngv-ov,.lnse-ov,.ln-lock-settings-overlay,.ln-import-progress-overlay):not(#editModal):not(#_):not(#_){padding:0!important}
   html[data-theme] body :is(.modal,.export-modal,.theme-modal,.lne-modal-ov,.cal-overlay,.cnp-overlay,.cnp-confirm-overlay,.dcm-overlay,.pq-overlay,.nsm-overlay,.ws-selector-overlay,.lnp-ov,.lngv-ov,.lnse-ov,.ln-lock-settings-overlay,.ln-import-progress-overlay):not(#editModal):not(#_):not(#_) > *:not(button){margin:auto auto 0!important;align-self:flex-end;width:100%!important;max-width:100%!important;max-height:92dvh;border-radius:var(--ln-r-lg) var(--ln-r-lg) 0 0!important}
@@ -5648,6 +5648,71 @@ html[data-theme] body .note.ln-note-highlight-pulse:not(#_){animation:ln-note-ri
   html[data-theme] body div.btn_view_div.ln-collapsed:not(#_):not(#_) > :not(.ln-actionbar-collapse),
   html[data-theme] body div.btn_view_div.ln-collapsed:not(#_):not(#_) > .ln-lock-btn-group > button{display:none!important}
 }
+
+/* 1.25.1 — messenger */
+html[data-theme] body .lnm-win{position:fixed;right:20px;bottom:20px;z-index:9000;width:min(420px,calc(100vw - 24px));height:min(680px,calc(100dvh - 40px));display:flex;flex-direction:column;overflow:hidden;background:var(--ln-bg-1);color:var(--ln-text-0);border:1px solid var(--ln-line-1);border-radius:var(--ln-r-lg);box-shadow:0 18px 60px rgba(0,0,0,.35)}
+html[data-theme] body .lnm-win[hidden]{display:none}
+html[data-theme] body .lnm-win.lnm-full{inset:0;width:100%;height:100dvh;border:0;border-radius:0}
+html[data-theme] body .lnm-win *{box-sizing:border-box}
+html[data-theme] body .lnm-win [hidden]{display:none!important}
+html[data-theme] body .lnm-head{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--ln-line-1);flex:0 0 auto;margin:0}
+html[data-theme] body .lnm-head > i{font-size:22px;color:var(--ln-accent-text)}
+html[data-theme] body .lnm-head > div{flex:1;min-width:0}
+html[data-theme] body .lnm-head h2{font-size:15px;margin:0;line-height:1.3;text-align:left}
+html[data-theme] body .lnm-head span{display:block;font-size:12px;color:var(--ln-text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-theme] body .lnm-head span[data-state=chat]{color:var(--ln-accent-text)}
+html[data-theme] body .lnm-head button:not(#_){width:40px;height:40px;min-width:40px;margin:0;padding:0;display:grid;place-items:center;background:transparent;border:1px solid var(--ln-line-1);border-radius:10px;color:var(--ln-text-0);cursor:pointer}
+html[data-theme] body .lnm-body{flex:1;min-height:0;display:flex;flex-direction:column}
+html[data-theme] body .lnm-pad{flex:1;min-height:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+html[data-theme] body .lnm-pad > *{flex:0 0 auto}
+html[data-theme] body .lnm-full .lnm-pad,html[data-theme] body .lnm-full .lnm-peer,html[data-theme] body .lnm-full .lnm-log,html[data-theme] body .lnm-full .lnm-compose{width:100%;max-width:760px;margin-left:auto;margin-right:auto}
+html[data-theme] body .lnm-pad h3{font-size:15px;margin:6px 0 0;text-align:left}
+html[data-theme] body .lnm-pad p{margin:0;line-height:1.5}
+html[data-theme] body .lnm-note{font-size:12.5px;color:var(--ln-text-2)}
+html[data-theme] body .lnm-btn:not(#_){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:auto;margin:0;padding:8px 14px;border-radius:12px;border:1px solid var(--ln-line-1);background:transparent;color:var(--ln-text-0);font:inherit;font-weight:600;line-height:1.3;cursor:pointer;text-align:center}
+html[data-theme] body .lnm-btn.lnm-primary:not(#_){background:var(--ln-accent);border-color:var(--ln-accent);color:var(--ln-on-accent)!important}
+html[data-theme] body .lnm-btn.lnm-primary:not(#_) i{color:var(--ln-on-accent)!important}
+html[data-theme] body .lnm-btn.lnm-quiet:not(#_){border-color:transparent;min-height:36px;padding:4px 8px;font-weight:500;align-self:flex-start}
+html[data-theme] body .lnm-btn.lnm-danger:not(#_){color:var(--ln-danger)}
+html[data-theme] body .lnm-btn:disabled{opacity:.5;cursor:default}
+html[data-theme] body .lnm-row{display:flex;gap:8px;flex-wrap:wrap}
+html[data-theme] body .lnm-row > *{flex:1 1 150px}
+html[data-theme] body .lnm-field{display:flex;flex-direction:column;gap:6px;font-size:13px;text-transform:none;margin:0}
+html[data-theme] body .lnm-win :is(.lnm-field input,.lnm-area,.lnm-compose textarea):not(#_){width:100%;margin:0;padding:10px 12px;border-radius:12px;border:1px solid var(--ln-line-1);background:var(--ln-bg-0);color:var(--ln-text-0);font:inherit;font-size:16px}
+html[data-theme] body .lnm-win .lnm-area:not(#_){resize:vertical;font-size:13px;word-break:break-all;min-height:70px}
+html[data-theme] body .lnm-check{display:flex;gap:10px;align-items:flex-start;text-transform:none;margin:0;cursor:pointer}
+html[data-theme] body .lnm-check input{width:18px;height:18px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--ln-accent)}
+html[data-theme] body .lnm-check span{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--ln-text-2)}
+html[data-theme] body .lnm-check b{font-size:14px;color:var(--ln-text-0)}
+html[data-theme] body .lnm-qr{width:min(100%,300px);height:auto;aspect-ratio:1;align-self:center;background:#fff;border-radius:12px;image-rendering:pixelated}
+html[data-theme] body .lnm-video{width:100%;max-height:260px;object-fit:cover;border-radius:12px;background:#000}
+html[data-theme] body .lnm-peer{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start;padding:8px 12px;border-bottom:1px solid var(--ln-line-0)}
+html[data-theme] body .lnm-peer details{flex:1 1 100%;font-size:13px}
+html[data-theme] body .lnm-peer summary{cursor:pointer;padding:4px 0;color:var(--ln-accent-text)}
+html[data-theme] body .lnm-peer code{display:block;font-size:17px;letter-spacing:.04em;padding:6px 0}
+html[data-theme] body .lnm-peer p{margin:0;color:var(--ln-text-2)}
+html[data-theme] body .lnm-log{flex:1;min-height:0;overflow-y:auto;list-style:none;margin:0;padding:12px;display:flex;flex-direction:column;gap:8px}
+html[data-theme] body .lnm-msg{align-self:flex-start;max-width:85%;margin:0;padding:8px 12px 4px;border-radius:14px 14px 14px 4px;background:var(--ln-bg-2);flex:0 0 auto}
+html[data-theme] body .lnm-msg.lnm-mine{align-self:flex-end;background:var(--ln-accent-soft);border-radius:14px 14px 4px 14px}
+html[data-theme] body .lnm-msg p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;text-align:left}
+html[data-theme] body .lnm-msg > div{display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:11px;color:var(--ln-text-2)}
+html[data-theme] body .lnm-msg button:not(#_){width:30px;height:30px;min-width:30px;margin:0;padding:0;border:0;background:transparent;color:var(--ln-text-2);cursor:pointer}
+html[data-theme] body .lnm-compose{display:flex;gap:8px;align-items:flex-end;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--ln-line-1);margin:0}
+html[data-theme] body .lnm-win .lnm-compose textarea:not(#_){resize:none;height:44px;min-height:44px}
+html[data-theme] body .lnm-compose .lnm-btn:not(#_){width:48px;padding:0;flex:0 0 auto}
+html[data-theme] body .lnm-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20002;max-width:min(520px,calc(100vw - 24px));padding:10px 16px;border-radius:12px;background:var(--ln-bg-2);color:var(--ln-text-0);border:1px solid var(--ln-accent-line);box-shadow:0 8px 30px rgba(0,0,0,.3)}
+html[data-theme] body .lnm-toast-warn{border-color:var(--ln-danger)}
+html[data-theme] body div.btn_view_div #lnMsgBtn:not(#_){position:relative;background:transparent;border:0;color:var(--ln-text-0)}
+html[data-theme] body #lnMsgBtn[data-unread]:not([data-unread=""])::after{content:attr(data-unread);position:absolute;top:2px;right:2px;min-width:16px;padding:0 4px;border-radius:8px;background:var(--ln-danger);color:#fff;font-size:10px;line-height:16px}
+@media (max-width:599px){
+  html[data-theme] body .lnm-win{left:0;right:0;bottom:0;width:100%;height:92dvh;border-radius:var(--ln-r-lg) var(--ln-r-lg) 0 0}
+  html[data-theme] body .lnm-win.lnm-full{height:100dvh;border-radius:0}
+}
+/* 1.25.1 — six items in the phone bottom bar */
+@media (max-width:599px){
+  html[data-theme] body div.btn_view_div:not(#_):not(#_) :is(button,#toggleViewButton,#pqShareBtn,#lnMsgBtn){flex:1 1 0!important;min-width:0!important;padding-left:1px!important;padding-right:1px!important;font-size:10px!important;letter-spacing:-.02em;word-break:normal!important;overflow-wrap:normal!important}
+}
+@media (min-width:600px){html[data-theme] body .lnm-win:not(.lnm-full) .lnm-head{cursor:move;touch-action:none;user-select:none}}
 
 /* ---- Dark text on every solid accent surface (generated) ---- */
 #app-preloader-bar:not(#_):not(#_), #app-preloader-bar:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
@@ -5757,3 +5822,4 @@ html[data-theme] body :is(#welcomeNewNote, #welcomeDismissBtn, #confirmYes, #con
 html body :is(#noteSettingsModal, .nsm-overlay) :is(.nsm-status-btn, .nsm-pri-btn, .nsm-pin-btn).active:not(#_):not(#_), html body :is(#noteSettingsModal, .nsm-overlay) :is(.nsm-status-btn, .nsm-pri-btn, .nsm-pin-btn).active:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
 html[data-theme] body .ln-dlg-actions button.ln-dlg-btn--primary:not(#_):not(#_):not(#_), html[data-theme] body .ln-dlg-actions button.ln-dlg-btn--primary:not(#_):not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
 html[data-theme] body :is(.cnp-btn:not(.cnp-btn-cancel):not(.cnp-btn-delete), .dcm-btn.dcm-primary, .ln-lss-btn-primary, .ln-ss-btn-primary, .lne-mbtn-pri, .nsm-btn-pri, .lnse-btn.primary):not(#_):not(#_):not(#_):not(#_), html[data-theme] body :is(.cnp-btn:not(.cnp-btn-cancel):not(.cnp-btn-delete), .dcm-btn.dcm-primary, .ln-lss-btn-primary, .ln-ss-btn-primary, .lne-mbtn-pri, .nsm-btn-pri, .lnse-btn.primary):not(#_):not(#_):not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
+html[data-theme] body .lnm-btn.lnm-primary:not(#_):not(#_):not(#_), html[data-theme] body .lnm-btn.lnm-primary:not(#_):not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }

@@ -53,8 +53,8 @@
   <link rel="icon" href="favicon.png" />
 
   <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="/css/localnotes_stylesheet_vendor.css?v=1.24.5">
-    <link rel="stylesheet" href="/css/localnotes_stylesheet_landing.css?v=1.24.5">
+    <link rel="stylesheet" href="/css/localnotes_stylesheet_vendor.css?v=1.25.1">
+    <link rel="stylesheet" href="/css/localnotes_stylesheet_landing.css?v=1.25.1">
 
   <!-- Stylesheet -->
   <meta name="theme-color" content="#0a0a0a" />
@@ -119,7 +119,7 @@
     <div class="hero-inner">
       <div class="hero-content">
         <div class="hero-eyebrow animate-in">Free PWA · No registration</div>
-        <a href="#pq" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>New: quantum-safe sharing and Task Board 2.0</span><i class="bi bi-arrow-right"></i></a>
+        <a href="#messenger" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>New in 1.25: a messenger with no server</span><i class="bi bi-arrow-right"></i></a>
         <h1 class="hero-title animate-in delay-1">
           Your notes.<br>
           <span class="accent blur-reveal" title="Hover to reveal"><span class="blur-text">Private. Encrypted.</span><span class="blur-hint">hover</span></span><br>
@@ -555,6 +555,48 @@
             <div class="security-badge-desc">Industry-standard encryption protects your notes at rest. Only you can decrypt them.</div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features whats-new" id="messenger">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label animate-in">New in 1.25</div>
+      <h2 class="section-title animate-in delay-1">A messenger with no server</h2>
+      <p class="section-subtitle animate-in delay-2">Two devices talk to each other directly. No phone number, no account: just show each other a QR code.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass animate-in">
+        <div class="feature-icon"><i class="bi bi-qr-code"></i></div>
+        <div class="feature-title">Connect by QR</div>
+        <div class="feature-desc">One shows an invitation, the other replies with a code. No one close by? Send the code as text and compare the safety number by voice.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-shield-lock"></i></div>
+        <div class="feature-title">Post-quantum encryption</div>
+        <div class="feature-desc">ML-KEM-1024 + X25519, ML-DSA-87 signatures and a new key for every message.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-journal-plus"></i></div>
+        <div class="feature-title">Nothing piles up</div>
+        <div class="feature-desc">Chat history is not stored. Save the messages that matter into a note with one tap.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-3">
+        <div class="feature-icon"><i class="bi bi-info-circle"></i></div>
+        <div class="feature-title">Honest limits</div>
+        <div class="feature-desc">Both must be online. By default the same network is needed; over the internet a STUN server learns your IP, and some networks block a direct link. No independent audit yet.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-spellcheck"></i></div>
+        <div class="feature-title">Spell check on your device</div>
+        <div class="feature-desc">Dictionaries for all 12 interface languages. Your text is never sent anywhere to be checked.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-universal-access"></i></div>
+        <div class="feature-title">Accessibility check</div>
+        <div class="feature-desc">Finds missing image descriptions, weak contrast and skipped headings, and helps fix them.</div>
       </div>
     </div>
   </div>
@@ -1032,7 +1074,7 @@
   if (localStorage.getItem('ln_cookie_consent') === 'accepted') loadGA();
 </script>
 
-<script src="/js/lang-core.js?v=1.24.5"></script>
+<script src="/js/lang-core.js?v=1.25.1"></script>
 <script src="js/landing.js"></script>
 
 <!-- ── Cookie Banner ────────────────────────────────────────── -->

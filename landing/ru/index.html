@@ -43,8 +43,8 @@
   <link rel="alternate" hreflang="sl" href="https://localnotes-three.vercel.app/landing/sl/" />
   <link rel="alternate" hreflang="x-default" href="https://localnotes-three.vercel.app/landing/" />
   <link rel="icon" href="../favicon.png" />
-    <link rel="stylesheet" href="/css/localnotes_stylesheet_vendor.css?v=1.24.5">
-    <link rel="stylesheet" href="/css/localnotes_stylesheet_landing.css?v=1.24.5">
+    <link rel="stylesheet" href="/css/localnotes_stylesheet_vendor.css?v=1.25.1">
+    <link rel="stylesheet" href="/css/localnotes_stylesheet_landing.css?v=1.25.1">
   <meta name="theme-color" content="#0a0a0a" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","name":"Local Notes","url":"https://localnotes-three.vercel.app/ru/","description":"Современное PWA для создания и хранения заметок прямо в браузере. Шифрование AES-256. Бесплатно, без регистрации.","applicationCategory":"ProductivityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
@@ -95,7 +95,7 @@
     <div class="hero-inner">
       <div class="hero-content">
         <div class="hero-eyebrow animate-in">Бесплатно · Без регистрации</div>
-        <a href="#pq" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>Новое: квантово-безопасный обмен и Доска задач 2.0</span><i class="bi bi-arrow-right"></i></a>
+        <a href="#messenger" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>Новое в 1.25: мессенджер без сервера</span><i class="bi bi-arrow-right"></i></a>
         <h1 class="hero-title animate-in delay-1">
           Ваши заметки.<br>
           <span class="accent blur-reveal"><span class="blur-text">Приватно. Зашифровано.</span><span class="blur-hint">нажмите</span></span><br>
@@ -617,6 +617,48 @@
   </div>
 </section>
 
+<section class="features whats-new" id="messenger">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label animate-in">Новое в 1.25</div>
+      <h2 class="section-title animate-in delay-1">Мессенджер без сервера</h2>
+      <p class="section-subtitle animate-in delay-2">Два устройства общаются напрямую. Ни номера телефона, ни аккаунта: просто покажите друг другу QR-код.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass animate-in">
+        <div class="feature-icon"><i class="bi bi-qr-code"></i></div>
+        <div class="feature-title">Соединение по QR</div>
+        <div class="feature-desc">Один показывает приглашение, второй отвечает своим кодом. Не рядом? Перешлите код текстом и сверьте код безопасности голосом.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-shield-lock"></i></div>
+        <div class="feature-title">Постквантовое шифрование</div>
+        <div class="feature-desc">ML-KEM-1024 + X25519, подписи ML-DSA-87 и новый ключ на каждое сообщение.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-journal-plus"></i></div>
+        <div class="feature-title">Ничего не копится</div>
+        <div class="feature-desc">История чата не хранится. Нужные сообщения сохраняются в заметку одним нажатием.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-3">
+        <div class="feature-icon"><i class="bi bi-info-circle"></i></div>
+        <div class="feature-title">Честно об ограничениях</div>
+        <div class="feature-desc">Оба должны быть онлайн. По умолчанию нужна одна сеть; через интернет STUN-сервер узнаёт ваш IP, а некоторые сети не дают соединиться напрямую. Независимого аудита пока не было.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-spellcheck"></i></div>
+        <div class="feature-title">Проверка орфографии на устройстве</div>
+        <div class="feature-desc">Словари для всех 12 языков интерфейса. Ваш текст никуда не отправляется.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-universal-access"></i></div>
+        <div class="feature-title">Проверка доступности</div>
+        <div class="feature-desc">Находит картинки без описания, слабый контраст и пропущенные заголовки и помогает их исправить.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="features whats-new" id="pq">
   <div class="container">
     <div class="features-header">
@@ -839,7 +881,7 @@
 <script>
 (function(){var c=localStorage.getItem('ln_cookie_consent');if(c==='accepted'||c==='declined'){var b=document.getElementById('cookieBanner');if(b)b.style.display='none';}})();
 </script></div>
-<script src="/js/lang-core.js?v=1.24.5"></script>
+<script src="/js/lang-core.js?v=1.25.1"></script>
 <script src="../js/landing.js"></script>
 </body>
 </html>

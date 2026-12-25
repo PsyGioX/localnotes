@@ -43,8 +43,8 @@
   <link rel="alternate" hreflang="sl" href="https://localnotes-three.vercel.app/landing/sl/" />
   <link rel="alternate" hreflang="x-default" href="https://localnotes-three.vercel.app/landing/" />
   <link rel="icon" href="../favicon.png" />
-    <link rel="stylesheet" href="/css/localnotes_stylesheet_vendor.css?v=1.24.5">
-    <link rel="stylesheet" href="/css/localnotes_stylesheet_landing.css?v=1.24.5">
+    <link rel="stylesheet" href="/css/localnotes_stylesheet_vendor.css?v=1.25.1">
+    <link rel="stylesheet" href="/css/localnotes_stylesheet_landing.css?v=1.25.1">
   <meta name="theme-color" content="#0a0a0a" />
 </head>
 <body>
@@ -87,7 +87,7 @@
     <div class="hero-inner">
       <div class="hero-content">
         <div class="hero-eyebrow animate-in">Безкоштовно · Без реєстрації</div>
-        <a href="#pq" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>Нове: квантово-безпечний обмін і Дошка завдань 2.0</span><i class="bi bi-arrow-right"></i></a>
+        <a href="#messenger" class="hero-news animate-in delay-1"><i class="bi bi-stars"></i><span>Нове в 1.25: месенджер без сервера</span><i class="bi bi-arrow-right"></i></a>
         <h1 class="hero-title animate-in delay-1">
           Ваші нотатки.<br>
           <span class="accent blur-reveal"><span class="blur-text">Приватно. Зашифровано.</span><span class="blur-hint">натисніть</span></span><br>
@@ -532,6 +532,48 @@
   </div>
 </section>
 
+<section class="features whats-new" id="messenger">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label animate-in">Нове в 1.25</div>
+      <h2 class="section-title animate-in delay-1">Месенджер без сервера</h2>
+      <p class="section-subtitle animate-in delay-2">Два пристрої спілкуються напряму. Ні номера телефону, ні акаунта: просто покажіть одне одному QR-код.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass animate-in">
+        <div class="feature-icon"><i class="bi bi-qr-code"></i></div>
+        <div class="feature-title">З’єднання за QR</div>
+        <div class="feature-desc">Один показує запрошення, другий відповідає своїм кодом. Не поруч? Перешліть код текстом і звірте код безпеки голосом.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-shield-lock"></i></div>
+        <div class="feature-title">Постквантове шифрування</div>
+        <div class="feature-desc">ML-KEM-1024 + X25519, підписи ML-DSA-87 і новий ключ на кожне повідомлення.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-journal-plus"></i></div>
+        <div class="feature-title">Нічого не накопичується</div>
+        <div class="feature-desc">Історія чату не зберігається. Потрібні повідомлення зберігаються в нотатку одним дотиком.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-3">
+        <div class="feature-icon"><i class="bi bi-info-circle"></i></div>
+        <div class="feature-title">Чесно про обмеження</div>
+        <div class="feature-desc">Обоє мають бути онлайн. Типово потрібна одна мережа; через інтернет STUN-сервер дізнається вашу IP-адресу, а деякі мережі не дають з’єднатися напряму. Незалежного аудиту ще не було.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-1">
+        <div class="feature-icon"><i class="bi bi-spellcheck"></i></div>
+        <div class="feature-title">Перевірка правопису на пристрої</div>
+        <div class="feature-desc">Словники для всіх 12 мов інтерфейсу. Ваш текст нікуди не надсилається.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-2">
+        <div class="feature-icon"><i class="bi bi-universal-access"></i></div>
+        <div class="feature-title">Перевірка доступності</div>
+        <div class="feature-desc">Знаходить зображення без опису, слабкий контраст і пропущені заголовки та допомагає це виправити.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="features whats-new" id="pq">
   <div class="container">
     <div class="features-header">
@@ -752,7 +794,7 @@
 <script>
 (function(){var c=localStorage.getItem('ln_cookie_consent');if(c==='accepted'||c==='declined'){var b=document.getElementById('cookieBanner');if(b)b.style.display='none';}})();
 </script></div>
-<script src="/js/lang-core.js?v=1.24.5"></script>
+<script src="/js/lang-core.js?v=1.25.1"></script>
 <script src="../js/landing.js"></script>
 </body>
 </html>

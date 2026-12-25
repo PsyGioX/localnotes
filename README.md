@@ -620,6 +620,14 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.25.1
+
+- Landing page in 12 languages: a section about the messenger, spell check and accessibility check.
+
+### v1.25.0
+
+- New: quantum-safe messenger. A direct device-to-device chat with no server: invitation and reply as QR codes, ML-KEM-1024 + X25519, ML-DSA-87, safety number, a draggable window with a full-page mode, saving messages to notes. 12 languages.
+
 ### v1.24.5
 
 - Fixed: collapsing the view bar hides all its buttons again.
