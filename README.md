@@ -620,6 +620,11 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.24.2
+
+- Fixed: the note picked in the side menu is highlighted again; the selected item is clearer.
+- Fixed: the "Reset" button and toolbar labels no longer get cut off or split.
+
 ### v1.24.1
 - **🔤 Spelling:** suggestions are ranked by how likely the typo is, so the obvious word comes first and far-fetched forms are dropped.
 
