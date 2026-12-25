@@ -29,26 +29,26 @@ function loadScriptsInOrder(scripts) {
 
 // Load scripts after DOM is ready
 var scripts = [
-    '/js/highlight.min.js?v=1.24.0',
-    '/js/i18n.js?v=1.24.0',
-    '/js/img.js?v=1.24.0',
-    '/js/date-utils.js?v=1.24.0',
-    '/js/editor-pro.js?v=1.24.0',
-    '/js/editor-integration.js?v=1.24.0',
-    '/js/markdown.js?v=1.24.0',
-    '/js/import-formats.js?v=1.24.0',
-    '/js/tags-calendar.js?v=1.24.0',
-    '/js/note-crypto-core.js?v=1.24.0',
-    '/js/task-board.js?v=1.24.0',
-    '/js/index.js?v=1.24.0',
-    '/js/graph-view.js?v=1.24.0',
-    '/js/site-export.js?v=1.24.0',
-    '/js/command-palette.js?v=1.24.0',
-    '/js/share-target.js?v=1.24.0',
-    '/js/onboarding-tour.js?v=1.24.0',
-    '/js/action-bar.js?v=1.24.0',
-    '/js/sidebar.js?v=1.24.0',
-    '/js/pq-ui.js?v=1.24.0'
+    '/js/highlight.min.js?v=1.24.1',
+    '/js/i18n.js?v=1.24.1',
+    '/js/img.js?v=1.24.1',
+    '/js/date-utils.js?v=1.24.1',
+    '/js/editor-pro.js?v=1.24.1',
+    '/js/editor-integration.js?v=1.24.1',
+    '/js/markdown.js?v=1.24.1',
+    '/js/import-formats.js?v=1.24.1',
+    '/js/tags-calendar.js?v=1.24.1',
+    '/js/note-crypto-core.js?v=1.24.1',
+    '/js/task-board.js?v=1.24.1',
+    '/js/index.js?v=1.24.1',
+    '/js/graph-view.js?v=1.24.1',
+    '/js/site-export.js?v=1.24.1',
+    '/js/command-palette.js?v=1.24.1',
+    '/js/share-target.js?v=1.24.1',
+    '/js/onboarding-tour.js?v=1.24.1',
+    '/js/action-bar.js?v=1.24.1',
+    '/js/sidebar.js?v=1.24.1',
+    '/js/pq-ui.js?v=1.24.1'
 ];
 
 if (document.readyState === 'loading') {

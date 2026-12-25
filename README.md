@@ -620,6 +620,9 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.24.1
+- **🔤 Spelling:** suggestions are ranked by how likely the typo is, so the obvious word comes first and far-fetched forms are dropped.
+
 ### v1.24.0
 - **🔤 Spelling:** own offline spell checker with dictionaries for all 12 languages: underlines, suggestions, "Ignore" and "Add to dictionary". Text never leaves the device.
 - **♿ Accessibility:** 17 checks instead of 4, with one-click fixes and a summary of what was checked.

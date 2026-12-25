@@ -55,6 +55,7 @@ class Dictionary {
         this.rep = [];
         this.tryChars = '';
         this.ignore = null;
+        this.keys = [];
         this.parseAff(aff);
         this.parseDic(dic);
     }
@@ -90,6 +91,7 @@ class Dictionary {
                 case 'ONLYINCOMPOUND': this.onlyCompound = p[1]; break;
                 case 'KEEPCASE': this.keepCase = p[1]; break;
                 case 'TRY': this.tryChars = p[1] || ''; break;
+                case 'KEY': this.keys = (p[1] || '').toLowerCase().split('|'); break;
                 case 'IGNORE': this.ignore = new RegExp('[' + escapeClass(p[1]) + ']', 'gu'); break;
                 case 'ICONV': if (p[2] !== undefined) this.iconv.push([p[1], p[2]]); break;
                 case 'REP': if (p[2] !== undefined) this.rep.push([p[1].replace(/[\^$]/g, ''), p[2].replace(/_/g, ' ')]); break;
@@ -219,37 +221,74 @@ class Dictionary {
         return false;
     }
 
+    // Candidates are ranked by how likely the typo is, not by the order they were generated in:
+    // there are no frequency lists, so a rare but valid form must not outrank the obvious word.
     suggest(word, limit) {
         const w = this.normalize(word);
         const low = w.toLowerCase();
-        const out = [];
-        const seen = new Set([low]);
+        const best = new Map();           // suggestion -> cost, lower is better
+        const tried = new Set([low]);
         const cased = s => {
             if (w.length > 1 && w === w.toUpperCase()) return s.toUpperCase();
             if (w[0] !== low[0]) return s.charAt(0).toUpperCase() + s.slice(1);
             return s;
         };
-        const tryOne = s => {
-            if (out.length >= limit || seen.has(s)) return;
-            seen.add(s);
-            if (s.includes(' ') ? s.split(' ').every(x => this.check(x)) : this.check(s)) out.push(cased(s));
-            else {
+        const add = (s, cost) => {
+            const out = cased(s);
+            if (!best.has(out) || best.get(out) > cost) best.set(out, cost);
+        };
+        const tryOne = (s, cost) => {
+            if (tried.has(s)) return;
+            tried.add(s);
+            if (s.includes(' ')) {
+                if (s.split(' ').every(x => this.check(x))) add(s, cost);
+            } else if (this.check(s)) {
+                // a word listed in the dictionary as such is likelier than a rare derived form
+                add(s, this.words.has(s) ? cost - 0.3 : cost);
+            } else {
                 const cap = s.charAt(0).toUpperCase() + s.slice(1);
-                if (this.exact(cap)) out.push(cap);
+                if (this.exact(cap)) add(cap, cost + 1.5);   // names come after ordinary words
             }
         };
+        const chars = Array.from(low);
+        const n = chars.length;
+        const join = a => a.join('');
+        const cut = (i, k, ...ins) => { const a = chars.slice(); a.splice(i, k, ...ins); return join(a); };
+
+        // a letter typed twice, or a double letter typed once
+        for (let i = 0; i < n - 1; i++) if (chars[i] === chars[i + 1]) tryOne(cut(i, 1), 0.4);
+        for (let i = 0; i < n; i++) tryOne(cut(i, 0, chars[i]), 0.7);
+        // the dictionary's own list of typical mistakes
         for (const [from, to] of this.rep) {
-            for (let i = low.indexOf(from); from && i >= 0; i = low.indexOf(from, i + 1)) tryOne(low.slice(0, i) + to + low.slice(i + from.length));
+            for (let i = low.indexOf(from); from && i >= 0; i = low.indexOf(from, i + 1)) tryOne(low.slice(0, i) + to + low.slice(i + from.length), 0.8);
         }
+        // letters that are commonly confused
+        for (let i = 0; i < n; i++) for (const c of CONFUSED.get(chars[i]) || '') tryOne(cut(i, 1, c), 0.9);
+        for (let i = 0; i < n - 1; i++) tryOne(cut(i, 2, chars[i + 1], chars[i]), 1);
+
         const letters = Array.from(new Set((this.tryChars || 'abcdefghijklmnopqrstuvwxyz').toLowerCase())).filter(c => /\p{L}/u.test(c));
-        const n = low.length;
-        for (let i = 0; i < n - 1; i++) tryOne(low.slice(0, i) + low[i + 1] + low[i] + low.slice(i + 2));
-        for (let i = 0; i < n; i++) for (const c of letters) tryOne(low.slice(0, i) + c + low.slice(i + 1));
-        for (let i = 0; i < n; i++) tryOne(low.slice(0, i) + low.slice(i + 1));
-        for (let i = 0; i <= n; i++) for (const c of letters) tryOne(low.slice(0, i) + c + low.slice(i));
-        for (let i = 2; i < n - 1; i++) tryOne(low.slice(0, i) + ' ' + low.slice(i));
-        return out;
+        for (let i = 0; i < n; i++) tryOne(cut(i, 1), 1.5);
+        for (let i = 0; i < n; i++) for (const c of letters) tryOne(cut(i, 1, c), this.neighbours(chars[i], c) ? 1.4 : 2);
+        for (let i = 0; i <= n; i++) for (const c of letters) tryOne(cut(i, 0, c), 1.8);
+        for (let i = 2; i < n - 1; i++) tryOne(low.slice(0, i) + ' ' + low.slice(i), 3);
+
+        const ranked = Array.from(best).sort((x, y) => x[1] - y[1]);
+        // when there is a very likely fix, drop the far-fetched ones
+        const top = ranked.length ? ranked[0][1] : 0;
+        return ranked.filter(([, cost]) => cost <= top + 1.5).slice(0, limit);
     }
+
+    // adjacent keys, taken from the keyboard rows in the dictionary's KEY line
+    neighbours(a, b) {
+        return this.keys.some(row => { const i = row.indexOf(a); return i >= 0 && (row[i - 1] === b || row[i + 1] === b); });
+    }
+}
+
+// Pairs that are often mixed up: vowel reduction, voiced/voiceless consonants, diacritics.
+const CONFUSED = new Map();
+for (const group of ['ао', 'ие', 'ея', 'её', 'еэ', 'бп', 'вф', 'гк', 'дт', 'жш', 'зс', 'цс', 'ьъ', 'йи', 'іиї', 'єе', 'гґ',
+    'aą', 'eęěé', 'oóôö', 'sśšz', 'zźż', 'cćč', 'nńň', 'lłľĺ', 'rřŕ', 'uůúü', 'yýi', 'aáä', 'dđď', 'tť', 'жџ', 'чћ', 'шщ']) {
+    for (const x of group) CONFUSED.set(x, (CONFUSED.get(x) || '') + group.replace(x, ''));
 }
 
 self.onmessage = async e => {
@@ -260,9 +299,9 @@ self.onmessage = async e => {
             // a word is fine when any dictionary of its group accepts it
             self.postMessage({ id, result: words.filter(w => !list.some(d => d.check(w))) });
         } else if (type === 'suggest') {
-            const result = [];
-            for (const d of list) for (const s of d.suggest(word, 7)) if (!result.includes(s)) result.push(s);
-            self.postMessage({ id, result: result.slice(0, 7) });
+            const all = list.flatMap(d => d.suggest(word, 6)).sort((x, y) => x[1] - y[1]);
+            const result = Array.from(new Set(all.map(x => x[0])));
+            self.postMessage({ id, result: result.slice(0, 6) });
         }
     } catch (err) {
         self.postMessage({ id, error: String(err && err.message || err) });
