@@ -47,17 +47,19 @@
         }
         return (prefCy && pref !== 'sr') ? 'en' : pref;
     }
+    // Сначала голоса, установленные на устройстве (localService): сетевые отправляют текст на сервер.
     function pickVoice(ss, lg) {
-        var vs = [], i, j; try { vs = ss.getVoices() || []; } catch (e) {}
+        var vs = []; try { vs = ss.getVoices() || []; } catch (e) {}
         if (!vs.length) return { voice: null, any: false };
         var prim = String(lg).toLowerCase().split('-')[0], chain = TTS_NEAR[prim] || [prim];
         var norm = function (v) { return String(v.lang || '').toLowerCase().replace(/_/g, '-'); };
-        for (i = 0; i < chain.length; i++) {
-            var cands = vs.filter(function (v) { return norm(v).split('-')[0] === chain[i]; });
+        var pools = [vs.filter(function (v) { return v.localService !== false; }), vs.filter(function (v) { return v.localService === false; })];
+        for (var p = 0; p < pools.length; p++) for (var i = 0; i < chain.length; i++) {
+            var cands = pools[p].filter(function (v) { return norm(v).split('-')[0] === chain[i]; });
             if (!cands.length) continue;
             var want = (TTS_TAG[chain[i]] || chain[i]).toLowerCase();
-            var best = cands.filter(function (v) { return norm(v) === want; })[0] || cands.filter(function (v) { return v.default; })[0] || cands.filter(function (v) { return v.localService; })[0] || cands[0];
-            return { voice: best, any: true };
+            var best = cands.filter(function (v) { return norm(v) === want; })[0] || cands.filter(function (v) { return v.default; })[0] || cands[0];
+            return { voice: best, any: true, online: p === 1 };
         }
         return { voice: null, any: true };
     }
@@ -764,24 +766,36 @@
         var id = this._oxSpeakId = (this._oxSpeakId || 0) + 1;
         this._oxSpeaking = true; this._oxSyncButtons();
         var m = this._oxMeta(), prim = String(m.lang || textLang(text, lang())).toLowerCase().split('-')[0];
-        try { ss.cancel(); } catch (e) {}
-        setTimeout(function () { whenVoices(ss, function () {   // пауза после cancel(): иначе Chrome отбрасывает следующий speak()
+        var fail = function () { if (self._oxSpeakId !== id) return; stop(); self._oxToast(self._('oxSpeechFail', 'Could not start reading aloud. Check that a speech engine and a voice are installed in your device settings.')); };
+        var start = function () {
             if (self._oxSpeakId !== id || !self._oxSpeaking) return;
             var pv = pickVoice(ss, prim);
             if (pv.any && !pv.voice) { stop(); self._oxToast(self._('oxNoVoice', 'No installed voice found for this language. Add one in your device\'s speech settings.')); return; }
-            var tag = pv.voice ? pv.voice.lang : (TTS_TAG[prim] || prim), i = 0;
+            if (pv.online && localStorage.getItem('lnTtsOnline') !== '1') {
+                if (!window.confirm(self._('oxSpeechOnline', 'Only an online voice is available for this language: the text will be sent to its provider. Continue?'))) { stop(); return; }
+                localStorage.setItem('lnTtsOnline', '1');
+            }
+            var tag = String(pv.voice ? pv.voice.lang : (TTS_TAG[prim] || prim)).replace(/_/g, '-'), i = 0, began = false;
             self._oxUtts = [];
             var next = function () {
                 if (self._oxSpeakId !== id || !self._oxSpeaking) return;
                 if (i >= q.length) { self._oxSpeaking = false; self._oxUtts = null; self._oxSyncButtons(); return; }
                 var u = new SpeechSynthesisUtterance(q[i++]); u.lang = tag; if (pv.voice) { try { u.voice = pv.voice; } catch (e) {} }
-                u.onend = next;
-                u.onerror = function (ev) { if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return; if (self._oxSpeakId === id) stop(); };
+                u.onstart = function () { began = true; };
+                u.onend = function () { began = true; next(); };
+                u.onerror = function (ev) { if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return; fail(); };
                 self._oxUtts.push(u);   // ссылка не даёт сборщику мусора убить объект речи (Chrome перестаёт вызывать onend)
-                try { ss.speak(u); } catch (e) { stop(); }
+                try { ss.speak(u); ss.resume(); } catch (e) { fail(); }
             };
             next();
-        }); }, 70);
+            // движок может молча ничего не сделать (нет голосов): не оставляем кнопку «нажатой» без объяснения
+            setTimeout(function () { if (!began && self._oxSpeakId === id && self._oxSpeaking) fail(); }, 6000);
+        };
+        // Safari/iOS разрешает первый speak() только прямо в обработчике нажатия, поэтому без задержек, когда это возможно.
+        var busy = ss.speaking || ss.pending; if (busy) { try { ss.cancel(); } catch (e) {} }
+        var ready = false; try { ready = ss.getVoices().length > 0; } catch (e) {}
+        if (ready && !busy) start();
+        else setTimeout(function () { whenVoices(ss, start); }, busy ? 70 : 0);   // пауза после cancel(): иначе Chrome отбрасывает следующий speak()
     };
     CMD.oxA11y = function () {
         var self = this, issues = [], ed = this.ed, add = function (el, msg) { issues.push({ el: el, msg: msg }); };

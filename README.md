@@ -620,6 +620,10 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.24.3
+
+- Fixed: Read aloud now starts right on the tap, prefers voices installed on the device, asks before using an online voice and explains why when it cannot start.
+
 ### v1.24.2
 
 - Fixed: the note picked in the side menu is highlighted again; the selected item is clearer.

@@ -657,6 +657,8 @@
   "oxNoHeadings": "Nejprve přidejte nadpisy",
   "oxNoSpeech": "Tento prohlížeč nepodporuje čtení nahlas",
   "oxNoVoice": "Pro tento jazyk není nainstalován žádný hlas. Přidejte hlas v nastavení řeči zařízení.",
+  "oxSpeechFail": "Hlasité čtení se nepodařilo spustit. Zkontrolujte, zda je v nastavení zařízení nainstalován syntetizér řeči a hlas.",
+  "oxSpeechOnline": "Pro tento jazyk je k dispozici jen online hlas: text bude odeslán jeho poskytovateli. Pokračovat?",
   "oxOneCol": "Jeden",
   "oxOrient": "Orientace",
   "oxOrientTip": "Orientace stránky",

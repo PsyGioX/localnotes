@@ -657,6 +657,8 @@
   "oxNoHeadings": "Najpierw dodaj nagłówki",
   "oxNoSpeech": "Ta przeglądarka nie obsługuje mowy",
   "oxNoVoice": "Nie znaleziono zainstalowanego głosu dla tego języka. Dodaj głos w ustawieniach mowy urządzenia.",
+  "oxSpeechFail": "Nie udało się rozpocząć czytania na głos. Sprawdź, czy w ustawieniach urządzenia zainstalowano syntezator mowy i głos.",
+  "oxSpeechOnline": "Dla tego języka dostępny jest tylko głos sieciowy: tekst zostanie wysłany do jego dostawcy. Kontynuować?",
   "oxOneCol": "Jedna",
   "oxOrient": "Orientacja",
   "oxOrientTip": "Orientacja strony",

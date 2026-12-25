@@ -657,6 +657,8 @@
   "oxNoHeadings": "Najprej dodajte naslove",
   "oxNoSpeech": "Ta brskalnik ne podpira govora",
   "oxNoVoice": "Za ta jezik ni nameščenega glasu. Dodajte glas v nastavitvah govora naprave.",
+  "oxSpeechFail": "Branja na glas ni bilo mogoče začeti. Preverite, ali sta v nastavitvah naprave nameščena sintetizator govora in glas.",
+  "oxSpeechOnline": "Za ta jezik je na voljo le spletni glas: besedilo bo poslano njegovemu ponudniku. Želite nadaljevati?",
   "oxOneCol": "Eden",
   "oxOrient": "Usmerjenost",
   "oxOrientTip": "Usmerjenost strani",

@@ -655,6 +655,8 @@
   "oxNoHeadings": "Prvo dodajte naslove",
   "oxNoSpeech": "Ovaj preglednik ne podržava govor",
   "oxNoVoice": "Za ovaj jezik nije instaliran glas. Dodajte glas u postavkama govora uređaja.",
+  "oxSpeechFail": "Čitanje naglas nije se moglo pokrenuti. Provjerite jesu li u postavkama uređaja instalirani sintetizator govora i glas.",
+  "oxSpeechOnline": "Za ovaj jezik dostupan je samo mrežni glas: tekst će biti poslan njegovom pružatelju. Nastaviti?",
   "oxOneCol": "Jedan",
   "oxOrient": "Orijentacija",
   "oxOrientTip": "Orijentacija stranice",
