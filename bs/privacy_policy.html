@@ -24,7 +24,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
     <link rel="manifest" href="/manifest.json">
     <script src="/js/doc-theme.js"></script>
-    <link rel="stylesheet" href="/css/localnotes_stylesheet_docs.css?v=1.25.1">
+    <link rel="stylesheet" href="/css/localnotes_stylesheet_docs.css?v=1.26.0">
     <title>Politika privatnosti — Local Notes</title>
 </head>
 <body>
@@ -36,21 +36,25 @@
             <div class="text_block">
                 <p class="text_p"><b>Datum stupanja na snagu: 22. januara 2025.</b></p>
 
+                <p class="text_p"><b>Posljednje ažuriranje: 26. decembra 2026.</b></p>
+
                 <p class="text_p"><b>1. Uvod</b><br>
                 Ova Politika privatnosti izrađena je u skladu s Uredbom (EU) 2016/679 (GDPR) i opisuje način obrade informacija pri korištenju aplikacije Local Notes dostupne na https://localnotes-three.vercel.app/.</p>
 
                 <p class="text_p"><b>2. Voditelj obrade osobnih podataka</b><br>
                 Programer: PsyGioX<br>
-                E-pošta: sklarovs441@gmail.com<br>
+                E-pošta: psygioxmail@gmail.com<br>
                 Adresa aplikacije: https://localnotes-three.vercel.app/</p>
 
                 <p class="text_p"><b>3. Osobni podaci se ne obrađuju</b><br>
-                Local Notes ne prikuplja, ne pohranjuje, ne prenosi niti obrađuje osobne podatke korisnika na serverima voditelja obrade. Aplikacija nema serverski dio, ne zahtijeva registraciju i ne kreira korisničke račune. Sve bilješke i podaci aplikacije pohranjuju se isključivo u pregledaču korisnika putem LocalStorage i/ili IndexedDB te se šifriraju algoritmom AES-256. Podaci ne napuštaju uređaj korisnika.</p>
+                Local Notes ne prikuplja, ne pohranjuje, ne prenosi niti obrađuje osobne podatke korisnika na serverima voditelja obrade. Aplikacija nema serverski dio, ne zahtijeva registraciju i ne kreira korisničke račune. Sve bilješke i podaci aplikacije pohranjuju se isključivo u pregledaču korisnika putem LocalStorage i/ili IndexedDB te se šifriraju algoritmom AES-256. Podaci ne napuštaju uređaj korisnika.<br>
+                Jedini izuzetak je ono što sami pošaljete ugrađenim messengerom: to ide direktno vašem sagovorniku (vidi odjeljak o messengeru).</p>
 
                 <p class="text_p"><b>4. Pravna osnova obrade (čl. 6 GDPR-a)</b><br>
                 Budući da voditelj obrade ne obrađuje osobne podatke korisnika, odredbe čl. 6 GDPR-a primjenjuju se isključivo na anonimizirane analitičke podatke prikupljene putem Google Analyticsa na osnovu legitimnog interesa voditelja obrade (čl. 6 st. 1 t. f GDPR-a) radi poboljšanja kvalitete aplikacije.</p>
 
                 <p class="text_p"><b>5. Google Analytics</b><br>
+                Google Analytics se učitava tek kada u traci dozvolite analitičke kolačiće; bez pristanka Googleu se ništa ne šalje i analitički kolačići se ne postavljaju.<br>
                 Aplikacija koristi Google Analytics (gtag.js) za prikupljanje anonimiziranih zbirnih statistika: pregledi stranica, trajanje sesija, opća geografska regija. Sadržaj bilješki i osobni podaci ne prenose se u Google Analytics. IP adrese se anonimiziraju. Obrada podataka od strane Googlea provodi se u skladu s Googleovim pravilima privatnosti: https://policies.google.com/privacy. Za odjavu od praćenja instalirajte dodatak: https://tools.google.com/dlpage/gaoptout.</p>
 
                 <p class="text_p"><b>6. Prava ispitanika (čl. 15–22 GDPR-a)</b><br>
@@ -81,8 +85,11 @@
                 — Offline način: Aplikacija nastavlja u potpunosti raditi koristeći podatke iz predmemorije pregledača. Sve bilješke ostaju dostupne za pregled i uređivanje. U offline načinu nikakvi podaci ne prenose se na nikakve servere. Aplikacija prikazuje banner obavijest pri gubitku internetske veze.<br>
                 Između načina možete ručno prebacivati pomoću mrežnog prekidača u podnožju Aplikacije. Odabrani način pohranjuje se u localStorage pregledača.</p>
 
-                <p class="text_p"><b>12. Kontakt</b><br>
-                U pitanjima vezanim uz osobne podatke: sklarovs441@gmail.com</p>
+                <p class="text_p"><b>12. Messenger, kamera i mikrofon</b><br>
+                Messenger povezuje dva uređaja direktno (WebRTC); nemamo server za poruke i ne primamo vaše poruke. Tekst, slike i glasovne poruke šifriraju se postkvantnim algoritmima. Glasovne pozive štiti standardno šifriranje preglednika (DTLS-SRTP), koje nije postkvantno. Kod direktne veze sagovornik može saznati vašu IP adresu. Ako uključite internet način (zadano isključen), vašu IP adresu vidi i javni STUN server kompanije Google. Aplikacija ne čuva niti prikazuje IP adrese. Kamera se koristi samo za skeniranje QR koda, a mikrofon samo za glasovne poruke, pozive i diktiranje, uvijek nakon dozvole preglednika. Historija razgovora čuva se na vašem uređaju šifrirana dok ne završite razgovor; sagovornik ima svoju kopiju. Slike se prije slanja smanjuju, čime se uklanjaju i metapodaci fotografija.</p>
+
+                <p class="text_p"><b>13. Kontakt</b><br>
+                U pitanjima vezanim uz osobne podatke: psygioxmail@gmail.com</p>
 
                 <p class="text_p">
                     <a href="/">← Povratak na aplikaciju</a>

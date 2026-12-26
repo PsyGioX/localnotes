@@ -21,16 +21,21 @@ gtag('consent', 'default', {
     wait_for_update: 500
 });
 
-// GA script loaded only after consent check
+// Без согласия к серверам Google не идёт ни одного запроса: скрипт подключается только после «Принять».
+window.lnLoadGA = function () {
+    if (window._lnGaLoaded) return;
+    window._lnGaLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-HR9HLBQFCR';
+    s.addEventListener('load', function() {
+        gtag('js', new Date());
+        gtag('config', 'G-HR9HLBQFCR');
+    });
+    document.head.appendChild(s);
+};
 window.addEventListener('load', function() {
-    setTimeout(function() {
-        var s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-HR9HLBQFCR';
-        s.addEventListener('load', function() {
-            gtag('js', new Date());
-            gtag('config', 'G-HR9HLBQFCR');
-        });
-        document.head.appendChild(s);
-    }, 2000);
+    var ok = false;
+    try { ok = !!JSON.parse(localStorage.getItem('localnotes_cookie_consent') || 'null').analytics; } catch (e) { /* согласия нет */ }
+    if (ok) { gtag('consent', 'update', { analytics_storage: 'granted' }); setTimeout(window.lnLoadGA, 2000); }
 });

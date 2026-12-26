@@ -17,6 +17,7 @@
     const PREFIX = 'LNM1.';
     const CTX = enc.encode('LocalNotes/LNM1/sig');
     const MAX_TEXT = 8000;
+    const MAX_BODY = 64000;   // один кадр; большие файлы режутся на части уровнем выше
 
     const concat = (...p) => { const o = new Uint8Array(p.reduce((s, x) => s + x.length, 0)); let i = 0; for (const x of p) { o.set(x, i); i += x.length; } return o; };
     const b64 = b => { let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
@@ -141,27 +142,30 @@
                 const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: nonce(m.n), additionalData: enc.encode('LNM1/m/' + m.n) }, key, unb64(m.b));
                 rx.fill(0); mk.fill(0); rx = next; rxN++;
                 const body = JSON.parse(dec.decode(plain));
-                return { type: 'message', text: String(body.x || '').slice(0, MAX_TEXT), time: Number(body.ts) || Date.now() };
+                return { type: 'message', body, text: String(body.x || '').slice(0, MAX_TEXT), time: Number(body.ts) || Date.now() };
             }
             throw new Error('frame');
         }
 
         // строго по очереди: ратчет нельзя двигать параллельно
         const receive = raw => { const r = queue.then(() => handle(raw)); queue = r.catch(() => {}); return r; };
-        const sendMessage = text => {
+        const send = payload => {
             const r = txQueue.then(async () => {
                 if (!tx) throw new Error('not ready');
+                const json = JSON.stringify(Object.assign({ ts: Date.now() }, payload));
+                if (json.length > MAX_BODY) throw new Error('size');
                 const n = txN, mk = await hmac(tx, 1), next = await hmac(tx, 2);
                 const key = await crypto.subtle.importKey('raw', mk, 'AES-GCM', false, ['encrypt']);
-                const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce(n), additionalData: enc.encode('LNM1/m/' + n) }, key, enc.encode(JSON.stringify({ x: String(text).slice(0, MAX_TEXT), ts: Date.now() }))));
+                const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce(n), additionalData: enc.encode('LNM1/m/' + n) }, key, enc.encode(json)));
                 o.send(JSON.stringify({ t: 'm', n, b: b64(ct) }));
                 tx.fill(0); mk.fill(0); tx = next; txN++;
                 return n;
             });
             txQueue = r.catch(() => {}); return r;
         };
-        return { start, receive, sendMessage, destroy() { [tx, rx, eph && eph.xsk, eph && eph.ksk].forEach(k => k && k.fill(0)); tx = rx = eph = null; } };
+        const sendMessage = text => send({ x: String(text).slice(0, MAX_TEXT) });
+        return { start, receive, send, sendMessage, destroy() { [tx, rx, eph && eph.xsk, eph && eph.ksk].forEach(k => k && k.fill(0)); tx = rx = eph = null; } };
     }
 
-    root.LNMsg = { MAX_TEXT, makeCode, parseCode, toSdp, createSession };
+    root.LNMsg = { MAX_TEXT, MAX_BODY, makeCode, parseCode, toSdp, createSession };
 })(typeof self !== 'undefined' ? self : globalThis);

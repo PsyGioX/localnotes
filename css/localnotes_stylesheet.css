@@ -5649,7 +5649,7 @@ html[data-theme] body .note.ln-note-highlight-pulse:not(#_){animation:ln-note-ri
   html[data-theme] body div.btn_view_div.ln-collapsed:not(#_):not(#_) > .ln-lock-btn-group > button{display:none!important}
 }
 
-/* 1.25.1 — messenger */
+/* 1.25.0 — messenger */
 html[data-theme] body .lnm-win{position:fixed;right:20px;bottom:20px;z-index:9000;width:min(420px,calc(100vw - 24px));height:min(680px,calc(100dvh - 40px));display:flex;flex-direction:column;overflow:hidden;background:var(--ln-bg-1);color:var(--ln-text-0);border:1px solid var(--ln-line-1);border-radius:var(--ln-r-lg);box-shadow:0 18px 60px rgba(0,0,0,.35)}
 html[data-theme] body .lnm-win[hidden]{display:none}
 html[data-theme] body .lnm-win.lnm-full{inset:0;width:100%;height:100dvh;border:0;border-radius:0}
@@ -5708,11 +5708,25 @@ html[data-theme] body #lnMsgBtn[data-unread]:not([data-unread=""])::after{conten
   html[data-theme] body .lnm-win{left:0;right:0;bottom:0;width:100%;height:92dvh;border-radius:var(--ln-r-lg) var(--ln-r-lg) 0 0}
   html[data-theme] body .lnm-win.lnm-full{height:100dvh;border-radius:0}
 }
-/* 1.25.1 — six items in the phone bottom bar */
+/* 1.25.0 — six items in the phone bottom bar */
 @media (max-width:599px){
   html[data-theme] body div.btn_view_div:not(#_):not(#_) :is(button,#toggleViewButton,#pqShareBtn,#lnMsgBtn){flex:1 1 0!important;min-width:0!important;padding-left:1px!important;padding-right:1px!important;font-size:10px!important;letter-spacing:-.02em;word-break:normal!important;overflow-wrap:normal!important}
 }
 @media (min-width:600px){html[data-theme] body .lnm-win:not(.lnm-full) .lnm-head{cursor:move;touch-action:none;user-select:none}}
+/* 1.26.0 — messenger media and calls */
+html[data-theme] body .lnm-compose .lnm-tool:not(#_){width:44px;min-width:44px;padding:0;flex:0 0 auto;margin:0;text-transform:none}
+html[data-theme] body .lnm-compose textarea{flex:1;min-width:0}
+html[data-theme] body .lnm-compose .lnm-btn:disabled,html[data-theme] body .lnm-compose label:has(input:disabled){opacity:.45;pointer-events:none}
+html[data-theme] body #lnmMic[aria-pressed=true]:not(#_){background:var(--ln-danger);border-color:var(--ln-danger);color:#fff!important}
+html[data-theme] body #lnmMic[aria-pressed=true] i{color:#fff!important}
+html[data-theme] body .lnm-msg img{display:block;max-width:100%;max-height:260px;border-radius:10px;margin:0 0 4px}
+html[data-theme] body .lnm-msg audio{display:block;width:240px;max-width:100%;margin:0 0 4px}
+html[data-theme] body .lnm-callbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:var(--ln-accent-soft);border-bottom:1px solid var(--ln-accent-line)}
+html[data-theme] body .lnm-callbar > span{flex:1 1 100%;font-weight:600}
+html[data-theme] body .lnm-callbar small{flex:1 1 100%;color:var(--ln-text-2);font-size:11.5px;line-height:1.4}
+html[data-theme] body .lnm-saved{display:flex;flex-direction:column;gap:8px}
+html[data-theme] body .lnm-saved h3{margin:0}
+html[data-theme] body .lnm-callbar .lnm-btn:not(#_){flex:1 1 0;min-width:0;margin:0;white-space:normal;justify-content:center}
 
 /* ---- Dark text on every solid accent surface (generated) ---- */
 #app-preloader-bar:not(#_):not(#_), #app-preloader-bar:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }

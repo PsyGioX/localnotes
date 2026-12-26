@@ -307,3 +307,18 @@ window.lnNormalizeCode = function (root) {
         pre.appendChild(code);
     });
 };
+
+// Прокрутить к элементу только то окно, в котором он лежит (заметка, редактор), не сдвигая саму страницу.
+// Страница прокручивается, только если внутреннего скроллера нет.
+window.lnScrollWithin = function (el) {
+    if (!el) return;
+    for (let box = el.parentElement; box && box !== document.body && box !== document.documentElement; box = box.parentElement) {
+        const oy = getComputedStyle(box).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && box.scrollHeight > box.clientHeight + 1) {
+            box.scrollTo({ top: box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - 8, behavior: 'smooth' });
+            return;
+        }
+    }
+    const r = el.getBoundingClientRect();
+    if (r.top < 70 || r.bottom > window.innerHeight) window.scrollTo({ top: window.scrollY + r.top - 80, behavior: 'smooth' });
+};

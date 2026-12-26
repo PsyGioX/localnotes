@@ -5107,5 +5107,19 @@ document.addEventListener('click', function (e) {
         h = Array.from(content.querySelectorAll('h1,h2,h3,h4,h5,h6')).find(x => !x.closest('.lne-toc') && x.textContent.trim() === txt) || null;
     }
     e.preventDefault(); e.stopPropagation();
-    if (h) h.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (h) window.lnScrollWithin(h);
+}, true);
+
+// Обычные якорные ссылки внутри заметки (#заголовок): браузер прокрутил бы и всю страницу.
+document.addEventListener('click', function (e) {
+    const a = e.target.closest && e.target.closest('.noteContent a[href^="#"], .lne-editor a[href^="#"]');
+    if (!a) return;
+    const box = a.closest('.noteContent, .lne-editor');
+    let id = a.getAttribute('href').slice(1), h = null;
+    try { id = decodeURIComponent(id); } catch (err) { /* как есть */ }
+    if (!id) return;
+    try { h = box.querySelector('#' + CSS.escape(id)) || box.querySelector('[name="' + CSS.escape(id) + '"]'); } catch (err) { /* некорректный id */ }
+    if (!h) return;
+    e.preventDefault(); e.stopPropagation();
+    window.lnScrollWithin(h);
 }, true);

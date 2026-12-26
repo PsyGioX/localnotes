@@ -24,7 +24,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
     <link rel="manifest" href="/manifest.json">
     <script src="/js/doc-theme.js"></script>
-    <link rel="stylesheet" href="/css/localnotes_stylesheet_docs.css?v=1.25.1">
+    <link rel="stylesheet" href="/css/localnotes_stylesheet_docs.css?v=1.26.0">
     <title>Politika zasebnosti — Local Notes</title>
 </head>
 <body>
@@ -36,21 +36,25 @@
             <div class="text_block">
                 <p class="text_p"><b>Datum začetka veljavnosti: 22. januar 2025</b></p>
 
+                <p class="text_p"><b>Zadnja posodobitev: 26. december 2026</b></p>
+
                 <p class="text_p"><b>1. Uvod</b><br>
                 Ta Politika zasebnosti je bila pripravljena v skladu z Uredbo (EU) 2016/679 (GDPR) in opisuje način obdelave informacij pri uporabi aplikacije Local Notes, dostopne na https://localnotes-three.vercel.app/.</p>
 
                 <p class="text_p"><b>2. Upravljavec osebnih podatkov</b><br>
                 Razvijalec: PsyGioX<br>
-                E-pošta: sklarovs441@gmail.com<br>
+                E-pošta: psygioxmail@gmail.com<br>
                 Naslov aplikacije: https://localnotes-three.vercel.app/</p>
 
                 <p class="text_p"><b>3. Osebni podatki se ne obdelujejo</b><br>
-                Local Notes ne zbira, ne shranjuje, ne prenaša in ne obdeluje osebnih podatkov uporabnikov na strežnikih upravljavca. Aplikacija nima strežniškega dela, ne zahteva registracije in ne ustvarja uporabniških računov. Vsi zapiski in podatki aplikacije so shranjeni izključno v brskalniku uporabnika prek LocalStorage in/ali IndexedDB ter šifrirani z algoritmom AES-256. Podatki ne zapustijo naprave uporabnika.</p>
+                Local Notes ne zbira, ne shranjuje, ne prenaša in ne obdeluje osebnih podatkov uporabnikov na strežnikih upravljavca. Aplikacija nima strežniškega dela, ne zahteva registracije in ne ustvarja uporabniških računov. Vsi zapiski in podatki aplikacije so shranjeni izključno v brskalniku uporabnika prek LocalStorage in/ali IndexedDB ter šifrirani z algoritmom AES-256. Podatki ne zapustijo naprave uporabnika.<br>
+                Edina izjema je to, kar sami pošljete prek vgrajenega sporočilnika: to gre neposredno vašemu sogovorniku (glejte razdelek o sporočilniku).</p>
 
                 <p class="text_p"><b>4. Pravna podlaga za obdelavo (čl. 6 GDPR)</b><br>
                 Ker upravljavec ne obdeluje osebnih podatkov uporabnikov, se določbe čl. 6 GDPR nanašajo izključno na anonimizirane analitične podatke, zbrane prek Google Analytics na podlagi zakonitega interesa upravljavca (čl. 6(1)(f) GDPR) za izboljšanje kakovosti aplikacije.</p>
 
                 <p class="text_p"><b>5. Google Analytics</b><br>
+                Google Analytics se naloži šele, ko v pasici dovolite analitične piškotke; brez privolitve se Googlu nič ne pošilja in analitični piškotki se ne shranjujejo.<br>
                 Aplikacija uporablja Google Analytics (gtag.js) za zbiranje anonimiziranih zbirnih statistik: ogledi strani, trajanje sej, splošna geografska regija. Vsebina zapiskov in osebni podatki se ne prenašajo v Google Analytics. IP naslovi so anonimizirani. Obdelava podatkov s strani Googla poteka v skladu z Googlovimi pravilniki zasebnosti: https://policies.google.com/privacy. Za odjavo od sledenja namestite dodatek: https://tools.google.com/dlpage/gaoptout.</p>
 
                 <p class="text_p"><b>6. Pravice posameznikov, na katere se nanašajo podatki (čl. 15–22 GDPR)</b><br>
@@ -81,8 +85,11 @@
                 — Način brez povezave (offline): Aplikacija nadaljuje s polnim delovanjem z uporabo predpomnjenih podatkov v brskalniku. Vsi zapiski ostanejo dostopni za ogled in urejanje. V načinu brez povezave se nobeni podatki ne prenašajo na nobene strežnike. Aplikacija prikaže pasico z obvestilom ob izgubi internetne povezave.<br>
                 Med načinoma lahko ročno preklapljate z omrežnim stikalom v nogi Aplikacije. Izbrani način se shrani v localStorage brskalnika.</p>
 
-                <p class="text_p"><b>12. Kontakt</b><br>
-                Za vprašanja v zvezi z osebnimi podatki: sklarovs441@gmail.com</p>
+                <p class="text_p"><b>12. Sporočilnik, kamera in mikrofon</b><br>
+                Sporočilnik poveže dve napravi neposredno (WebRTC); nimamo strežnika za sporočila in vaših sporočil ne prejemamo. Besedilo, slike in glasovna sporočila so šifrirani s postkvantnimi algoritmi. Glasovne klice varuje običajno šifriranje brskalnika (DTLS-SRTP), ki ni postkvantno. Pri neposredni povezavi lahko sogovornik izve vaš naslov IP. Če vklopite spletni način (privzeto izklopljen), vaš naslov IP vidi tudi Googlov javni strežnik STUN. Aplikacija naslovov IP ne shranjuje in ne prikazuje. Kamera se uporablja samo za branje kode QR, mikrofon pa samo za glasovna sporočila, klice in narekovanje, vedno po dovoljenju brskalnika. Zgodovina klepeta je na vaši napravi shranjena šifrirana, dokler klepeta ne končate; sogovornik hrani svojo kopijo. Slike se pred pošiljanjem stisnejo, s čimer se odstranijo tudi metapodatki fotografij.</p>
+
+                <p class="text_p"><b>13. Kontakt</b><br>
+                Za vprašanja v zvezi z osebnimi podatki: psygioxmail@gmail.com</p>
 
                 <p class="text_p">
                     <a href="/">← Nazaj na aplikacijo</a>

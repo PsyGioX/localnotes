@@ -319,6 +319,7 @@
                 });
             }
             console.log('Google Analytics enabled with user consent');
+            if (window.lnLoadGA) window.lnLoadGA();
         } else {
             // Disable Google Analytics
             if (typeof gtag !== 'undefined') {

@@ -24,7 +24,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
     <link rel="manifest" href="/manifest.json">
     <script src="/js/doc-theme.js"></script>
-    <link rel="stylesheet" href="/css/localnotes_stylesheet_docs.css?v=1.25.1">
+    <link rel="stylesheet" href="/css/localnotes_stylesheet_docs.css?v=1.26.0">
     <title>Zásady ochrany osobných údajov — Local Notes</title>
 </head>
 <body>
@@ -36,21 +36,25 @@
             <div class="text_block">
                 <p class="text_p"><b>Dátum účinnosti: 22. januára 2025</b></p>
 
+                <p class="text_p"><b>Posledná aktualizácia: 26. decembra 2026</b></p>
+
                 <p class="text_p"><b>1. Úvod</b><br>
                 Tieto Zásady ochrany osobných údajov boli vypracované v súlade s Nariadením Európskeho parlamentu a Rady (EÚ) 2016/679 (GDPR) a popisujú spôsob spracovania informácií pri používaní aplikácie Local Notes dostupnej na https://localnotes-three.vercel.app/.</p>
 
                 <p class="text_p"><b>2. Prevádzkovateľ osobných údajov</b><br>
                 Vývojár: PsyGioX<br>
-                E-mail: sklarovs441@gmail.com<br>
+                E-mail: psygioxmail@gmail.com<br>
                 Adresa aplikácie: https://localnotes-three.vercel.app/</p>
 
                 <p class="text_p"><b>3. Žiadne osobné údaje sa nespracúvajú</b><br>
-                Local Notes nezhromažďuje, neukladá, neodovzdáva ani nespracúva osobné údaje používateľov na serveroch prevádzkovateľa. Aplikácia nemá serverovú časť, nevyžaduje registráciu a nevytvára používateľské účty. Všetky poznámky a dáta aplikácie sú uložené výhradne v prehliadači používateľa pomocou LocalStorage a/alebo IndexedDB a šifrované algoritmom AES-256. Dáta neopúšťajú zariadenie používateľa.</p>
+                Local Notes nezhromažďuje, neukladá, neodovzdáva ani nespracúva osobné údaje používateľov na serveroch prevádzkovateľa. Aplikácia nemá serverovú časť, nevyžaduje registráciu a nevytvára používateľské účty. Všetky poznámky a dáta aplikácie sú uložené výhradne v prehliadači používateľa pomocou LocalStorage a/alebo IndexedDB a šifrované algoritmom AES-256. Dáta neopúšťajú zariadenie používateľa.<br>
+                Jedinou výnimkou je to, čo sami pošlete vstavaným messengerom: ide to priamo vašej protistrane (pozri časť o messengeri).</p>
 
                 <p class="text_p"><b>4. Právny základ spracúvania (čl. 6 GDPR)</b><br>
                 Keďže prevádzkovateľ nespracúva osobné údaje používateľov, ustanovenia čl. 6 GDPR sa vzťahujú výhradne na anonymizované analytické dáta zhromažďované prostredníctvom Google Analytics na základe oprávneného záujmu prevádzkovateľa (čl. 6 ods. 1 písm. f GDPR) za účelom zlepšenia kvality aplikácie.</p>
 
                 <p class="text_p"><b>5. Google Analytics</b><br>
+                Google Analytics sa načíta až po tom, čo v lište povolíte analytické cookie; bez súhlasu sa Googlu nič neposiela a analytické cookie sa neukladajú.<br>
                 Aplikácia používa Google Analytics (gtag.js) na zhromažďovanie anonymizovaných súhrnných štatistík: zobrazenia stránok, trvanie relácií, všeobecný geografický región. Obsah poznámok a osobné údaje sa do Google Analytics neodovzdávajú. IP adresy sú anonymizované. Spracúvanie dát spoločnosťou Google sa riadi Zásadami ochrany súkromia Google: https://policies.google.com/privacy. Na odhlásenie zo sledovania nainštalujte doplnok: https://tools.google.com/dlpage/gaoptout.</p>
 
                 <p class="text_p"><b>6. Práva dotknutých osôb (čl. 15–22 GDPR)</b><br>
@@ -81,8 +85,11 @@
                 — Offline režim: Aplikácia naďalej plne funguje pomocou dát uložených v medzipaměti prehliadača. Všetky poznámky zostávajú dostupné na prezeranie a úpravy. V offline režime sa žiadne dáta neodovzdávajú na žiadne servery. Aplikácia zobrazí banner s upozornením pri strate pripojenia na internet.<br>
                 Medzi režimami možno ručne prepínať pomocou prepínača siete v päte Aplikácie. Vybraný režim je uložený v localStorage prehliadača.</p>
 
-                <p class="text_p"><b>12. Kontakt</b><br>
-                V záležitostiach týkajúcich sa osobných údajov: sklarovs441@gmail.com</p>
+                <p class="text_p"><b>12. Messenger, kamera a mikrofón</b><br>
+                Messenger spája dve zariadenia priamo (WebRTC); neprevádzkujeme server správ a vaše správy nedostávame. Text, obrázky a hlasové správy sa šifrujú postkvantovými algoritmami. Hlasové hovory chráni štandardné šifrovanie prehliadača (DTLS-SRTP), ktoré nie je postkvantové. Pri priamom spojení môže protistrana zistiť vašu IP adresu. Ak zapnete internetový režim (predvolene vypnutý), vašu IP adresu uvidí aj verejný server STUN spoločnosti Google. Aplikácia IP adresy neukladá ani nezobrazuje. Kamera slúži len na skenovanie QR kódu a mikrofón len na hlasové správy, hovory a diktovanie, vždy po povolení v prehliadači. História chatu je v zariadení uložená zašifrovaná, kým chat neukončíte; protistrana má vlastnú kópiu. Obrázky sa pred odoslaním zmenšujú, čím sa odstránia aj metadáta fotografií.</p>
+
+                <p class="text_p"><b>13. Kontakt</b><br>
+                V záležitostiach týkajúcich sa osobných údajov: psygioxmail@gmail.com</p>
 
                 <p class="text_p">
                     <a href="/">← Späť do aplikácie</a>

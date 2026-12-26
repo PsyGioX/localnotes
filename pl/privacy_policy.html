@@ -24,7 +24,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
     <link rel="manifest" href="/manifest.json">
     <script src="/js/doc-theme.js"></script>
-    <link rel="stylesheet" href="/css/localnotes_stylesheet_docs.css?v=1.25.1">
+    <link rel="stylesheet" href="/css/localnotes_stylesheet_docs.css?v=1.26.0">
     <title>Polityka prywatności — Local Notes</title>
 </head>
 <body>
@@ -36,21 +36,25 @@
             <div class="text_block">
                 <p class="text_p"><b>Data wejścia w życie: 22 stycznia 2025 r.</b></p>
 
+                <p class="text_p"><b>Ostatnia aktualizacja: 26 grudnia 2026 r.</b></p>
+
                 <p class="text_p"><b>1. Wprowadzenie</b><br>
                 Niniejsza Polityka prywatności została opracowana zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 (RODO) i opisuje sposób przetwarzania informacji podczas korzystania z aplikacji Local Notes dostępnej pod adresem https://localnotes-three.vercel.app/.</p>
 
                 <p class="text_p"><b>2. Administrator danych osobowych</b><br>
                 Deweloper: PsyGioX<br>
-                Adres e-mail: sklarovs441@gmail.com<br>
+                Adres e-mail: psygioxmail@gmail.com<br>
                 Adres aplikacji: https://localnotes-three.vercel.app/</p>
 
                 <p class="text_p"><b>3. Brak przetwarzania danych osobowych</b><br>
-                Local Notes nie zbiera, nie przechowuje, nie przekazuje ani nie przetwarza danych osobowych użytkowników na serwerach administratora. Aplikacja nie posiada zaplecza serwerowego, nie wymaga rejestracji i nie tworzy kont użytkowników. Wszystkie notatki i dane aplikacji są przechowywane wyłącznie w przeglądarce użytkownika za pomocą LocalStorage i/lub IndexedDB i szyfrowane algorytmem AES-256. Dane nie opuszczają urządzenia użytkownika.</p>
+                Local Notes nie zbiera, nie przechowuje, nie przekazuje ani nie przetwarza danych osobowych użytkowników na serwerach administratora. Aplikacja nie posiada zaplecza serwerowego, nie wymaga rejestracji i nie tworzy kont użytkowników. Wszystkie notatki i dane aplikacji są przechowywane wyłącznie w przeglądarce użytkownika za pomocą LocalStorage i/lub IndexedDB i szyfrowane algorytmem AES-256. Dane nie opuszczają urządzenia użytkownika.<br>
+                Jedynym wyjątkiem jest to, co sam wysyłasz przez wbudowany komunikator: trafia to bezpośrednio do rozmówcy (zob. sekcję o komunikatorze).</p>
 
                 <p class="text_p"><b>4. Podstawa prawna przetwarzania (art. 6 RODO)</b><br>
                 Ponieważ administrator nie przetwarza danych osobowych użytkowników, przepisy art. 6 RODO mają zastosowanie wyłącznie w odniesieniu do zanonimizowanych danych analitycznych zbieranych przez Google Analytics na podstawie prawnie uzasadnionego interesu administratora (art. 6 ust. 1 lit. f RODO) w celu poprawy jakości aplikacji.</p>
 
                 <p class="text_p"><b>5. Google Analytics</b><br>
+                Google Analytics jest ładowany dopiero po wyrażeniu zgody na analityczne pliki cookie w banerze; bez zgody nie są wysyłane żadne żądania do Google ani ustawiane analityczne cookie.<br>
                 Aplikacja korzysta z Google Analytics (gtag.js) do zbierania zanonimizowanych, zagregowanych statystyk: odsłony stron, czas trwania sesji, ogólny region geograficzny. Treść notatek i dane osobowe nie są przekazywane do Google Analytics. Adresy IP są anonimizowane. Przetwarzanie danych przez Google odbywa się zgodnie z Polityką prywatności Google: https://policies.google.com/privacy. Aby zrezygnować ze śledzenia, zainstaluj dodatek: https://tools.google.com/dlpage/gaoptout.</p>
 
                 <p class="text_p"><b>6. Prawa osób, których dane dotyczą (art. 15–22 RODO)</b><br>
@@ -81,8 +85,11 @@
                 — Tryb offline: Aplikacja nadal działa w pełni, korzystając z danych zapisanych w pamięci podręcznej przeglądarki. Wszystkie notatki pozostają dostępne do przeglądania i edycji. W trybie offline żadne dane nie są przesyłane na żadne serwery. Aplikacja wyświetla baner powiadomienia po utracie połączenia z internetem.<br>
                 Możesz ręcznie przełączać się między trybami za pomocą przełącznika sieci w stopce Aplikacji. Wybrany tryb jest zapisywany w localStorage przeglądarki.</p>
 
-                <p class="text_p"><b>12. Kontakt</b><br>
-                W sprawach dotyczących danych osobowych: sklarovs441@gmail.com</p>
+                <p class="text_p"><b>12. Komunikator, aparat i mikrofon</b><br>
+                Komunikator łączy dwa urządzenia bezpośrednio (WebRTC); nie mamy serwera wiadomości i nie otrzymujemy twoich wiadomości. Tekst, obrazy i wiadomości głosowe są szyfrowane algorytmami postkwantowymi. Rozmowy głosowe chroni standardowe szyfrowanie przeglądarki (DTLS-SRTP), które nie jest postkwantowe. Przy bezpośrednim połączeniu rozmówca może poznać twój adres IP. Po włączeniu trybu internetowego (domyślnie wyłączony) twój adres IP widzi także publiczny serwer STUN firmy Google. Aplikacja nie zapisuje ani nie pokazuje adresów IP. Aparat służy tylko do skanowania kodu QR, a mikrofon tylko do wiadomości głosowych, rozmów i dyktowania, zawsze po zgodzie w przeglądarce. Historia czatu jest przechowywana na urządzeniu w postaci zaszyfrowanej, dopóki nie zakończysz czatu; rozmówca ma własną kopię. Obrazy są kompresowane przed wysłaniem, co usuwa też metadane zdjęć.</p>
+
+                <p class="text_p"><b>13. Kontakt</b><br>
+                W sprawach dotyczących danych osobowych: psygioxmail@gmail.com</p>
 
                 <p class="text_p">
                     <a href="/">← Powrót do aplikacji</a>

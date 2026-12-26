@@ -36,7 +36,7 @@
 
 ## 🎯 About
 
-**Local Notes** is a modern, secure web application for creating and organizing notes directly in your browser. All data stays on your device — no server, no tracking, no accounts.
+**Local Notes** is a modern, secure web application for creating and organizing notes directly in your browser. All data stays on your device — no server, no ads, no accounts.
 
 ### Mission
 
@@ -619,6 +619,13 @@ Click the install icon in Chrome/Edge address bar and confirm.
 ---
 
 ## 🆕 Changelog
+
+### v1.26.0 — Messenger: history, pictures, voice and calls
+- Chat history is kept encrypted on the device after closing or restarting the browser, until you press "End chat"
+- Sending pictures (compressed, metadata removed), voice messages and voice calls (call audio uses standard browser encryption, not post-quantum)
+- Google Analytics is loaded only after consent; analytics wording updated on the landing pages
+- Privacy, cookie and usage policies updated in all 12 languages; new contact e-mail
+- Fixed: clicking a table-of-contents item scrolled the whole page
 
 ### v1.25.1
 

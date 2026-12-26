@@ -15,7 +15,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Local Notes — Secure notes. No server. No tracking.</title>
+  <title>Local Notes — Secure notes. No server. No account.</title>
   <meta name="description" content="Local Notes is a free PWA for private notes in your browser: AES-256 encryption, quantum-safe sharing, Task Board, offline mode, 12 languages. No account." />
   <meta name="keywords" content="local notes, encrypted notes, private notes, PWA notes app, offline notes, AES-256, secure notes, browser notes" />
   <link rel="canonical" href="https://localnotes-three.vercel.app/landing/" />
@@ -24,13 +24,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://localnotes-three.vercel.app/landing/" />
-  <meta property="og:title" content="Local Notes — Secure notes. No server. No tracking." />
+  <meta property="og:title" content="Local Notes — Secure notes. No server. No account." />
   <meta property="og:description" content="A modern PWA for creating, storing, and organizing notes directly in the browser. AES-256 encryption. Free, no registration." />
   <meta property="og:image" content="https://localnotes-three.vercel.app/favicon/android-chrome-512x512.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Local Notes — Secure notes. No server. No tracking." />
+  <meta name="twitter:title" content="Local Notes — Secure notes. No server. No account." />
   <meta name="twitter:description" content="A modern PWA for creating, storing, and organizing notes directly in the browser. AES-256 encryption. Free, no registration." />
   <meta name="twitter:image" content="https://localnotes-three.vercel.app/favicon/android-chrome-512x512.png" />
 
@@ -53,8 +53,8 @@
   <link rel="icon" href="favicon.png" />
 
   <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="/css/localnotes_stylesheet_vendor.css?v=1.25.1">
-    <link rel="stylesheet" href="/css/localnotes_stylesheet_landing.css?v=1.25.1">
+    <link rel="stylesheet" href="/css/localnotes_stylesheet_vendor.css?v=1.26.0">
+    <link rel="stylesheet" href="/css/localnotes_stylesheet_landing.css?v=1.26.0">
 
   <!-- Stylesheet -->
   <meta name="theme-color" content="#0a0a0a" />
@@ -126,8 +126,7 @@
           Yours.
         </h1>
         <p class="hero-sub animate-in delay-2">
-          Local Notes stores everything directly in your browser with AES-256 encryption.
-          No server, no tracking, no account — just your notes, always with you.
+          Local Notes stores everything directly in your browser with AES-256 encryption. No server, no account, no ads — just your notes, always with you.
         </p>
         <div class="hero-actions animate-in delay-3">
           <a href="https://localnotes-three.vercel.app/" class="btn-primary" target="_blank" rel="noopener">
@@ -480,7 +479,7 @@
             <td><span class="partial">Partial</span></td>
           </tr>
           <tr>
-            <td>No tracking / analytics</td>
+            <td>No ad tracking</td>
             <td class="highlight"><span class="check"><i class="bi bi-check-lg"></i></span></td>
             <td><span class="cross"><i class="bi bi-x-lg"></i></span></td>
             <td><span class="cross"><i class="bi bi-x-lg"></i></span></td>
@@ -521,10 +520,7 @@
       <div>
         <div class="section-label animate-in">Security</div>
         <h2 class="section-title animate-in delay-1">Privacy by design</h2>
-        <p class="section-subtitle animate-in delay-2">
-          Local Notes was built from the ground up with your privacy in mind.
-          There is no server, no cloud sync, no analytics — just your browser and your encrypted data.
-        </p>
+        <p class="section-subtitle animate-in delay-2">Local Notes is built around your privacy. No server, no cloud sync, analytics only if you agree.</p>
       </div>
       <div class="security-badges">
         <div class="security-badge glass animate-in">
@@ -537,8 +533,8 @@
         <div class="security-badge glass animate-in delay-1">
           <div class="security-badge-icon"><i class="bi bi-eye-slash"></i></div>
           <div>
-            <div class="security-badge-title">Minimal tracking</div>
-            <div class="security-badge-desc">Only anonymous Google Analytics with your consent. No personal data, no fingerprinting, no ad tracking.</div>
+            <div class="security-badge-title">Optional analytics</div>
+            <div class="security-badge-desc">Anonymous Google Analytics loads only if you accept it. Your notes are never sent to it. No advertising trackers.</div>
           </div>
         </div>
         <div class="security-badge glass animate-in delay-2">
@@ -580,8 +576,13 @@
       </div>
       <div class="feature-card glass animate-in delay-2">
         <div class="feature-icon"><i class="bi bi-journal-plus"></i></div>
-        <div class="feature-title">Nothing piles up</div>
-        <div class="feature-desc">Chat history is not stored. Save the messages that matter into a note with one tap.</div>
+        <div class="feature-title">History stays with you</div>
+        <div class="feature-desc">The chat is kept encrypted on your device until you end it. Save what matters into a note.</div>
+      </div>
+      <div class="feature-card glass animate-in delay-3">
+        <div class="feature-icon"><i class="bi bi-telephone"></i></div>
+        <div class="feature-title">Pictures, voice and calls</div>
+        <div class="feature-desc">Pictures are compressed before sending, voice messages and voice calls work in the same chat. Call audio uses the browser’s standard encryption.</div>
       </div>
       <div class="feature-card glass animate-in delay-3">
         <div class="feature-icon"><i class="bi bi-info-circle"></i></div>
@@ -1049,7 +1050,7 @@
         <a href="/privacy_policy.html" target="_blank" rel="noopener">Privacy Policy</a>
       </div>
     </div>
-    <div class="footer-copy">© 2026 Local Notes · Free &amp; Open Source · No tracking, no server, no worries.</div>
+    <div class="footer-copy">© 2026 Local Notes · Free &amp; Open Source · No ads, no server, no account.</div>
   </div>
 </footer>
 
@@ -1074,7 +1075,7 @@
   if (localStorage.getItem('ln_cookie_consent') === 'accepted') loadGA();
 </script>
 
-<script src="/js/lang-core.js?v=1.25.1"></script>
+<script src="/js/lang-core.js?v=1.26.0"></script>
 <script src="js/landing.js"></script>
 
 <!-- ── Cookie Banner ────────────────────────────────────────── -->

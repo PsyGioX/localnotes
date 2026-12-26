@@ -1138,7 +1138,7 @@
         });
         this.ed.addEventListener('click', function (e) {
             var toc = e.target.closest && e.target.closest('.lne-toc-item');
-            if (toc) { var h = self.ed.querySelector('#' + (window.CSS && CSS.escape ? CSS.escape(toc.dataset.target) : toc.dataset.target)); if (h) h.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+            if (toc) { var h = self.ed.querySelector('#' + (window.CSS && CSS.escape ? CSS.escape(toc.dataset.target) : toc.dataset.target)); if (h) { e.preventDefault(); (window.lnScrollWithin || function (x) { x.scrollIntoView({ block: 'nearest' }); })(h); } return; }
             var fn = e.target.closest && e.target.closest('sup.lne-fn');
             if (fn && self.ed.getAttribute('contenteditable') !== 'false') {
                 self._modal(self._('oxFootnote', 'Footnote'), 'bi bi-asterisk', '<div class="lne-fg"><textarea class="lne-inp" id="ox-fn2" rows="3" maxlength="1000">' + esc(fn.getAttribute('data-fn')) + '</textarea></div><label class="lne-chk"><input type="checkbox" id="ox-fn-del"><span>' + esc(self._('remove', 'Remove')) + '</span></label>',
