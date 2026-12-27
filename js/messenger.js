@@ -5,20 +5,24 @@
  */
 (function () {
     'use strict';
-    const V = '1.27.0';
+    const V = '1.28.0';
     const T = (k, fb) => (window.t && window.t.has && window.t.has(k)) ? window.t(k) : fb;
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const load = src => new Promise((res, rej) => {
-        const s = document.createElement('script'); s.src = src + '?v=' + V; s.onload = res;
+        const s = document.createElement('script'); s.src = src + '?v=' + V; s.async = false; s.onload = res;
         s.onerror = () => { s.remove(); rej(new Error('Failed to load ' + src)); }; document.head.appendChild(s);
     });
-    async function ensureLibs() {
-        if (!window.LNPQC_PRIMS) await load('/js/vendor/pqc-prims.js');
-        if (!window.LNPQ) await load('/js/pq-crypto.js');
-        if (!window.LNMsg) await load('/js/msg-core.js');
-        if (typeof window.qrcode !== 'function') await load('/js/vendor/qrcode.js');
-        if (!window.LNMsgMedia) await load('/js/msg-media.js');
-        if (!window.LNStun) await load('/js/stun.js');
+    let libs = null;
+    // качаются параллельно, выполняются по порядку (async = false)
+    function ensureLibs() {
+        return libs || (libs = Promise.all([
+            window.LNPQC_PRIMS || load('/js/vendor/pqc-prims.js'),
+            window.LNPQ || load('/js/pq-crypto.js'),
+            window.LNMsg || load('/js/msg-core.js'),
+            typeof window.qrcode === 'function' || load('/js/vendor/qrcode.js'),
+            window.LNMsgMedia || load('/js/msg-media.js'),
+            window.LNStun || load('/js/stun.js')
+        ]).catch(e => { libs = null; throw e; }));
     }
 
     let win = null, body = null, statusEl = null, media = null, resumed = false, isInitiator = false;
@@ -48,12 +52,19 @@
 
     // ── соединение ───────────────────────────────────────────────────────────
     // Режим «через интернет»: подбираем отвечающий STUN-сервер. null — пока искали, начали другое соединение.
-    let attempt = 0;
+    let attempt = 0, stun = null, stunAt = 0;
+    function findStun() {
+        if (!stun || Date.now() - stunAt > 300000) {
+            stunAt = Date.now();
+            stun = window.LNStun.pick().then(u => { if (!u) stun = null; return u; });
+        }
+        return stun;
+    }
     async function iceServers() {
         const mine = attempt;
         if (ls.get('lnMsgInternet') !== '1') return [];
         setStatus(T('msgStunSearch', 'Looking for a working STUN server…'));
-        const found = await window.LNStun.pick();
+        const found = await findStun();
         if (mine !== attempt) return null;
         setStatus();
         if (!found) toast(T('msgStunFail', 'No STUN server answered. Only devices on the same network will connect.'), true);
@@ -61,12 +72,22 @@
     }
     function newPeerConnection(servers) {
         const p = new RTCPeerConnection({ iceServers: servers });
-        p.onconnectionstatechange = () => { if (p === pc && (p.connectionState === 'failed' || p.connectionState === 'disconnected' || p.connectionState === 'closed')) lost(p.connectionState === 'failed'); };
+        let grace = 0;
+        p.onconnectionstatechange = () => {
+            if (p !== pc) return;
+            const c = p.connectionState;
+            clearTimeout(grace);
+            if (c === 'failed' || c === 'closed') lost(c === 'failed');
+            // телефон на секунду теряет сеть или сворачивает вкладку — даём связи восстановиться
+            else if (c === 'disconnected') { setStatus(T('msgRestoring', 'Restoring the connection…')); grace = setTimeout(() => { if (p === pc && p.connectionState !== 'connected') lost(false); }, 20000); }
+            else if (c === 'connected') setStatus();
+        };
         return p;
     }
     const gathered = p => new Promise(res => {
         if (p.iceGatheringState === 'complete') return res();
         const done = () => { clearTimeout(t); res(); }, t = setTimeout(done, 3500);
+        p.addEventListener('icecandidate', e => { if (e.candidate && / typ srflx /.test(e.candidate.candidate)) setTimeout(done, 250); });
         p.addEventListener('icegatheringstatechange', () => { if (p.iceGatheringState === 'complete') done(); });
     });
     function wire(ch, initiator, me, offer, answer, peerCode) {
@@ -228,7 +249,7 @@
             <p class="lnm-note"><i class="bi bi-shield-lock"></i> ${esc(T('msgSafety', 'Encrypted with ML-KEM-1024 + X25519 and signed with ML-DSA-87. History is not kept: save what matters to a note. No app can protect a device that is already infected, and your contact sees your IP address.'))}</p>
         </div>`;
         body.querySelector('#lnmName').oninput = e => ls.set('lnMsgName', e.target.value.trim());
-        body.querySelector('#lnmNet').onchange = e => ls.set('lnMsgInternet', e.target.checked ? '1' : '');
+        body.querySelector('#lnmNet').onchange = e => { ls.set('lnMsgInternet', e.target.checked ? '1' : ''); if (e.target.checked) findStun(); }
         body.querySelector('#lnmInvite').onclick = async e => { const b = e.currentTarget; b.disabled = true; try { await createInvite(); } catch (err) { b.disabled = false; toast(errText(err), true); } };
         body.querySelector('#lnmJoin').onclick = viewJoin;
         const box = body.querySelector('#lnmSavedList');
@@ -270,39 +291,37 @@
               <code>${esc(peer.safety)}</code><p>${esc(T('msgVerifyHint', 'Both of you must see the same digits. If the codes were sent through another app, compare them by voice.'))}</p></details>
             <button type="button" class="lnm-btn lnm-quiet" id="lnmSaveAll"><i class="bi bi-journal-plus"></i> ${esc(T('msgSaveChat', 'Save chat to a note'))}</button>
             <button type="button" class="lnm-btn lnm-quiet lnm-danger" id="lnmEnd"><i class="bi bi-x-octagon"></i> ${esc(T('msgEnd', 'End chat'))}</button>
-            ${state === 'chat'
-                ? `<button type="button" class="lnm-btn lnm-quiet" id="lnmCall"><i class="bi bi-telephone"></i> ${esc(T('msgCall', 'Voice call'))}</button>`
-                : `<button type="button" class="lnm-btn lnm-quiet" id="lnmAgain"><i class="bi bi-arrow-repeat"></i> ${esc(T('msgReconnect', 'Connect again'))}</button>`}
+            ${state === 'chat' ? `<button type="button" class="lnm-btn lnm-quiet" id="lnmCall"><i class="bi bi-telephone"></i> ${esc(T('msgCall', 'Voice call'))}</button>` : ''}
           </div>
           <div class="lnm-callbar" id="lnmCallBar" hidden></div>
           <ol class="lnm-log" id="lnmLog" aria-live="polite"></ol>
-          <form class="lnm-compose" id="lnmForm">
+          ${state === 'chat' ? `<form class="lnm-compose" id="lnmForm">
             <label class="lnm-btn lnm-tool" title="${esc(T('msgPhoto', 'Send a picture'))}"><i class="bi bi-image"></i><input type="file" accept="image/*" id="lnmPhoto" aria-label="${esc(T('msgPhoto', 'Send a picture'))}" hidden></label>
             <button type="button" class="lnm-btn lnm-tool" id="lnmMic" aria-pressed="false" title="${esc(T('msgVoice', 'Record a voice message'))}" aria-label="${esc(T('msgVoice', 'Record a voice message'))}"><i class="bi bi-mic"></i></button>
             <textarea id="lnmInput" rows="1" maxlength="${window.LNMsg.MAX_TEXT}" placeholder="${esc(T('msgType', 'Message'))}" aria-label="${esc(T('msgType', 'Message'))}"></textarea>
             <button type="submit" class="lnm-btn lnm-primary" id="lnmSend" aria-label="${esc(T('msgSend', 'Send'))}"><i class="bi bi-send-fill"></i></button>
-          </form>`;
-        const input = body.querySelector('#lnmInput'), form = body.querySelector('#lnmForm');
-        input.value = draft; input.oninput = () => { draft = input.value; };
-        input.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer:fine)').matches) { e.preventDefault(); form.requestSubmit(); } };
-        form.onsubmit = async e => {
-            e.preventDefault(); const text = input.value.trim(); if (!text || state !== 'chat') return;
-            input.value = draft = '';
-            try { await session.sendMessage(text); addMessage({ text, time: Date.now() }, true); } catch (err) { input.value = draft = text; toast(errText(err), true); }
-        };
+          </form>` : `<div class="lnm-closed">
+            <p>${esc(T('msgClosedHint', 'The connection is closed. To write, send pictures or voice messages, connect again.'))}</p>
+            <button type="button" class="lnm-btn lnm-primary" id="lnmAgain"><i class="bi bi-arrow-repeat"></i> ${esc(T('msgReconnect', 'Connect again'))}</button>
+          </div>`}`;
         body.querySelector('#lnmEnd').onclick = async () => {
             if (messages.length && !window.confirm(T('msgEndConfirm', 'End the chat? Messages that were not saved will be erased.'))) return;
             const fp = peer.fingerprint; disconnect(); await store.remove(fp); viewHome();
         };
-        const photo = body.querySelector('#lnmPhoto'), mic = body.querySelector('#lnmMic');
         if (state === 'chat') {
+            const input = body.querySelector('#lnmInput'), form = body.querySelector('#lnmForm');
+            input.value = draft; input.oninput = () => { draft = input.value; };
+            input.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer:fine)').matches) { e.preventDefault(); form.requestSubmit(); } };
+            form.onsubmit = async e => {
+                e.preventDefault(); const text = input.value.trim(); if (!text || state !== 'chat') return;
+                input.value = draft = '';
+                try { await session.sendMessage(text); addMessage({ text, time: Date.now() }, true); } catch (err) { input.value = draft = text; toast(errText(err), true); }
+            };
+            const photo = body.querySelector('#lnmPhoto'), mic = body.querySelector('#lnmMic');
             body.querySelector('#lnmCall').onclick = () => media.call();
             photo.onchange = () => { const f = photo.files[0]; photo.value = ''; if (f) media.sendImage(f); };
             mic.onclick = () => media.record(mic);
-        } else {
-            body.querySelector('#lnmAgain').onclick = goHome;
-            [input, photo, mic, body.querySelector('#lnmSend')].forEach(el => { el.disabled = true; });
-        }
+        } else body.querySelector('#lnmAgain').onclick = goHome;
         body.querySelector('#lnmSaveAll').onclick = () => saveNote(messages);
         messages.forEach(renderMessage); setStatus(); media.paintCall();
     }
@@ -445,9 +464,31 @@
     }
     function show() { win.hidden = false; unread = 0; badge(); place(); }
     function hide() { stopCamera(); win.hidden = true; }
+    // Разрешение на микрофон — один раз при входе, чтобы голосовые и звонки работали сразу.
+    // Для галереи разрешения у сайтов нет: фото выбирает системное окно.
+    let micAsked = false;
+    async function askMic() {
+        if (micAsked || !navigator.mediaDevices) return; micAsked = true;
+        try {
+            const st = navigator.permissions && await navigator.permissions.query({ name: 'microphone' }).catch(() => null);
+            if (st && st.state !== 'prompt') return;
+            (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach(t => t.stop());
+        } catch { toast(T('msgNoMic', 'No access to the microphone.'), true); }
+    }
+    // на телефоне подгоняем высоту под видимую часть экрана, когда открыта клавиатура
+    function fitKeyboard() {
+        const v = window.visualViewport; if (!win || !v) return;
+        const keyboard = window.innerWidth < 600 && window.innerHeight - v.height * v.scale > 150;
+        win.style.height = keyboard ? v.height + 'px' : '';
+        if (keyboard) { win.style.top = v.offsetTop + 'px'; win.style.bottom = 'auto'; const log = body.querySelector('#lnmLog'); if (log) log.scrollTop = log.scrollHeight; }
+        else if (window.innerWidth < 600) win.style.top = win.style.bottom = '';
+        win.classList.toggle('lnm-kb', keyboard);
+    }
     async function open() {
+        askMic();
         try { await ensureLibs(); } catch (e) { toast(errText(e), true); return; }
-        if (!win) build();
+        if (!win) { build(); if (window.visualViewport) { visualViewport.addEventListener('resize', fitKeyboard); visualViewport.addEventListener('scroll', fitKeyboard); } }
+        if (ls.get('lnMsgInternet') === '1') findStun();
         show(); win.querySelector('#lnmClose').focus();
         // после перезапуска браузера открываем последний сохранённый чат
         if (state === 'idle' && !resumed) { resumed = true; const [last] = await store.list(); if (last && state === 'idle') await openSaved(last.fp); }
@@ -464,6 +505,7 @@
         group.parentNode.insertBefore(b, group);
     }
     window.lnMessenger = { open, hide };
+    setTimeout(() => (window.requestIdleCallback || setTimeout)(() => ensureLibs().catch(() => { /* повторим при открытии */ })), 3000);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectButton); else injectButton();
     setTimeout(injectButton, 1500); setTimeout(injectButton, 4000);
 })();

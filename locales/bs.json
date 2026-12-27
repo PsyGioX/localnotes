@@ -1400,5 +1400,7 @@
   "msgUnmute": "Uključi mikrofon",
   "msgCallNote": "Zvuk poziva štiti standardno šifriranje preglednika, ne postkvantno.",
   "msgStunSearch": "Tražim ispravan STUN server…",
-  "msgStunFail": "Nijedan STUN server nije odgovorio. Povezat će se samo uređaji u istoj mreži."
+  "msgStunFail": "Nijedan STUN server nije odgovorio. Povezat će se samo uređaji u istoj mreži.",
+  "msgClosedHint": "Veza je prekinuta. Za pisanje te slanje slika i glasovnih poruka povežite se ponovo.",
+  "msgRestoring": "Obnavljam vezu…"
 }

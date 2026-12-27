@@ -1398,5 +1398,7 @@
   "msgUnmute": "Turn microphone on",
   "msgCallNote": "Call audio is protected by the browser’s standard encryption, not post-quantum.",
   "msgStunSearch": "Looking for a working STUN server…",
-  "msgStunFail": "No STUN server answered. Only devices on the same network will connect."
+  "msgStunFail": "No STUN server answered. Only devices on the same network will connect.",
+  "msgClosedHint": "The connection is closed. To write, send pictures or voice messages, connect again.",
+  "msgRestoring": "Restoring the connection…"
 }

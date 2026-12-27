@@ -620,6 +620,12 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.28.0 — Messenger on phones
+- A closed chat now says so and offers to connect again, instead of silently disabled input, picture and microphone buttons
+- A short network drop no longer closes the chat (20 s to recover)
+- Faster: libraries preload, STUN server is chosen in advance, no waiting once the external address is known
+- Microphone permission is requested when the chat is first opened; the window stays above the on-screen keyboard
+
 ### v1.27.0 — Messenger: automatic STUN server selection
 - Internet mode tries STUN servers until one answers and remembers it; 253 servers in the list (up to 30 per attempt), no .ru domains
 - If none answers, the app says so and connects on the local network only

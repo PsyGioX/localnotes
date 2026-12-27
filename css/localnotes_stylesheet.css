@@ -5713,7 +5713,7 @@ html[data-theme] body #lnMsgBtn[data-unread]:not([data-unread=""])::after{conten
   html[data-theme] body div.btn_view_div:not(#_):not(#_) :is(button,#toggleViewButton,#pqShareBtn,#lnMsgBtn){flex:1 1 0!important;min-width:0!important;padding-left:1px!important;padding-right:1px!important;font-size:10px!important;letter-spacing:-.02em;word-break:normal!important;overflow-wrap:normal!important}
 }
 @media (min-width:600px){html[data-theme] body .lnm-win:not(.lnm-full) .lnm-head{cursor:move;touch-action:none;user-select:none}}
-/* 1.27.0 — messenger media and calls */
+/* 1.26.0 — messenger media and calls */
 html[data-theme] body .lnm-compose .lnm-tool:not(#_){width:44px;min-width:44px;padding:0;flex:0 0 auto;margin:0;text-transform:none}
 html[data-theme] body .lnm-compose textarea{flex:1;min-width:0}
 html[data-theme] body .lnm-compose .lnm-btn:disabled,html[data-theme] body .lnm-compose label:has(input:disabled){opacity:.45;pointer-events:none}
@@ -5727,6 +5727,9 @@ html[data-theme] body .lnm-callbar small{flex:1 1 100%;color:var(--ln-text-2);fo
 html[data-theme] body .lnm-saved{display:flex;flex-direction:column;gap:8px}
 html[data-theme] body .lnm-saved h3{margin:0}
 html[data-theme] body .lnm-callbar .lnm-btn:not(#_){flex:1 1 0;min-width:0;margin:0;white-space:normal;justify-content:center}
+html[data-theme] body .lnm-closed{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--ln-line-1)}
+html[data-theme] body .lnm-closed p{margin:0;font-size:13px;line-height:1.45;color:var(--ln-text-2);text-align:center}
+html[data-theme] body .lnm-win.lnm-kb .lnm-peer{display:none}
 
 /* ---- Dark text on every solid accent surface (generated) ---- */
 #app-preloader-bar:not(#_):not(#_), #app-preloader-bar:not(#_):not(#_) :is(i, span, svg, b, strong, small, kbd) { color: var(--ln-on-accent) !important; }
