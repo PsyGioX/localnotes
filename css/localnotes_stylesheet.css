@@ -5713,7 +5713,7 @@ html[data-theme] body #lnMsgBtn[data-unread]:not([data-unread=""])::after{conten
   html[data-theme] body div.btn_view_div:not(#_):not(#_) :is(button,#toggleViewButton,#pqShareBtn,#lnMsgBtn){flex:1 1 0!important;min-width:0!important;padding-left:1px!important;padding-right:1px!important;font-size:10px!important;letter-spacing:-.02em;word-break:normal!important;overflow-wrap:normal!important}
 }
 @media (min-width:600px){html[data-theme] body .lnm-win:not(.lnm-full) .lnm-head{cursor:move;touch-action:none;user-select:none}}
-/* 1.26.0 — messenger media and calls */
+/* 1.27.0 — messenger media and calls */
 html[data-theme] body .lnm-compose .lnm-tool:not(#_){width:44px;min-width:44px;padding:0;flex:0 0 auto;margin:0;text-transform:none}
 html[data-theme] body .lnm-compose textarea{flex:1;min-width:0}
 html[data-theme] body .lnm-compose .lnm-btn:disabled,html[data-theme] body .lnm-compose label:has(input:disabled){opacity:.45;pointer-events:none}

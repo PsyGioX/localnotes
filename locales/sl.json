@@ -1359,7 +1359,7 @@
   "msgInvite": "Ustvari povabilo",
   "msgJoin": "Sprejmi povabilo",
   "msgInternet": "Povezava prek interneta",
-  "msgInternetHint": "Izklopljeno: samo naprave v istem omrežju. Vklopljeno: Googlov strežnik STUN izve vaš naslov IP; sporočila ne potujejo prek njega. Nekatera omrežja neposredno povezavo vseeno blokirajo.",
+  "msgInternetHint": "Izklopljeno: samo naprave v istem omrežju. Vklopljeno: vaš naslov IP izvejo javni strežniki STUN (preizkusi se jih več, da se najde delujoč); sporočila ne gredo prek njih. Nekatera omrežja neposredno povezavo vseeno blokirajo.",
   "msgSafety": "Sporočila so šifrirana z ML-KEM-1024 + X25519 in podpisana z ML-DSA-87. Zgodovina ostane na tej napravi šifrirana, dokler ne končate klepeta. Nobena aplikacija ne zaščiti že okužene naprave, sogovornik pa lahko izve vaš naslov IP.",
   "msgStepScanInvite": "Skenirajte sogovornikovo povabilo",
   "msgStepShow": "1. Pokažite to kodo sogovorniku",
@@ -1400,5 +1400,7 @@
   "msgHangUp": "Odloži",
   "msgMute": "Izklopi mikrofon",
   "msgUnmute": "Vklopi mikrofon",
-  "msgCallNote": "Zvok klica varuje običajno šifriranje brskalnika, ne postkvantno."
+  "msgCallNote": "Zvok klica varuje običajno šifriranje brskalnika, ne postkvantno.",
+  "msgStunSearch": "Iščem delujoč strežnik STUN…",
+  "msgStunFail": "Noben strežnik STUN ni odgovoril. Povežejo se le naprave v istem omrežju."
 }

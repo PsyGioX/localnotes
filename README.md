@@ -620,6 +620,11 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.27.0 — Messenger: automatic STUN server selection
+- Internet mode tries STUN servers until one answers and remembers it; 253 servers in the list (up to 30 per attempt), no .ru domains
+- If none answers, the app says so and connects on the local network only
+- Privacy policy and in-app hint updated
+
 ### v1.26.0 — Messenger: history, pictures, voice and calls
 - Chat history is kept encrypted on the device after closing or restarting the browser, until you press "End chat"
 - Sending pictures (compressed, metadata removed), voice messages and voice calls (call audio uses standard browser encryption, not post-quantum)

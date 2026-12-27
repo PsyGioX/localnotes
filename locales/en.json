@@ -1355,7 +1355,7 @@
   "msgInvite": "Create an invitation",
   "msgJoin": "Accept an invitation",
   "msgInternet": "Connect over the internet",
-  "msgInternetHint": "Off: only devices on the same network. On: a Google STUN server learns your IP address; messages never pass through it. Some networks still block a direct link.",
+  "msgInternetHint": "Off: only devices on the same network. On: public STUN servers learn your IP address (several are tried to find a working one); messages never pass through them. Some networks still block a direct link.",
   "msgSafety": "Messages are encrypted with ML-KEM-1024 + X25519 and signed with ML-DSA-87. The history is kept encrypted on this device until you end the chat. No app can protect a device that is already infected, and your contact can see your IP address.",
   "msgStepScanInvite": "Scan your contact’s invitation",
   "msgStepShow": "1. Show this code to your contact",
@@ -1396,5 +1396,7 @@
   "msgHangUp": "Hang up",
   "msgMute": "Turn microphone off",
   "msgUnmute": "Turn microphone on",
-  "msgCallNote": "Call audio is protected by the browser’s standard encryption, not post-quantum."
+  "msgCallNote": "Call audio is protected by the browser’s standard encryption, not post-quantum.",
+  "msgStunSearch": "Looking for a working STUN server…",
+  "msgStunFail": "No STUN server answered. Only devices on the same network will connect."
 }

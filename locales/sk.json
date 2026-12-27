@@ -1359,7 +1359,7 @@
   "msgInvite": "Vytvoriť pozvánku",
   "msgJoin": "Prijať pozvánku",
   "msgInternet": "Spojenie cez internet",
-  "msgInternetHint": "Vypnuté: iba zariadenia v rovnakej sieti. Zapnuté: server STUN od Googlu zistí vašu IP adresu; správy cez neho neprechádzajú. Niektoré siete priame spojenie aj tak blokujú.",
+  "msgInternetHint": "Vypnuté: len zariadenia v tej istej sieti. Zapnuté: vašu IP adresu sa dozvedia verejné servery STUN (skúša sa ich niekoľko, aby sa našiel funkčný); správy cez ne neprechádzajú. Niektoré siete priame spojenie aj tak blokujú.",
   "msgSafety": "Správy sa šifrujú ML-KEM-1024 + X25519 a podpisujú ML-DSA-87. História zostáva v tomto zariadení zašifrovaná, kým chat neukončíte. Žiadna aplikácia neochráni už napadnuté zariadenie a protistrana môže zistiť vašu IP adresu.",
   "msgStepScanInvite": "Naskenujte pozvánku protistrany",
   "msgStepShow": "1. Ukážte tento kód protistrane",
@@ -1400,5 +1400,7 @@
   "msgHangUp": "Zavesiť",
   "msgMute": "Vypnúť mikrofón",
   "msgUnmute": "Zapnúť mikrofón",
-  "msgCallNote": "Zvuk hovoru chráni štandardné šifrovanie prehliadača, nie postkvantové."
+  "msgCallNote": "Zvuk hovoru chráni štandardné šifrovanie prehliadača, nie postkvantové.",
+  "msgStunSearch": "Hľadám funkčný server STUN…",
+  "msgStunFail": "Žiadny server STUN neodpovedal. Spoja sa len zariadenia v tej istej sieti."
 }

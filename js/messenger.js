@@ -1,11 +1,11 @@
 /*
  * Local Notes — окно квантово-безопасного мессенджера (прямое соединение, без сервера).
  * Copyright (c) 2026 PsyGioX. Licensed under the MIT License.
- * Протокол: js/msg-core.js. История чата живёт только в памяти; в заметки попадает то, что сохранил пользователь.
+ * Протокол: js/msg-core.js. История чата хранится зашифрованной до «Завершить чат».
  */
 (function () {
     'use strict';
-    const V = '1.26.0';
+    const V = '1.27.0';
     const T = (k, fb) => (window.t && window.t.has && window.t.has(k)) ? window.t(k) : fb;
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const load = src => new Promise((res, rej) => {
@@ -18,6 +18,7 @@
         if (!window.LNMsg) await load('/js/msg-core.js');
         if (typeof window.qrcode !== 'function') await load('/js/vendor/qrcode.js');
         if (!window.LNMsgMedia) await load('/js/msg-media.js');
+        if (!window.LNStun) await load('/js/stun.js');
     }
 
     let win = null, body = null, statusEl = null, media = null, resumed = false, isInitiator = false;
@@ -46,9 +47,20 @@
     })[e && e.message] || (e && e.message) || String(e);
 
     // ── соединение ───────────────────────────────────────────────────────────
-    function newPeerConnection() {
-        const online = ls.get('lnMsgInternet') === '1';
-        const p = new RTCPeerConnection({ iceServers: online ? [{ urls: 'stun:stun.l.google.com:19302' }] : [] });
+    // Режим «через интернет»: подбираем отвечающий STUN-сервер. null — пока искали, начали другое соединение.
+    let attempt = 0;
+    async function iceServers() {
+        const mine = attempt;
+        if (ls.get('lnMsgInternet') !== '1') return [];
+        setStatus(T('msgStunSearch', 'Looking for a working STUN server…'));
+        const found = await window.LNStun.pick();
+        if (mine !== attempt) return null;
+        setStatus();
+        if (!found) toast(T('msgStunFail', 'No STUN server answered. Only devices on the same network will connect.'), true);
+        return found ? [{ urls: found }] : [];
+    }
+    function newPeerConnection(servers) {
+        const p = new RTCPeerConnection({ iceServers: servers });
         p.onconnectionstatechange = () => { if (p === pc && (p.connectionState === 'failed' || p.connectionState === 'disconnected' || p.connectionState === 'closed')) lost(p.connectionState === 'failed'); };
         return p;
     }
@@ -88,7 +100,7 @@
         else if (failed) fatal(new Error(T('msgNoRoute', 'Could not connect. Put both devices on the same network, or turn on “Connect over the internet”.')));
     }
     function disconnect() {
-        clearTimeout(timer); stopCamera(); media && media.reset();
+        clearTimeout(timer); stopCamera(); media && media.reset(); attempt++;
         const c = channel, p = pc, s = session; channel = pc = session = null; peer = null; state = 'idle'; messages = []; draft = ''; unread = 0;
         try { c && c.close(); } catch { /* closed */ } try { p && p.close(); } catch { /* closed */ } s && s.destroy();
         badge(); setStatus();
@@ -96,7 +108,8 @@
 
     async function createInvite() {
         const me = await identity(), name = ls.get('lnMsgName');
-        disconnect(); const p = pc = newPeerConnection();
+        disconnect(); const servers = await iceServers(); if (!servers) return;
+        const p = pc = newPeerConnection(servers);
         const ch = p.createDataChannel('lnm', { ordered: true });
         await p.setLocalDescription(await p.createOffer()); await gathered(p);
         if (p !== pc) return;
@@ -112,7 +125,8 @@
     async function acceptInvite(text) {
         const o = window.LNMsg.parseCode(text, 'o');
         const me = await identity(), name = ls.get('lnMsgName');
-        disconnect(); const p = pc = newPeerConnection();
+        disconnect(); const servers = await iceServers(); if (!servers) return;
+        const p = pc = newPeerConnection(servers);
         let answer = '';
         p.ondatachannel = ev => wire(ev.channel, false, me, o.raw, answer, o);
         await p.setRemoteDescription({ type: 'offer', sdp: window.LNMsg.toSdp(o) });
@@ -210,7 +224,7 @@
             <button type="button" class="lnm-btn lnm-primary" id="lnmInvite"><i class="bi bi-qr-code"></i> ${esc(T('msgInvite', 'Create an invitation'))}</button>
             <button type="button" class="lnm-btn" id="lnmJoin"><i class="bi bi-qr-code-scan"></i> ${esc(T('msgJoin', 'Accept an invitation'))}</button>
             <div id="lnmSavedList" class="lnm-saved" hidden><h3>${esc(T('msgSaved', 'Saved chats'))}</h3></div>
-            <label class="lnm-check"><input type="checkbox" id="lnmNet"${ls.get('lnMsgInternet') === '1' ? ' checked' : ''}><span><b>${esc(T('msgInternet', 'Connect over the internet'))}</b>${esc(T('msgInternetHint', 'Off: only devices on the same network. On: a Google STUN server learns your IP address; messages never pass through it. Some networks still block a direct link.'))}</span></label>
+            <label class="lnm-check"><input type="checkbox" id="lnmNet"${ls.get('lnMsgInternet') === '1' ? ' checked' : ''}><span><b>${esc(T('msgInternet', 'Connect over the internet'))}</b>${esc(T('msgInternetHint', 'Off: only devices on the same network. On: public STUN servers learn your IP address (several are tried to find a working one); messages never pass through them. Some networks still block a direct link.'))}</span></label>
             <p class="lnm-note"><i class="bi bi-shield-lock"></i> ${esc(T('msgSafety', 'Encrypted with ML-KEM-1024 + X25519 and signed with ML-DSA-87. History is not kept: save what matters to a note. No app can protect a device that is already infected, and your contact sees your IP address.'))}</p>
         </div>`;
         body.querySelector('#lnmName').oninput = e => ls.set('lnMsgName', e.target.value.trim());

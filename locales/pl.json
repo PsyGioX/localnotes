@@ -1359,7 +1359,7 @@
   "msgInvite": "Utwórz zaproszenie",
   "msgJoin": "Przyjmij zaproszenie",
   "msgInternet": "Połączenie przez internet",
-  "msgInternetHint": "Wyłączone: tylko urządzenia w tej samej sieci. Włączone: serwer STUN Google pozna twój adres IP; wiadomości przez niego nie przechodzą. Niektóre sieci i tak blokują połączenie bezpośrednie.",
+  "msgInternetHint": "Wyłączone: tylko urządzenia w tej samej sieci. Włączone: twój adres IP poznają publiczne serwery STUN (sprawdzanych jest kilka, by znaleźć działający); wiadomości przez nie nie przechodzą. Niektóre sieci i tak blokują połączenie bezpośrednie.",
   "msgSafety": "Wiadomości są szyfrowane ML-KEM-1024 + X25519 i podpisywane ML-DSA-87. Historia jest przechowywana na tym urządzeniu w postaci zaszyfrowanej, dopóki nie zakończysz czatu. Żadna aplikacja nie ochroni już zainfekowanego urządzenia, a rozmówca może poznać twój adres IP.",
   "msgStepScanInvite": "Zeskanuj zaproszenie rozmówcy",
   "msgStepShow": "1. Pokaż ten kod rozmówcy",
@@ -1400,5 +1400,7 @@
   "msgHangUp": "Rozłącz",
   "msgMute": "Wyłącz mikrofon",
   "msgUnmute": "Włącz mikrofon",
-  "msgCallNote": "Dźwięk rozmowy chroni standardowe szyfrowanie przeglądarki, nie postkwantowe."
+  "msgCallNote": "Dźwięk rozmowy chroni standardowe szyfrowanie przeglądarki, nie postkwantowe.",
+  "msgStunSearch": "Szukam działającego serwera STUN…",
+  "msgStunFail": "Żaden serwer STUN nie odpowiedział. Połączą się tylko urządzenia w tej samej sieci."
 }
