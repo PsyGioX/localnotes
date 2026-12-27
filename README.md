@@ -620,6 +620,16 @@ Click the install icon in Chrome/Edge address bar and confirm.
 
 ## 🆕 Changelog
 
+### v1.29.1 — Messenger layout
+- Fixed stuck-together fields in the relay server settings; the confirm button on the reply screen now sits under "Back"
+- Messages appear at the top and no longer cover buttons or each other
+
+### v1.29.0 — Messenger: connecting over the internet
+- Fixed: the accepting side gave up about 18 seconds after showing the reply code and reported "same network"
+- Over the internet without a relay, the accepting side presses "My contact has pasted the code" so both devices start at the same moment
+- Optional TURN relay server (your own account), relay-only mode that hides your IP from the contact, and a network check
+- External and relay addresses are no longer pushed out of the code by local IPv6 addresses
+
 ### v1.28.0 — Messenger on phones
 - A closed chat now says so and offers to connect again, instead of silently disabled input, picture and microphone buttons
 - A short network drop no longer closes the chat (20 s to recover)

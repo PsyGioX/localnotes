@@ -32,10 +32,9 @@
     // ── компактный код приглашения/ответа вместо полного SDP ─────────────────
     function sdpParts(sdp) {
         const one = re => { const m = sdp.match(re); if (!m) throw new Error('bad sdp'); return m[1].trim(); };
-        const cands = [];
-        for (const m of sdp.matchAll(/^a=candidate:(\S+) 1 (udp) (\d+) (\S+) (\d+) typ (host|srflx)/gmi)) {
-            if (cands.length < 8) cands.push([m[4], +m[5], m[6] === 'host' ? 0 : 1]);
-        }
+        const TYPES = { host: 0, srflx: 1, relay: 2 }, found = [];
+        for (const m of sdp.matchAll(/^a=candidate:\S+ 1 udp \d+ (\S+) (\d+) typ (host|srflx|relay)/gmi)) found.push([m[1], +m[2], TYPES[m[3].toLowerCase()]]);
+        const cands = found.sort((a, b) => b[2] - a[2]).slice(0, 8);   // relay и внешний адрес не должны вытесняться локальными
         return {
             u: one(/^a=ice-ufrag:(.*)$/m), p: one(/^a=ice-pwd:(.*)$/m),
             f: b64(Uint8Array.from(one(/^a=fingerprint:sha-256 (.*)$/mi).split(':'), h => parseInt(h, 16))), c: cands
@@ -64,7 +63,7 @@
             'm=application 9 UDP/DTLS/SCTP webrtc-datachannel', 'c=IN IP4 0.0.0.0',
             'a=ice-ufrag:' + o.u, 'a=ice-pwd:' + o.p, 'a=fingerprint:sha-256 ' + fp,
             'a=setup:' + (o.t === 'o' ? 'actpass' : 'active'), 'a=mid:0', 'a=sctp-port:5000', 'a=max-message-size:262144'];
-        o.c.forEach((c, i) => lines.push(`a=candidate:${i + 1} 1 udp ${(c[2] ? 1694498815 : 2122260223) - i} ${c[0]} ${c[1]} typ ${c[2] ? 'srflx raddr 0.0.0.0 rport 0' : 'host'}`));
+        o.c.forEach((c, i) => lines.push(`a=candidate:${i + 1} 1 udp ${[2122260223, 1694498815, 41885439][c[2] === 2 ? 2 : c[2] ? 1 : 0] - i} ${c[0]} ${c[1]} typ ${c[2] === 2 ? 'relay raddr 0.0.0.0 rport 0' : c[2] ? 'srflx raddr 0.0.0.0 rport 0' : 'host'}`));
         return lines.join('\r\n') + '\r\n';
     }
 

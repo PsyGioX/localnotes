@@ -5,7 +5,7 @@
  */
 (function () {
     'use strict';
-    const V = '1.28.0';
+    const V = '1.29.1';
     const T = (k, fb) => (window.t && window.t.has && window.t.has(k)) ? window.t(k) : fb;
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const load = src => new Promise((res, rej) => {
@@ -32,7 +32,10 @@
     function toast(msg, warn) {
         const el = document.createElement('div');
         el.className = 'lnm-toast' + (warn ? ' lnm-toast-warn' : ''); el.textContent = msg; el.setAttribute('role', 'status');
-        document.body.appendChild(el); setTimeout(() => el.remove(), 3200);
+        // общая колонка сверху: сообщения не налезают друг на друга и не закрывают кнопки внизу
+        let box = document.querySelector('.lnm-toasts');
+        if (!box) { box = document.createElement('div'); box.className = 'lnm-toasts'; document.body.appendChild(box); }
+        box.appendChild(el); setTimeout(() => el.remove(), 3500);
     }
     async function identity() {
         const db = window.notesDB;
@@ -61,23 +64,41 @@
         return stun;
     }
     async function iceServers() {
-        const mine = attempt;
-        if (ls.get('lnMsgInternet') !== '1') return [];
+        const mine = attempt, turn = await loadTurn(), relay = turnServers(turn);
+        if (mine !== attempt) return null;
+        if (ls.get('lnMsgInternet') !== '1') return { iceServers: [] };
         setStatus(T('msgStunSearch', 'Looking for a working STUN server…'));
         const found = await findStun();
         if (mine !== attempt) return null;
         setStatus();
-        if (!found) toast(T('msgStunFail', 'No STUN server answered. Only devices on the same network will connect.'), true);
-        return found ? [{ urls: found }] : [];
+        if (!found && !relay.length) toast(T('msgStunFail', 'No STUN server answered. Only devices on the same network will connect.'), true);
+        // даже если проверка не уложилась во время, основные серверы всё равно пробуем
+        const stunList = found ? [found] : window.LNStun.fallback();
+        const config = { iceServers: [...stunList.map(u => ({ urls: u })), ...relay] };
+        if (relay.length && turn.only) config.iceTransportPolicy = 'relay';
+        return config;
     }
-    function newPeerConnection(servers) {
-        const p = new RTCPeerConnection({ iceServers: servers });
+    // TURN-ретранслятор пользователя: нужен, когда сети не дают соединиться напрямую
+    async function loadTurn() {
+        try { const d = db(); return (d && await d.getEncryptedSetting('lnMsgTurn')) || {}; } catch { return {}; }
+    }
+    function turnServers(t) {
+        const urls = String((t && t.url) || '').split(/[\s,]+/).filter(Boolean)
+            .map(u => /^turns?:/i.test(u) ? u : 'turn:' + u).filter(u => /^turns?:[a-z0-9.\-\[\]:]+(\?transport=(udp|tcp))?$/i.test(u));
+        return urls.length && t.user && t.pass ? [{ urls, username: t.user, credential: t.pass }] : [];
+    }
+    function newPeerConnection(config) {
+        let p;
+        try { p = new RTCPeerConnection(config); }
+        catch (e) { toast(T('msgTurnBad', 'Check the TURN server settings.'), true); p = new RTCPeerConnection({ iceServers: [] }); }
         let grace = 0;
         p.onconnectionstatechange = () => {
             if (p !== pc) return;
             const c = p.connectionState;
             clearTimeout(grace);
-            if (c === 'failed' || c === 'closed') lost(c === 'failed');
+            // пока коды ещё передаются, «failed» не приговор: вторая сторона может начать позже
+            if (c === 'failed' && state !== 'chat') setStatus(T('msgStillTrying', 'Not connected yet, still waiting…'));
+            else if (c === 'failed' || c === 'closed') lost(c === 'failed');
             // телефон на секунду теряет сеть или сворачивает вкладку — даём связи восстановиться
             else if (c === 'disconnected') { setStatus(T('msgRestoring', 'Restoring the connection…')); grace = setTimeout(() => { if (p === pc && p.connectionState !== 'connected') lost(false); }, 20000); }
             else if (c === 'connected') setStatus();
@@ -118,7 +139,7 @@
     function fatal(e) { disconnect(); viewHome(); toast(errText(e), true); }
     function lost(failed) {
         if (state === 'chat') { state = 'ended'; media.reset(); if (body && body.querySelector('#lnmLog')) viewChat(); else setStatus(); }
-        else if (failed) fatal(new Error(T('msgNoRoute', 'Could not connect. Put both devices on the same network, or turn on “Connect over the internet”.')));
+        else if (failed) fatal(new Error(T('msgNoRoute', 'Could not connect. Turn on “Connect over the internet” on both devices. Some mobile networks also need a TURN server (see settings).')));
     }
     function disconnect() {
         clearTimeout(timer); stopCamera(); media && media.reset(); attempt++;
@@ -129,8 +150,8 @@
 
     async function createInvite() {
         const me = await identity(), name = ls.get('lnMsgName');
-        disconnect(); const servers = await iceServers(); if (!servers) return;
-        const p = pc = newPeerConnection(servers);
+        disconnect(); const config = await iceServers(); if (!config) return;
+        const p = pc = newPeerConnection(config);
         const ch = p.createDataChannel('lnm', { ordered: true });
         await p.setLocalDescription(await p.createOffer()); await gathered(p);
         if (p !== pc) return;
@@ -140,25 +161,48 @@
             if (p !== pc || p.signalingState !== 'have-local-offer') return;
             wire(ch, true, me, offer, a.raw, a);
             await p.setRemoteDescription({ type: 'answer', sdp: window.LNMsg.toSdp(a) });
-            stopCamera(); waitFor();
+            stopCamera(); waitFor(180000);
+            if (ls.get('lnMsgInternet') === '1') toast(T('msgTellPeer', 'Now ask your contact to press “My contact has pasted the code”.'));
         });
     }
     async function acceptInvite(text) {
         const o = window.LNMsg.parseCode(text, 'o');
         const me = await identity(), name = ls.get('lnMsgName');
-        disconnect(); const servers = await iceServers(); if (!servers) return;
-        const p = pc = newPeerConnection(servers);
+        const overInternet = o.c.some(c => c[2]);   // в приглашении есть внешний адрес или ретранслятор
+        if (overInternet && ls.get('lnMsgInternet') !== '1') {
+            if (!window.confirm(T('msgEnableNet', 'This invitation is for a connection over the internet. Turn this mode on? STUN servers will see your IP address.'))) return;
+            ls.set('lnMsgInternet', '1');
+        }
+        disconnect(); const config = await iceServers(); if (!config) return;
+        const p = pc = newPeerConnection(config);
         let answer = '';
         p.ondatachannel = ev => wire(ev.channel, false, me, o.raw, answer, o);
-        await p.setRemoteDescription({ type: 'offer', sdp: window.LNMsg.toSdp(o) });
+        // Без ретранслятора адреса собеседника проверяются по кнопке, когда он уже вставил ответ:
+        // только так оба телефона «стучатся» друг к другу одновременно и NAT пропускает пакеты.
+        const hold = overInternet && !turnServers(await loadTurn()).length;
+        await p.setRemoteDescription({ type: 'offer', sdp: window.LNMsg.toSdp(hold ? Object.assign({}, o, { c: [] }) : o) });
         await p.setLocalDescription(await p.createAnswer()); await gathered(p);
         if (p !== pc) return;
         answer = await window.LNMsg.makeCode('a', p.localDescription.sdp, window.LNPQ.publicText(me), name);
-        state = 'answering'; viewAnswer(answer);
+        state = 'answering'; viewAnswer(answer); waitFor(600000);
+        if (hold) holdUntilPasted(p, window.LNMsg.toSdp(o).match(/^a=candidate.*$/gm) || []);
     }
-    function waitFor() {
+    function holdUntilPasted(p, lines) {
+        const box = document.createElement('div'); box.className = 'lnm-hold';
+        const hint = document.createElement('p'); hint.textContent = T('msgPeerPastedHint', 'Send the reply code. When your contact has pasted it, press the button right away.');
+        const b = document.createElement('button'); b.type = 'button'; b.id = 'lnmPasted'; b.className = 'lnm-btn lnm-primary';
+        b.textContent = T('msgPeerPasted', 'My contact has pasted the code');
+        b.onclick = async () => {
+            if (p !== pc) return;
+            b.disabled = true; setStatus(T('msgConnecting', 'Connecting…')); waitFor(60000);
+            for (const line of lines) { try { await p.addIceCandidate({ candidate: line.slice(2).trim(), sdpMid: '0', sdpMLineIndex: 0 }); } catch { /* unusable address */ } }
+        };
+        const auto = body.querySelector('.lnm-pad .lnm-note'); if (auto) auto.remove();   // «откроется сам» здесь неверно
+        box.append(hint, b); body.querySelector('#lnmBack').after(box);   // сразу под «Назад», до кода
+    }
+    function waitFor(ms) {
         setStatus(T('msgConnecting', 'Connecting…'));
-        clearTimeout(timer); timer = setTimeout(() => { if (state !== 'chat') lost(true); }, 30000);
+        clearTimeout(timer); timer = setTimeout(() => { if (state !== 'chat') lost(true); }, ms);
     }
 
     // ── QR ───────────────────────────────────────────────────────────────────
@@ -246,12 +290,22 @@
             <button type="button" class="lnm-btn" id="lnmJoin"><i class="bi bi-qr-code-scan"></i> ${esc(T('msgJoin', 'Accept an invitation'))}</button>
             <div id="lnmSavedList" class="lnm-saved" hidden><h3>${esc(T('msgSaved', 'Saved chats'))}</h3></div>
             <label class="lnm-check"><input type="checkbox" id="lnmNet"${ls.get('lnMsgInternet') === '1' ? ' checked' : ''}><span><b>${esc(T('msgInternet', 'Connect over the internet'))}</b>${esc(T('msgInternetHint', 'Off: only devices on the same network. On: public STUN servers learn your IP address (several are tried to find a working one); messages never pass through them. Some networks still block a direct link.'))}</span></label>
+            <details class="lnm-adv"><summary><i class="bi bi-hdd-network"></i> ${esc(T('msgTurnTitle', 'Relay server (TURN) and network check'))}</summary><div class="lnm-adv-body">
+              <p>${esc(T('msgTurnHint', 'Needed when mobile networks do not allow a direct link. A free account at metered.ca (Open Relay) or Cloudflare gives an address, a login and a password. The relay sees IP addresses and encrypted data only.'))}</p>
+              <input id="lnmTurnUrl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="turn:host:3478" aria-label="${esc(T('msgTurnUrl', 'TURN server address'))}">
+              <input id="lnmTurnUser" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(T('msgTurnUser', 'Login'))}" aria-label="${esc(T('msgTurnUser', 'Login'))}">
+              <input id="lnmTurnPass" type="password" autocomplete="off" placeholder="${esc(T('msgTurnPass', 'Password'))}" aria-label="${esc(T('msgTurnPass', 'Password'))}">
+              <label class="lnm-check"><input type="checkbox" id="lnmRelayOnly"><span><b>${esc(T('msgRelayOnly', 'Only through the relay (hides your IP address from the contact)'))}</b></span></label>
+              <button type="button" class="lnm-btn" id="lnmCheck"><i class="bi bi-activity"></i> ${esc(T('msgCheckNet', 'Check the network'))}</button>
+              <p id="lnmCheckOut" role="status"></p>
+            </div></details>
             <p class="lnm-note"><i class="bi bi-shield-lock"></i> ${esc(T('msgSafety', 'Encrypted with ML-KEM-1024 + X25519 and signed with ML-DSA-87. History is not kept: save what matters to a note. No app can protect a device that is already infected, and your contact sees your IP address.'))}</p>
         </div>`;
         body.querySelector('#lnmName').oninput = e => ls.set('lnMsgName', e.target.value.trim());
         body.querySelector('#lnmNet').onchange = e => { ls.set('lnMsgInternet', e.target.checked ? '1' : ''); if (e.target.checked) findStun(); }
         body.querySelector('#lnmInvite').onclick = async e => { const b = e.currentTarget; b.disabled = true; try { await createInvite(); } catch (err) { b.disabled = false; toast(errText(err), true); } };
         body.querySelector('#lnmJoin').onclick = viewJoin;
+        bindTurn();
         const box = body.querySelector('#lnmSavedList');
         store.list().then(chats => {
             if (!box.isConnected || !chats.length) return;
@@ -262,6 +316,25 @@
                 box.appendChild(b);
             }
         });
+    }
+    function bindTurn() {
+        const $ = id => body.querySelector(id), url = $('#lnmTurnUrl'), user = $('#lnmTurnUser'), pass = $('#lnmTurnPass'), only = $('#lnmRelayOnly'), out = $('#lnmCheckOut');
+        const read = () => ({ url: url.value.trim(), user: user.value.trim(), pass: pass.value, only: only.checked });
+        const save = () => { const d = db(); if (d) d.saveEncryptedSetting('lnMsgTurn', read()).catch(e => toast(errText(e), true)); };
+        loadTurn().then(t => { if (!url.isConnected) return; url.value = t.url || ''; user.value = t.user || ''; pass.value = t.pass || ''; only.checked = !!t.only; });
+        [url, user, pass, only].forEach(el => { el.onchange = save; });
+        $('#lnmCheck').onclick = async e => {
+            const b = e.currentTarget; b.disabled = true; out.textContent = T('msgChecking', 'Checking…');
+            try {
+                const relay = turnServers(read()), r = await window.LNStun.diagnose(relay), lines = [];
+                if (!r.srflx) lines.push(T('msgNetBlocked', 'This network does not let you learn the external address: a direct link over the internet will not work.'));
+                else if (r.symmetric) lines.push(T('msgNetSym', 'This network changes ports for every address: a TURN server is most likely needed.'));
+                else lines.push(T('msgNetOk', 'A direct link should work from this network. The other network matters too.'));
+                if (relay.length) lines.push(r.relay ? T('msgNetRelayOk', 'The TURN server works.') : T('msgNetRelayFail', 'The TURN server did not answer: check the address, login and password.'));
+                out.textContent = lines.join(' ');
+            } catch (err) { out.textContent = errText(err); }
+            b.disabled = false;
+        };
     }
     async function openSaved(fp) {
         const chat = await store.load(fp); if (!chat) return;

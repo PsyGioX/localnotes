@@ -24,7 +24,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
     <link rel="manifest" href="/manifest.json">
     <script src="/js/doc-theme.js"></script>
-    <link rel="stylesheet" href="/css/localnotes_stylesheet_docs.css?v=1.28.0">
+    <link rel="stylesheet" href="/css/localnotes_stylesheet_docs.css?v=1.29.1">
     <title>Politika zasebnosti — Local Notes</title>
 </head>
 <body>
@@ -86,7 +86,7 @@
                 Med načinoma lahko ročno preklapljate z omrežnim stikalom v nogi Aplikacije. Izbrani način se shrani v localStorage brskalnika.</p>
 
                 <p class="text_p"><b>12. Sporočilnik, kamera in mikrofon</b><br>
-                Sporočilnik poveže dve napravi neposredno (WebRTC); nimamo strežnika za sporočila in vaših sporočil ne prejemamo. Besedilo, slike in glasovna sporočila so šifrirani s postkvantnimi algoritmi. Glasovne klice varuje običajno šifriranje brskalnika (DTLS-SRTP), ki ni postkvantno. Pri neposredni povezavi lahko sogovornik izve vaš naslov IP. Če vklopite spletni način (privzeto izklopljen), vaš naslov IP vidijo tudi javni strežniki STUN tretjih oseb; aplikacija jih preizkusi več, da najde delujočega. Aplikacija naslovov IP ne shranjuje in ne prikazuje. Kamera se uporablja samo za branje kode QR, mikrofon pa samo za glasovna sporočila, klice in narekovanje, vedno po dovoljenju brskalnika. Zgodovina klepeta je na vaši napravi shranjena šifrirana, dokler klepeta ne končate; sogovornik hrani svojo kopijo. Slike se pred pošiljanjem stisnejo, s čimer se odstranijo tudi metapodatki fotografij.</p>
+                Sporočilnik poveže dve napravi neposredno (WebRTC); nimamo strežnika za sporočila in vaših sporočil ne prejemamo. Besedilo, slike in glasovna sporočila so šifrirani s postkvantnimi algoritmi. Glasovne klice varuje običajno šifriranje brskalnika (DTLS-SRTP); novejši brskalniki dodajajo postkvantno izmenjavo ključev, česar aplikacija ne more preveriti. Če vnesete svoj strežnik TURN, ta vidi naslove IP in šifriran promet, ne pa vsebine; njegove nastavitve so na napravi shranjene šifrirano. Pri neposredni povezavi lahko sogovornik izve vaš naslov IP. Če vklopite spletni način (privzeto izklopljen), vaš naslov IP vidijo tudi javni strežniki STUN tretjih oseb; aplikacija jih preizkusi več, da najde delujočega. Aplikacija naslovov IP ne shranjuje in ne prikazuje. Kamera se uporablja samo za branje kode QR, mikrofon pa samo za glasovna sporočila, klice in narekovanje, vedno po dovoljenju brskalnika. Zgodovina klepeta je na vaši napravi shranjena šifrirana, dokler klepeta ne končate; sogovornik hrani svojo kopijo. Slike se pred pošiljanjem stisnejo, s čimer se odstranijo tudi metapodatki fotografij.</p>
 
                 <p class="text_p"><b>13. Kontakt</b><br>
                 Za vprašanja v zvezi z osebnimi podatki: psygioxmail@gmail.com</p>

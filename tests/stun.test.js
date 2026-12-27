@@ -25,3 +25,8 @@ const only = good => s => s === good ? Promise.resolve(s) : Promise.reject(new E
     assert.strictEqual(await stun.pick({ check: () => Promise.reject(new Error('dead')), storage: mem() }), null);
     console.log('ALL PASSED');
 })().catch(e => { console.error('FAILED', e); process.exit(1); });
+
+const s = (ip, port) => `candidate:1 1 udp 1 ${ip} ${port} typ srflx raddr 0.0.0.0 rport 0`;
+assert.strictEqual(stun.summarize([s('1.2.3.4', 1000), s('1.2.3.4', 2000)]).symmetric, true);
+assert.strictEqual(stun.summarize([s('1.2.3.4', 1000)]).symmetric, false);
+assert.strictEqual(stun.summarize([]).srflx, false);

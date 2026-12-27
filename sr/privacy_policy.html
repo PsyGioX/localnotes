@@ -24,7 +24,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
     <link rel="manifest" href="/manifest.json">
     <script src="/js/doc-theme.js"></script>
-    <link rel="stylesheet" href="/css/localnotes_stylesheet_docs.css?v=1.28.0">
+    <link rel="stylesheet" href="/css/localnotes_stylesheet_docs.css?v=1.29.1">
     <title>Politika privatnosti — Local Notes</title>
 </head>
 <body>
@@ -86,7 +86,7 @@
                 Između režima možete ručno prebacivati pomoću mrežnog prekidača u podnožju Aplikacije. Odabrani režim se čuva u localStorage pregledača.</p>
 
                 <p class="text_p"><b>12. Mesindžer, kamera i mikrofon</b><br>
-                Mesindžer povezuje dva uređaja direktno (WebRTC); nemamo server za poruke i ne primamo vaše poruke. Tekst, slike i glasovne poruke šifruju se postkvantnim algoritmima. Glasovne pozive štiti standardno šifrovanje pregledača (DTLS-SRTP), koje nije postkvantno. Kod direktne veze sagovornik može saznati vašu IP adresu. Ako uključite internet režim (podrazumevano isključen), vašu IP adresu vide i javni STUN serveri trećih strana; aplikacija isprobava nekoliko njih da bi našla ispravan. Aplikacija ne čuva niti prikazuje IP adrese. Kamera se koristi samo za skeniranje QR koda, a mikrofon samo za glasovne poruke, pozive i diktiranje, uvek posle dozvole pregledača. Istorija ćaskanja čuva se na vašem uređaju šifrovana dok ne završite ćaskanje; sagovornik ima svoju kopiju. Slike se pre slanja smanjuju, čime se uklanjaju i metapodaci fotografija.</p>
+                Mesindžer povezuje dva uređaja direktno (WebRTC); nemamo server za poruke i ne primamo vaše poruke. Tekst, slike i glasovne poruke šifruju se postkvantnim algoritmima. Glasovne pozive štiti standardno šifrovanje pregledača (DTLS-SRTP); noviji pregledači dodaju postkvantnu razmenu ključeva, što aplikacija ne može da proveri. Ako unesete sopstveni TURN server, on vidi IP adrese i šifrovan saobraćaj, ali ne i sadržaj; njegova podešavanja čuvaju se na uređaju šifrovana. Kod direktne veze sagovornik može saznati vašu IP adresu. Ako uključite internet režim (podrazumevano isključen), vašu IP adresu vide i javni STUN serveri trećih strana; aplikacija isprobava nekoliko njih da bi našla ispravan. Aplikacija ne čuva niti prikazuje IP adrese. Kamera se koristi samo za skeniranje QR koda, a mikrofon samo za glasovne poruke, pozive i diktiranje, uvek posle dozvole pregledača. Istorija ćaskanja čuva se na vašem uređaju šifrovana dok ne završite ćaskanje; sagovornik ima svoju kopiju. Slike se pre slanja smanjuju, čime se uklanjaju i metapodaci fotografija.</p>
 
                 <p class="text_p"><b>13. Kontakt</b><br>
                 U pitanjima vezanim za lične podatke: psygioxmail@gmail.com</p>

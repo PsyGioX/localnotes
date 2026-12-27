@@ -24,7 +24,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
     <link rel="manifest" href="/manifest.json">
     <script src="/js/doc-theme.js"></script>
-    <link rel="stylesheet" href="/css/localnotes_stylesheet_docs.css?v=1.28.0">
+    <link rel="stylesheet" href="/css/localnotes_stylesheet_docs.css?v=1.29.1">
     <title>Zásady ochrany osobních údajů — Local Notes</title>
 </head>
 <body>
@@ -86,7 +86,7 @@
                 Mezi režimy lze ručně přepínat pomocí přepínače sítě v zápatí Aplikace. Vybraný režim je uložen v localStorage prohlížeče.</p>
 
                 <p class="text_p"><b>12. Messenger, kamera a mikrofon</b><br>
-                Messenger spojuje dvě zařízení přímo (WebRTC); neprovozujeme server zpráv a vaše zprávy nedostáváme. Text, obrázky a hlasové zprávy se šifrují postkvantovými algoritmy. Hlasové hovory chrání standardní šifrování prohlížeče (DTLS-SRTP), které není postkvantové. Při přímém spojení může protějšek zjistit vaši IP adresu. Zapnete-li internetový režim (ve výchozím stavu vypnutý), vidí vaši IP adresu také veřejné servery STUN třetích stran; aplikace jich vyzkouší několik, aby našla funkční. Aplikace IP adresy neukládá ani nezobrazuje. Kamera slouží jen ke skenování QR kódu a mikrofon jen k hlasovým zprávám, hovorům a diktování, vždy po povolení v prohlížeči. Historie chatu je v zařízení uložena zašifrovaná, dokud chat neukončíte; protějšek má vlastní kopii. Obrázky se před odesláním zmenšují, čímž se odstraní i metadata fotografií.</p>
+                Messenger spojuje dvě zařízení přímo (WebRTC); neprovozujeme server zpráv a vaše zprávy nedostáváme. Text, obrázky a hlasové zprávy se šifrují postkvantovými algoritmy. Hlasové hovory chrání standardní šifrování prohlížeče (DTLS-SRTP); novější prohlížeče přidávají postkvantovou výměnu klíčů, což aplikace nemůže ověřit. Zadáte-li vlastní server TURN, vidí IP adresy a zašifrovaný provoz, ale ne obsah; jeho nastavení se v zařízení ukládá zašifrované. Při přímém spojení může protějšek zjistit vaši IP adresu. Zapnete-li internetový režim (ve výchozím stavu vypnutý), vidí vaši IP adresu také veřejné servery STUN třetích stran; aplikace jich vyzkouší několik, aby našla funkční. Aplikace IP adresy neukládá ani nezobrazuje. Kamera slouží jen ke skenování QR kódu a mikrofon jen k hlasovým zprávám, hovorům a diktování, vždy po povolení v prohlížeči. Historie chatu je v zařízení uložena zašifrovaná, dokud chat neukončíte; protějšek má vlastní kopii. Obrázky se před odesláním zmenšují, čímž se odstraní i metadata fotografií.</p>
 
                 <p class="text_p"><b>13. Kontakt</b><br>
                 V záležitostech týkajících se osobních údajů: psygioxmail@gmail.com</p>

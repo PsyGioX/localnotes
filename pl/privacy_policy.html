@@ -24,7 +24,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
     <link rel="manifest" href="/manifest.json">
     <script src="/js/doc-theme.js"></script>
-    <link rel="stylesheet" href="/css/localnotes_stylesheet_docs.css?v=1.28.0">
+    <link rel="stylesheet" href="/css/localnotes_stylesheet_docs.css?v=1.29.1">
     <title>Polityka prywatności — Local Notes</title>
 </head>
 <body>
@@ -86,7 +86,7 @@
                 Możesz ręcznie przełączać się między trybami za pomocą przełącznika sieci w stopce Aplikacji. Wybrany tryb jest zapisywany w localStorage przeglądarki.</p>
 
                 <p class="text_p"><b>12. Komunikator, aparat i mikrofon</b><br>
-                Komunikator łączy dwa urządzenia bezpośrednio (WebRTC); nie mamy serwera wiadomości i nie otrzymujemy twoich wiadomości. Tekst, obrazy i wiadomości głosowe są szyfrowane algorytmami postkwantowymi. Rozmowy głosowe chroni standardowe szyfrowanie przeglądarki (DTLS-SRTP), które nie jest postkwantowe. Przy bezpośrednim połączeniu rozmówca może poznać twój adres IP. Po włączeniu trybu internetowego (domyślnie wyłączony) twój adres IP widzą także publiczne serwery STUN innych podmiotów; aplikacja sprawdza kilka z nich, by znaleźć działający. Aplikacja nie zapisuje ani nie pokazuje adresów IP. Aparat służy tylko do skanowania kodu QR, a mikrofon tylko do wiadomości głosowych, rozmów i dyktowania, zawsze po zgodzie w przeglądarce. Historia czatu jest przechowywana na urządzeniu w postaci zaszyfrowanej, dopóki nie zakończysz czatu; rozmówca ma własną kopię. Obrazy są kompresowane przed wysłaniem, co usuwa też metadane zdjęć.</p>
+                Komunikator łączy dwa urządzenia bezpośrednio (WebRTC); nie mamy serwera wiadomości i nie otrzymujemy twoich wiadomości. Tekst, obrazy i wiadomości głosowe są szyfrowane algorytmami postkwantowymi. Rozmowy głosowe chroni standardowe szyfrowanie przeglądarki (DTLS-SRTP); nowe przeglądarki dodają postkwantową wymianę kluczy, czego aplikacja nie może sprawdzić. Jeśli podasz własny przekaźnik TURN, widzi on adresy IP i zaszyfrowany ruch, lecz nie treść; jego ustawienia są przechowywane na urządzeniu w postaci zaszyfrowanej. Przy bezpośrednim połączeniu rozmówca może poznać twój adres IP. Po włączeniu trybu internetowego (domyślnie wyłączony) twój adres IP widzą także publiczne serwery STUN innych podmiotów; aplikacja sprawdza kilka z nich, by znaleźć działający. Aplikacja nie zapisuje ani nie pokazuje adresów IP. Aparat służy tylko do skanowania kodu QR, a mikrofon tylko do wiadomości głosowych, rozmów i dyktowania, zawsze po zgodzie w przeglądarce. Historia czatu jest przechowywana na urządzeniu w postaci zaszyfrowanej, dopóki nie zakończysz czatu; rozmówca ma własną kopię. Obrazy są kompresowane przed wysłaniem, co usuwa też metadane zdjęć.</p>
 
                 <p class="text_p"><b>13. Kontakt</b><br>
                 W sprawach dotyczących danych osobowych: psygioxmail@gmail.com</p>
